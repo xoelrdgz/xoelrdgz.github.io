@@ -1,0 +1,36 @@
+---
+layout: default
+title: Projects | Xoel Rodriguez
+terminal_title: xoelrdgz@github:~/projects
+terminal_path: ~/projects
+terminal_command: ls -la
+---
+
+<h1>// PROJECTS</h1>
+<p>Here are some of the projects I've worked on.</p>
+
+<div class="projects-grid">
+    {% for project in site.projects %}
+    <div class="project-card">
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.excerpt }}</p>
+        <div class="project-details">
+            <p><strong>Technologies:</strong> {{ project.technologies }}</p>
+            <p><strong>Status:</strong> {{ project.status }}</p>
+        </div>
+        <div class="project-tags">
+            {% for tag in project.tags %}
+            <span class="tag">{{ tag }}</span>
+            {% endfor %}
+        </div>
+        <div class="project-links">
+            <a href="{{ project.url | relative_url }}">View Details</a>
+            <a href="{{ project.github_url }}" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="back-link">
+    <a href="{{ '/' | relative_url }}"><i class="fas fa-arrow-left"></i> Back to main page</a>
+</div>

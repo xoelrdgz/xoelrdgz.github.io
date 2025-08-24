@@ -1,0 +1,24 @@
+---
+layout: default
+title: Guides | Xoel Rodriguez
+terminal_title: xoelrdgz@github:~/guides
+terminal_path: ~/guides
+terminal_command: ls -la
+---
+
+<h1>// GUIDES & TUTORIALS</h1>
+<p>Collection of guides and tutorials I've created.</p>
+
+<div class="guides-list">
+    {% for guide in site.guides %}
+    <div class="guide-item">
+        <h3>{{ guide.title }}</h3>
+        <p>{{ guide.content | markdownify | strip_html | truncatewords: 30 }}</p>
+        <p><a href="{{ guide.url | relative_url }}">Read guide →</a></p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="back-link">
+    <a href="{{ '/' | relative_url }}"><i class="fas fa-arrow-left"></i> Back to main page</a>
+</div>

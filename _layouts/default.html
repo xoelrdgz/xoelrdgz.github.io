@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+    <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}" type="image/x-icon">
+</head>
+<body>
+    <div class="terminal-container">
+        <div class="terminal-header">
+            <div class="terminal-dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+            </div>
+            <div class="terminal-title">{{ page.terminal_title }}</div>
+        </div>
+        <div class="terminal-body">
+            <div class="terminal-content">
+                <div class="prompt">
+                    <span class="prompt-user">xoelrdgz@github</span>:<span class="prompt-path">{{ page.terminal_path }}</span>$ {{ page.terminal_command }}<span class="cursor">█</span>
+                </div>
+                
+                {{ content }}
+                
+                <div class="prompt-footer">
+                    <span class="prompt-user">xoelrdgz@github</span>:<span class="prompt-path">{{ page.terminal_path }}</span>$ 
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ '/js/script.js' | relative_url }}"></script>
+</body>
+</html>

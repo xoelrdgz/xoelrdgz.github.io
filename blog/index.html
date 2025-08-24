@@ -1,0 +1,25 @@
+---
+layout: default
+title: Blog | Xoel Rodriguez
+terminal_title: xoelrdgz@github:~/blog
+terminal_path: ~/blog
+terminal_command: ls -la
+---
+
+<h1>// BLOG</h1>
+<p>Thoughts, tutorials, and insights.</p>
+
+<div class="blog-list">
+    {% for post in site.posts %}
+    <div class="blog-item">
+        <h3>{{ post.title }}</h3>
+        <p class="blog-meta">Published: {{ post.date | date: "%B %d, %Y" }} | {{ post.read_time }}</p>
+        <p>{{ post.content | markdownify | strip_html | truncatewords: 30 }}</p>
+        <p><a href="{{ post.url | relative_url }}">Read more →</a></p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="back-link">
+    <a href="{{ '/' | relative_url }}"><i class="fas fa-arrow-left"></i> Back to main page</a>
+</div>
