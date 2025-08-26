@@ -2,7 +2,7 @@
 layout: post
 title: "Security Beyond the Firewall"
 date: 2025-08-26
-read_time: "X min read"
+read_time: "3 min read"
 terminal_title: xoelrdgz@github:~/blog/security-beyond-firewall
 terminal_path: ~/blog/security-beyond-firewall
 terminal_command: cat security-beyond-firewall.md
