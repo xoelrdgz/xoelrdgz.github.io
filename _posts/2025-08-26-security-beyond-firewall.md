@@ -5,10 +5,10 @@ date: 2025-08-26
 read_time: "3 min read"
 terminal_title: xoelrdgz@github:~/blog/security-beyond-firewall
 terminal_path: ~/blog/security-beyond-firewall
-terminal_command: cat security-beyond-firewall.md
+terminal_command: cat post.md
 ---
 
-The modern security paradigm is evolving. The greatest digital threats we face are no longer just viruses or individual hackers, but systemic risks: mass surveillance, the centralization of power, and the use of technology as a tool of oppression. These threats erode the trust and open access that the internet was founded upon, creating a fragile and vulnerable digital ecosystem for everyone.
+The modern security paradigm is evolving. The greatest digital threats we face are no longer just viruses or individual hackers, but systemic risks: mass surveillance, the centralization of power, and the use of technology as a tool of oppression. These threats erode the trust and open access that our internet was founded upon, creating a fragile and vulnerable digital ecosystem for everyone.
 
 A truly robust security strategy must address these systemic risks head-on. The most forward-thinking professionals should understand that building a secure future requires a commitment to principles that protect both data and human rights.
 

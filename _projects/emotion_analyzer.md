@@ -12,34 +12,57 @@ tags:
 github_url: "https://github.com/xoelrdgz/emotion_analyzer"
 terminal_title: xoelrdgz@github:~/projects/emotion_analyzer
 terminal_path: ~/projects/emotion_analyzer
-terminal_command: cat emotion_analyzer.md
+terminal_command: cat project.md
 ---
+
+## Overview
+
+Emotion Analyzer is an interactive web application that helps users understand the emotional content of text. By leveraging state-of-the-art NLP models, it provides both emotion detection and sentiment analysis in an accessible interface.
 
 ## Features
 
-- Dual analysis: emotions + sentiment.
-- Clean and interactive UI with Streamlit.
-- Adjustable threshold for emotion detection.
-- Simple history of recent analyses.
-- Visual results with bar and radar charts.
-- Support for .txt file uploads.
+- Dual analysis: Simultaneous emotion and sentiment detection
+- Interactive UI: Clean, user-friendly interface built with Streamlit
+- Customizable detection: Adjustable threshold for emotion sensitivity
+- Analysis history: Track and compare recent text analyses
+- Visual results: Interactive bar and radar charts via Plotly
+- File support: Upload and analyze text files (.txt)
 
 The goal of Emotion Analyzer is to make it easy to explore the emotional tone of text. By using Hugging Face transformer models, it can detect multiple emotions and give a quick sentiment overview in just a few clicks.
 
 ## Technical Details
 
-The app is built around an EmotionAnalyzer class that loads two transformer models: one for emotions and another for sentiment. Models are cached locally so they load faster after the first use.
+The application is built around an `EmotionAnalyzer` class that loads two transformer models:
 
-The frontend is done with Streamlit, where users can type or upload text, adjust settings, and see results through interactive charts built with Plotly. The design is modular: backend for analysis, frontend for interaction.
+- A multi-label emotion classifier (detecting joy, sadness, anger, etc.)
+- A sentiment analysis model (positive, negative, neutral)
+
+Models are cached locally to improve performance after initial load. The architecture follows a clean separation between:
+
+- Backend Model handling, text processing, and result normalization
+- Frontend Streamlit interface with interactive controls and Plotly visualizations
 
 ## Challenges and Solutions
 
-Working with large models was the biggest challenge, especially on limited hardware. To make it smoother, I added local caching and limits on text length.
+Working with large transformer models presented significant challenges, especially on limited hardware. To improve performance:
 
-Another challenge was making results easy to interpret. I solved this by normalizing outputs into simple categories and building visualizations that adapt to the number of detected emotions.
+- Implemented local model caching to reduce loading times
+- Added reasonable text length limits to prevent memory issues
+- Optimized model inference for better response times
+
+Making complex NLP results intuitive was another challenge. The solution involved:
+
+- Normalizing outputs into clear emotion categories
+- Designing adaptive visualizations that adjust to detected emotions
+- Creating simple threshold controls for end-user customization
 
 ## Lessons Learned
 
-This project gave me hands-on experience with transformer models in a real application. I learned a lot about managing resources, improving user experience, and making sure errors are handled clearly.
+This project provided valuable hands-on experience with:
 
-It also showed me the power of Streamlit for prototyping and how much a good UI can improve accessibility to complex AI models. Overall, Emotion Analyzer was a great first step into combining NLP, visualization, and web development.
+- Implementing transformer models in practical applications
+- Resource management for ML-powered web applications
+- Error handling for better user experience
+- Balancing technical capabilities with accessibility
+
+Streamlit proved to be an excellent tool for rapid prototyping ML applications, while the visualization work highlighted how important good UI/UX is for making AI tools accessible to wider audiences.

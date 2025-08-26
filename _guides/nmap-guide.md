@@ -5,7 +5,7 @@ topics: ["nmap", "network-scanning", "network-discovery", "port-scanning", "netw
 last_updated: 2025-08-26
 terminal_title: xoelrdgz@github:~/guides/nmap-guide
 terminal_path: ~/guides/nmap-guide
-terminal_command: cat nmap-guide.md
+terminal_command: cat guide.md
 ---
 
 Nmap (Network Mapper) is a powerful open-source tool for network discovery and security auditing. This comprehensive guide will take you from a complete beginner to an advanced user capable of performing sophisticated network reconnaissance and enumeration.
@@ -74,15 +74,23 @@ Before scanning for open ports, we need to identify which hosts are online. This
 To discover all live hosts in a network range:
 
 ```bash
-sudo nmap 10.129.2.0/24 -sn -oA tnet | grep for | cut -d" " -f5
+nmap 10.129.2.0/24 -sn -oG - | awk '/Up$/{print $2}'
+```
+
+Windows (PowerShell):
+
+```powershell
+nmap 10.129.2.0/24 -sn -oG - |
+  Select-String 'Up$' |
+  ForEach-Object { ($_ -split '\s+')[1] }
 ```
 
 This command:
 
 - Scans the 10.129.2.0/24 network range
 - Uses `-sn` to disable port scanning (only performs host discovery)
-- Saves results in all formats with the prefix "tnet"
-- Filters output to show only IP addresses of live hosts
+- Outputs in grepable format (`-oG -`) for easy parsing
+- Prints only IPs of live hosts
 
 ### Scanning from a List of Hosts
 
@@ -360,11 +368,13 @@ Common ICMP error codes:
 
 ### ACK Scanning
 
-Bypassing firewalls with ACK scans:
+Mapping firewall rules (does not discover open ports):
 
 ```bash
 sudo nmap 10.129.2.28 -p 21,22,25 -sA -Pn -n --disable-arp-ping --packet-trace
 ```
+
+ACK scans help differentiate filtered vs unfiltered paths (stateless filtering), but they do not identify open services.
 
 ### Decoy Scanning
 
