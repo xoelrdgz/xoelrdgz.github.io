@@ -1,7 +1,13 @@
 ---
 layout: guide
 title: "Complete Guide to Nmap: From Zero to Hero"
-topics: ["nmap", "network-scanning", "network-discovery", "port-scanning", "network-security", "penetration-testing"]
+topics:
+  - nmap
+  - network-scanning
+  - network-discovery
+  - port-scanning
+  - network-security
+  - penetration-testing
 last_updated: 2025-08-26
 terminal_title: xoelrdgz@github:~/guides/nmap-guide
 terminal_path: ~/guides/nmap-guide
