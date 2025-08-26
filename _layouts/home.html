@@ -111,7 +111,11 @@ layout: default
         <div class="guide-item">
             <h3>{{ guide.title }}</h3>
             <p>{{ guide.excerpt }}</p>
-            <p><strong>Topics:</strong> {{ guide.topics }}</p>
+            <div class="project-tags">
+                {% for topic in guide.topics %}
+                <span class="tag">{{ topic }}</span>
+                {% endfor %}
+            </div>
             <p><a href="{{ guide.url | relative_url }}">Read guide →</a></p>
         </div>
         {% endfor %}
