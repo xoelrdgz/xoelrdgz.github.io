@@ -13,7 +13,12 @@ terminal_command: ls -la
     {% for guide in site.guides %}
     <div class="guide-item">
         <h3>{{ guide.title }}</h3>
-        <p>{{ guide.content | markdownify | strip_html | truncatewords: 30 }}</p>
+        <p>{{ guide.excerpt | default: guide.content | markdownify | strip_html | truncatewords: 30 }}</p>
+        <div class="project-tags" style="margin-top: 15px; margin-bottom: 15px;">
+            {% for topic in guide.topics %}
+            <span class="tag">{{ topic }}</span>
+            {% endfor %}
+        </div>
         <p><a href="{{ guide.url | relative_url }}">Read guide →</a></p>
     </div>
     {% endfor %}
