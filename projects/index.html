@@ -28,7 +28,7 @@ terminal_command: ls -la
             {% if project.github_url == "Private Repository" %}
             <span class="private-repo"><i class="fas fa-lock"></i> Private</span>
             {% else %}
-            <a href="{{ project.github_url }}" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="{{ project.github_url }}" target="_blank" class="github-link"><i class="fab fa-github"></i> GitHub</a>
             {% endif %}
         </div>
     </div>

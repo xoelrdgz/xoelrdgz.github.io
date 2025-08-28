@@ -374,7 +374,8 @@ h1,
   gap: 10px;
 }
 
-.project-links a, .private-repo {
+.project-links a,
+.private-repo {
   color: var(--terminal-gray);
   text-decoration: none;
   padding: 8px 15px;
@@ -390,6 +391,7 @@ h1,
 .project-links a:hover {
   background-color: rgba(255, 255, 255, 0.1);
   border-color: var(--terminal-white);
+  color: var(--terminal-white);
 }
 
 .private-repo {
