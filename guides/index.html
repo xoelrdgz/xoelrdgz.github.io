@@ -19,7 +19,7 @@ terminal_command: ls -la
             <span class="tag">{{ topic }}</span>
             {% endfor %}
         </div>
-        <p><a href="{{ guide.url | relative_url }}">Read guide →</a></p>
+        <a href="{{ guide.url | relative_url }}">Read guide →</a>
     </div>
     {% endfor %}
 </div>
