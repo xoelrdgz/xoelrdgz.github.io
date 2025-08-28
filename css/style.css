@@ -375,7 +375,9 @@ h1,
 }
 
 .project-links a,
-.private-repo {
+.private-repo,
+.guide-item a,
+.blog-item a {
   color: var(--terminal-gray);
   text-decoration: none;
   padding: 8px 15px;
@@ -388,7 +390,9 @@ h1,
   font-size: 0.9rem;
 }
 
-.project-links a:hover {
+.project-links a:hover,
+.guide-item a:hover,
+.blog-item a:hover {
   background-color: rgba(255, 255, 255, 0.1);
   border-color: var(--terminal-white);
   color: var(--terminal-white);
@@ -406,7 +410,6 @@ h1,
   gap: 25px;
   margin-bottom: 25px;
 }
-
 .guide-item, .blog-item {
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
@@ -444,21 +447,8 @@ h1,
 }
 
 .guide-item a, .blog-item a {
-  color: var(--terminal-gray);
-  text-decoration: none;
-  padding: 8px 15px;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  transition: all 0.3s ease;
-  display: inline-block;
   margin-top: auto;
   align-self: flex-start;
-}
-
-.guide-item a:hover, .blog-item a:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: var(--terminal-white);
-  color: var(--terminal-white);
 }
 
 /* Contact section */
