@@ -371,15 +371,20 @@ h1,
 .project-links {
   margin-top: 20px;
   display: flex;
+  gap: 10px;
 }
 
-.project-links a {
+.project-links a, .private-repo {
   color: var(--terminal-gray);
   text-decoration: none;
   padding: 8px 15px;
   border: 1px solid var(--border-color);
   border-radius: 4px;
   transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
 }
 
 .project-links a:hover {
@@ -389,13 +394,6 @@ h1,
 
 .private-repo {
   color: var(--terminal-dark-gray);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  font-size: 0.9rem;
   cursor: default;
 }
 
