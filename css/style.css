@@ -384,7 +384,19 @@ h1,
 
 .project-links a:hover {
   background-color: rgba(255, 255, 255, 0.1);
-  color: var(--terminal-white);
+  border-color: var(--terminal-white);
+}
+
+.private-repo {
+  color: var(--terminal-dark-gray);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: default;
 }
 
 /* Guides and blog sections */
