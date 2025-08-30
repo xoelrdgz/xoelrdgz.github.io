@@ -10,6 +10,7 @@ tags:
   - Text Analysis
   - Web Application
 github_url: "https://github.com/xoelrdgz/emotion_analyzer"
+date: "2025-05-01"
 terminal_title: xoelrdgz@github:~/projects/emotion_analyzer
 terminal_path: ~/projects/emotion_analyzer
 terminal_command: cat project.md
