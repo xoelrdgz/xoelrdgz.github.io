@@ -12,7 +12,7 @@ tags:
   - Ansible Playbook
   - Bash Scripting
 github_url: "https://github.com/xoelrdgz/hardening-project"
-date: "2025-09-15"
+date: "2025-08-29"
 terminal_title: xoelrdgz@github:~/projects/hardening_ubuntu
 terminal_path: ~/projects/hardening_ubuntu
 terminal_command: cat project.md
