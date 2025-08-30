@@ -260,6 +260,10 @@ h1,
   font-size: 1.1rem;
 }
 
+.section h4 {
+  color: var(--terminal-light-gray);
+}
+
 .section p {
   margin-bottom: 12px;
   line-height: 1.7;
