@@ -16,14 +16,21 @@
 
 /* Font faces */
 @font-face {
-  font-family: 'PressStart2P';
-  src: url('../assets/press-start-2p.ttf') format('truetype');
+  font-family: 'BigBlueTerm437 Nerd Font';
+  src: url('../assets/BigBlueTerm437NerdFontMono-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'CommitMono Nerd Font';
+  src: url('../assets/CommitMonoNerdFont-Regular.otf') format('opentype');
   font-weight: normal;
   font-style: normal;
 }
 
 body {
-  font-family: 'Courier New', 'Consolas', 'Monaco', monospace;
+  font-family: 'CommitMono Nerd Font', 'Courier New', 'Consolas', 'Monaco', monospace;
   background-color: var(--bg-black);
   color: var(--terminal-gray);
   line-height: 1.6;
@@ -127,7 +134,7 @@ body {
 h1,
 .welcome-message h1 {
   color: var(--terminal-white);
-  font-family: 'PressStart2P', 'Courier New', monospace;
+  font-family: 'BigBlueTerm437 Nerd Font', 'Courier New', monospace;
   font-size: 2.5rem;
   margin-bottom: 15px;
   text-align: center;
@@ -226,7 +233,7 @@ h1,
 }
 
 .section h2 {
-  font-family: 'PressStart2P', 'Courier New', monospace;
+  font-family: 'BigBlueTerm437 Nerd Font', 'Courier New', monospace;
   color: var(--terminal-white);
   font-size: 1.2rem;
   margin-bottom: 20px;
@@ -503,7 +510,7 @@ h1,
   border-radius: 4px;
   transition: all 0.3s ease;
   display: inline-block;
-  font-family: 'PressStart2P', 'Courier New', monospace;
+  font-family: 'BigBlueTerm437 Nerd Font', 'Courier New', monospace;
   font-size: 0.7rem;
 }
 
@@ -527,7 +534,7 @@ h1,
   border: 1px solid var(--border-color);
   border-radius: 4px;
   transition: all 0.3s ease;
-  font-family: 'PressStart2P', 'Courier New', monospace;
+  font-family: 'BigBlueTerm437 Nerd Font', 'Courier New', monospace;
   font-size: 0.7rem;
 }
 
