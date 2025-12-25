@@ -1,7 +1,7 @@
 ---
 layout: project
 title: "Hardening Ubuntu Server 24.04 LTS with CIS Benchmarks"
-excerpt: "A comprehensive security hardening solution implementing 30+ CIS Benchmark controls, integrated Lynis auditing, automated security tools installation, and enterprise-grade nftables firewall configuration through Bash scripts and an idempotent Ansible role."
+excerpt: "A comprehensive security hardening solution implementing 30+ CIS Benchmark controls, integrated Lynis auditing, automated security tools installation, and enterprise-grade nftables firewall configuration through Bash scripts and an idempotent Ansible role. Achieved a Lynis score improvement from 62 to 84 (+22 points)."
 technologies: "Bash, Ansible, Lynis, auditd, AppArmor, AIDE, nftables, Fail2Ban, rkhunter, PAM"
 status: "Completed"
 tags: 
@@ -23,16 +23,26 @@ terminal_command: cat project.md
 
 ## Executive Summary
 
-This project implements a complete security hardening solution for Ubuntu Server 24.04 LTS, combining CIS Benchmark controls with Lynis security auditing and comprehensive security tooling. The solution provides both standalone Bash scripts for manual execution and a production-ready Ansible role for automated deployment at scale.
+This project implements a complete security hardening solution for Ubuntu Server 24.04 LTS, combining CIS Benchmark v1.0.0 controls with Lynis security auditing and comprehensive security tooling. The solution provides both standalone Bash scripts for manual execution and a production-ready Ansible role for automated deployment at scale.
 
-Key features include:
-- **30+ CIS Controls** across 6 security domains
-- **Lynis Integration** with automated scoring and improvement recommendations
+### Key Results
+
+| Metric | Before | After | Change |
+|--------|--------|-------|--------|
+| **Lynis Hardening Score** | 62 | 84 | **+22 points** |
+| **AppArmor Profiles in Enforce** | 112 | 119 | +7 |
+| **Unconfined Profiles** | 7 | 0 | -7 |
+| **Lynis Suggestions** | 35 | 23 | -12 |
+| **Security Tools Installed** | 0 | 7 | +7 |
+
+### Key Features
+
+- **30+ CIS Controls** across 6 security domains (Levels 1 and 2)
+- **Lynis Integration** with automated scoring and improvement tracking
 - **Security Tools Suite** including AIDE, rkhunter, chkrootkit, and Fail2Ban
 - **Enterprise nftables Firewall** with SSH rate limiting and default-deny policy
 - **Complete Workflow Automation** from initial analysis to final reporting
-
-The solution achieves Lynis hardening scores of 80-90 (from a baseline of 50-60), demonstrating significant security posture improvement.
+- **Ansible Vault Integration** for secure GRUB password management
 
 ---
 
@@ -79,7 +89,7 @@ The solution achieves Lynis hardening scores of 80-90 (from a baseline of 50-60)
 | Network | 3.3.3 | Reject ICMP redirects | L1 |
 | Network | 3.3.4 | Ignore broadcast ICMP | L1 |
 | Network | 3.3.5 | Reject secure ICMP redirects | L1 |
-| Network | 3.3.9 | Log suspicious packets | L1 |
+| Network | 3.3.9 | Log suspicious packets (martians) | L1 |
 | Network | 3.3.10 | Enable TCP SYN cookies | L1 |
 | Firewall | 3.5.x | Configure nftables firewall | L1 |
 | SSH | 5.1.x | SSH server hardening | L1 |
@@ -103,67 +113,59 @@ The solution achieves Lynis hardening scores of 80-90 (from a baseline of 50-60)
 
 The solution implements a six-phase hardening workflow:
 
-```
-┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│  1. Initial     │────▶│  2. Install     │────▶│  3. Apply CIS   │
-│    Analysis     │     │    Tools        │     │    Controls     │
-└─────────────────┘     └─────────────────┘     └─────────────────┘
-                                                        │
-┌─────────────────┐     ┌─────────────────┐     ┌───────▼─────────┐
-│  6. Generate    │◀────│  5. Configure   │◀────│  4. Lynis       │
-│    Report       │     │    Firewall     │     │  Improvements   │
-└─────────────────┘     └─────────────────┘     └─────────────────┘
-```
+| Phase | Description | Output |
+|-------|-------------|--------|
+| 1. Initial Analysis | Collect baseline state with Lynis audit | Score: 62, baseline metrics |
+| 2. Install Tools | Deploy security tools suite | 7 tools configured |
+| 3. Apply CIS Controls | Implement 30+ CIS Benchmark controls | Kernel, SSH, PAM hardened |
+| 4. Lynis Improvements | Additional hardening based on Lynis suggestions | 12 additional fixes |
+| 5. Configure Firewall | Deploy nftables with SSH rate limiting | Default-deny policy |
+| 6. Generate Report | Post-hardening analysis and comparison | Score: 84 (+22 points) |
 
-### Bash Scripts
-
-The `scripts/` directory contains 40+ standalone Bash scripts:
+### Project Structure
 
 ```
-scripts/
-├── 00-cis-hardening-main.sh      # Main orchestrator
-├── 01-33-*.sh                    # Individual CIS controls
-├── 40-install-security-tools.sh  # Security tools installer
-├── 41-lynis-improvements.sh      # Lynis score improvements
-├── 42-configure-nftables.sh      # Hardened firewall configuration
-└── cis-analyze.sh                # Security analysis with Lynis
-```
-
-Each script follows a consistent pattern:
-- Pre-flight validation checks
-- Backup of modified configuration files
-- Idempotent remediation logic
-- Verification of applied changes
-- Detailed logging to `/var/log/cis-hardening/`
-
-### Ansible Role
-
-The `ansible/` directory contains a production-ready role:
-
-```
-ansible/
-├── site.yml                      # Main playbook
-├── ansible.cfg                   # Configuration
-├── requirements.yml              # Collection dependencies
-├── group_vars/
-│   └── all/
-│       ├── main.yml              # Global variables
-│       └── vault.yml             # Encrypted secrets
-└── roles/
-    └── cis_hardening/
-        ├── defaults/main.yml     # Default variables
-        ├── handlers/main.yml     # Service handlers
-        ├── tasks/
-        │   ├── section0_security_tools.yml
-        │   ├── section0_lynis_improvements.yml
-        │   └── section1-6_*.yml  # CIS sections
-        ├── templates/
-        │   ├── nftables.conf.j2
-        │   ├── fail2ban_jail.local.j2
-        │   └── sshd_cis.conf.j2
-        └── vars/
-            ├── level1.yml        # Level 1 profile
-            └── level2.yml        # Level 2 profile
+hardening-project/
+├── README.md
+├── LICENSE
+├── CONTRIBUTING.md
+│
+├── scripts/                          # Bash implementation
+│   ├── 00-cis-hardening-main.sh      # Main orchestrator
+│   ├── 01-*.sh to 33-*.sh            # Individual CIS controls
+│   ├── 40-install-security-tools.sh  # Security tools installer
+│   ├── 41-lynis-improvements.sh      # Lynis score improvements
+│   ├── 42-configure-nftables.sh      # Firewall configuration
+│   └── cis-analyze.sh                # Security analysis with Lynis
+│
+├── ansible/
+│   ├── site.yml                      # Main playbook
+│   ├── ansible.cfg                   # Configuration
+│   ├── requirements.yml              # Collection dependencies
+│   ├── group_vars/
+│   │   └── all/
+│   │       ├── main.yml              # Global variables
+│   │       └── vault.yml             # Encrypted secrets (GRUB password)
+│   └── roles/
+│       └── cis_hardening/
+│           ├── defaults/main.yml     # Default variables
+│           ├── handlers/main.yml     # Service handlers
+│           ├── tasks/
+│           │   ├── section0_security_tools.yml
+│           │   ├── section0_lynis_improvements.yml
+│           │   └── section1-6_*.yml  # CIS sections
+│           ├── templates/            # 15 Jinja2 templates
+│           │   ├── nftables.conf.j2
+│           │   ├── fail2ban_jail.local.j2
+│           │   └── sshd_cis.conf.j2
+│           └── vars/
+│               ├── level1.yml        # Level 1 profile
+│               └── level2.yml        # Level 2 profile
+│
+└── docs/
+    ├── workflow.md                   # Detailed workflow documentation
+    ├── initial_state_report.md       # Pre-hardening assessment
+    └── hardening_results_report.md   # Post-hardening results
 ```
 
 ---
@@ -199,12 +201,51 @@ The role supports both CIS Level 1 and Level 2 profiles:
 
 **Level 1** (default): Practical security for most environments
 - Audit rules without immutable flag
-- AppArmor in complain mode for unconfined processes
+- AppArmor profiles as-is
 
 **Level 2**: Enhanced security for high-risk environments
 - Immutable audit configuration (requires reboot to modify)
 - All AppArmor profiles in enforce mode
 - Compiler removal option
+
+---
+
+## Hardening Results
+
+### Kernel Security Parameters
+
+| Parameter | Before | After | CIS Control |
+|-----------|--------|-------|-------------|
+| kernel.yama.ptrace_scope | 1 | 2 | 1.5.2 |
+| net.ipv4.conf.all.log_martians | 0 | 1 | 3.3.9 |
+| net.ipv4.conf.all.secure_redirects | 1 | 0 | 3.3.5 |
+| kernel.kptr_restrict | 1 | 2 | Lynis |
+| kernel.sysrq | 176 | 0 | Lynis |
+| net.ipv4.tcp_rfc1337 | 0 | 1 | Lynis |
+| fs.protected_fifos | 1 | 2 | Lynis |
+| net.ipv6.conf.all.accept_ra | 1 | 0 | Lynis |
+
+### SSH Hardening Applied
+
+| Parameter | Before | After | CIS Control |
+|-----------|--------|-------|-------------|
+| MaxAuthTries | 6 | 3 | 5.1.6 |
+| ClientAliveInterval | 0 | 300 | 5.1.7 |
+| PermitRootLogin | yes | no | 5.1.20 |
+| X11Forwarding | yes | no | 5.1.x |
+| LogLevel | INFO | VERBOSE | 5.1.x |
+| Banner | none | /etc/issue.net | 5.1.x |
+| MaxStartups | default | 10:30:60 | 5.1.x |
+
+### AppArmor Improvements
+
+| Metric | Before | After |
+|--------|--------|-------|
+| Profiles Loaded | 119 | 119 |
+| Profiles in Enforce Mode | 112 | 119 |
+| Profiles Unconfined | 7 | 0 |
+
+All 7 LXC-related profiles (lxc-attach, lxc-create, etc.) were moved to enforce mode.
 
 ---
 
@@ -218,48 +259,46 @@ The role supports both CIS Level 1 and Level 2 profiles:
 | **AIDE** | File integrity monitoring | Daily cron checks, database initialization |
 | **rkhunter** | Rootkit detection | Daily scans, automatic updates |
 | **chkrootkit** | Rootkit verification | Daily verification runs |
-| **Fail2Ban** | Intrusion prevention | SSH protection with rate limiting |
+| **Fail2Ban** | Intrusion prevention | SSH jail with nftables integration |
 | **auditd** | System auditing | Comprehensive audit rules |
 | **debsums** | Package verification | Weekly integrity checks |
-| **nftables** | Firewall | Default-deny with rate limiting |
 
-### Lynis Score Improvements
+### Lynis Score Progression
 
-The solution implements additional hardening beyond CIS:
+| Phase | Score | Change |
+|-------|-------|--------|
+| Initial (default Ubuntu 24.04) | 62 | baseline |
+| After CIS controls | ~75 | +13 |
+| After Lynis improvements | 84 | +9 |
+| With compiler removal (optional) | ~90 | +6 |
+
+### Additional Lynis Improvements Applied
 
 | Category | Improvements |
 |----------|-------------|
 | Kernel | `dmesg_restrict`, `kptr_restrict`, `sysrq` disabled |
 | Network | DCCP, SCTP, RDS, TIPC protocols disabled |
-| Permissions | Secure cron directories, restrictive UMASK |
-| Services | Disable avahi, cups, bluetooth |
-| Shell | 15-minute timeout, security banners |
-
-**Expected Lynis Scores:**
-
-| Phase | Score Range |
-|-------|-------------|
-| Initial (default Ubuntu) | 50-60 |
-| After CIS controls | 70-75 |
-| After Lynis improvements | 80-85 |
-| With compiler removal | 85-90 |
+| Permissions | Secure cron directories (0700), restrictive UMASK (027) |
+| Services | Security banners configured |
+| Shell | 15-minute timeout (TMOUT=900) |
+| PAM | libpam-tmpdir installed |
 
 ---
 
 ## nftables Firewall Configuration
 
-The firewall implements a hardened configuration:
+The firewall implements a hardened configuration with SSH rate limiting:
 
 ### Features
 
 - **Default-Deny Policy**: All incoming traffic blocked by default
 - **Stateful Filtering**: Established/related connections allowed
 - **SSH Rate Limiting**: 4 connections/minute per source IP (anti-brute-force)
-- **ICMP Control**: Essential ICMP types only
-- **IPv6 Blocking**: Optional IPv6 traffic blocking
+- **ICMP Control**: Essential ICMP types only (echo, unreachable, time-exceeded)
+- **IPv6 Blocking**: Complete IPv6 traffic blocking (configurable)
 - **Logging**: Rate-limited logging of dropped packets
 
-### Configuration Example
+### Configuration
 
 ```nft
 table inet filter {
@@ -276,6 +315,11 @@ table inet filter {
         ct state established,related accept
         ct state invalid drop
         iif "lo" accept
+        iif != "lo" ip daddr 127.0.0.0/8 drop
+        
+        # ICMP essential types
+        ip protocol icmp icmp type { echo-reply, destination-unreachable, 
+            echo-request, time-exceeded, parameter-problem } accept
         
         # SSH with rate limiting
         tcp dport 22 ct state new add @ssh_limit { 
@@ -283,8 +327,25 @@ table inet filter {
         } accept
         tcp dport 22 ct state new drop
         
+        # Log and drop everything else
+        limit rate 5/minute burst 10 packets log prefix "nftables-dropped: "
         counter drop
     }
+
+    chain forward {
+        type filter hook forward priority 0; policy drop;
+        counter drop
+    }
+
+    chain output {
+        type filter hook output priority 0; policy accept;
+    }
+}
+
+table ip6 filter {
+    chain input { type filter hook input priority 0; policy drop; }
+    chain forward { type filter hook forward priority 0; policy drop; }
+    chain output { type filter hook output priority 0; policy drop; }
 }
 ```
 
@@ -292,9 +353,13 @@ table inet filter {
 
 ## Usage
 
-### Full Automated Workflow
+### Full Automated Workflow (Bash)
 
 ```bash
+# Clone the repository
+git clone https://github.com/xoelrdgz/hardening-project.git
+cd hardening-project
+
 # Run complete hardening with all features
 sudo ./scripts/00-cis-hardening-main.sh full
 
@@ -342,8 +407,8 @@ ansible-playbook site.yml --ask-vault-pass
 # Apply Level 2 hardening
 ansible-playbook site.yml -e "cis_level=2" --ask-vault-pass
 
-# Install security tools only
-ansible-playbook site.yml --tags "security_tools" --ask-vault-pass
+# Run specific sections
+ansible-playbook site.yml --tags "security_tools,lynis_improvements" --ask-vault-pass
 ```
 
 ---
@@ -356,8 +421,9 @@ After applying hardening controls:
 # Run Lynis audit
 sudo lynis audit system
 
-# Verify sysctl settings
+# Verify kernel parameters
 sysctl kernel.randomize_va_space    # Expected: 2
+sysctl kernel.yama.ptrace_scope     # Expected: 2
 sysctl net.ipv4.ip_forward          # Expected: 0
 sysctl net.ipv4.tcp_syncookies      # Expected: 1
 
@@ -371,11 +437,12 @@ nft list ruleset
 aide --check
 rkhunter --check
 
-# Verify AppArmor
+# Verify AppArmor (all profiles enforced)
 aa-status | grep -E "profiles|processes"
 
 # Verify mount options
 findmnt /tmp -o OPTIONS | grep noexec
+findmnt /dev/shm -o OPTIONS | grep noexec
 ```
 
 ---
@@ -384,11 +451,13 @@ findmnt /tmp -o OPTIONS | grep noexec
 
 ### Challenges Solved
 
-1. **Interactive Password Prompts**: Eliminated through Ansible Vault integration
-2. **Audit Immutable Safety**: Pre-flight validation before enabling
-3. **Firewall Lockouts**: SSH rate limiting without blocking legitimate access
-4. **Lynis Score Optimization**: Systematic approach to improving scores
-5. **Idempotent Operations**: Native Ansible modules for consistent results
+| Challenge | Solution |
+|-----------|----------|
+| Interactive GRUB password prompts | Ansible Vault with pre-generated hash |
+| Audit immutable lockouts | Pre-flight safety checks before enabling |
+| Firewall SSH lockouts | Rate limiting instead of blocking |
+| Inconsistent Lynis scores | Systematic approach with documented improvements |
+| Shell command non-idempotency | Native Ansible modules throughout |
 
 ### Key Learnings
 
@@ -397,6 +466,7 @@ findmnt /tmp -o OPTIONS | grep noexec
 - Security tools integration provides defense-in-depth
 - Lynis scoring provides measurable security improvement metrics
 - Handler-based notifications allow controlled maintenance windows
+- Documentation is critical for reproducibility and compliance audits
 
 ---
 
