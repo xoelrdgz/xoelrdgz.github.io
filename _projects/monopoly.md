@@ -10,7 +10,7 @@ tags:
   - Board Game Simulation
   - University Project
 github_url: "Private Repository"
-date: "2024-12-01"
+date: 2024-12-01
 terminal_title: xoelrdgz@github:~/projects/monopoly
 terminal_path: ~/projects/monopoly
 terminal_command: cat project.md

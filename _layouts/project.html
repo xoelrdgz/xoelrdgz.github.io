@@ -2,12 +2,35 @@
 layout: default
 ---
 
-<h1>{{ page.title }}</h1>
+{% assign words = content | number_of_words %}
+{% assign read_time = words | divided_by: 200 | plus: 1 %}
 
-<div class="blog-content">
-    {{ content }}
-</div>
+<article>
+    <div class="back-link">
+        <a href="{{ '/projects/' | relative_url }}"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to projects</a>
+    </div>
 
-<div class="back-link">
-    <a href="{{ '/projects/' | relative_url }}"><i class="fas fa-arrow-left"></i> Back to projects</a>
-</div>
+    <header class="page-header">
+        <h1>{{ page.title }}</h1>
+        <p class="meta">
+            {% if page.technologies %}{{ page.technologies }} · {% endif %}{{ read_time }} min read
+        </p>
+    </header>
+
+    <!-- Table of Contents -->
+    <nav class="toc" aria-label="Table of contents">
+        <p class="toc-title">Contents</p>
+    </nav>
+
+    <div class="project-content">
+        {{ content }}
+    </div>
+
+    {% if page.github_url and page.github_url != "Private Repository" %}
+    <div class="view-more" style="margin-top: var(--space-3xl);">
+        <a href="{{ page.github_url }}" target="_blank" rel="noopener noreferrer" class="view-more-link">
+            <i class="fab fa-github" aria-hidden="true"></i> View on GitHub
+        </a>
+    </div>
+    {% endif %}
+</article>

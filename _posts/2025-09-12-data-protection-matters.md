@@ -2,10 +2,6 @@
 layout: post
 title: "Why Data Protection Matters: Privacy in the Digital Age"
 date: 2025-09-12
-read_time: "6 min read"
-terminal_title: xoelrdgz@github:~/blog/data-protection
-terminal_path: ~/blog/data-protection
-terminal_command: cat post.md
 ---
 
 Every day, billions of people generate vast amounts of data through their digital activities. Every search query, every message, every purchase, every location check-in contributes to an ever-growing digital footprint. This data, collected and analyzed at scale, has become one of the most valuable resources in the modern economy.

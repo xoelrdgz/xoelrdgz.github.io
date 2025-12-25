@@ -2,10 +2,6 @@
 layout: post
 title: "The Digital Commons: Why Open Knowledge Matters"
 date: 2025-11-18
-read_time: "6 min read"
-terminal_title: xoelrdgz@github:~/blog/digital-commons
-terminal_path: ~/blog/digital-commons
-terminal_command: cat post.md
 ---
 
 The history of human progress is fundamentally a history of shared knowledge. Every scientific breakthrough, every technological innovation, every cultural achievement has built upon the accumulated wisdom of those who came before. Yet in the digital age, we face a paradox: while the cost of sharing information has dropped to nearly zero, access to knowledge is increasingly restricted behind paywalls, proprietary licenses, and artificial scarcity.

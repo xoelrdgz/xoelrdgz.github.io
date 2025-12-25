@@ -2,167 +2,261 @@
 layout: default
 ---
 
-<header class="welcome-message">
-    <h1>{{ site.title }}</h1>
-    <p class="subtitle">Computer Engineering Student</p>
-    <nav class="social-links" aria-label="Social links">
-        <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
-        <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
-        <a href="mailto:{{ site.email }}" aria-label="Send email"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
-    </nav>
-</header>
-
-<nav class="navigation" aria-label="Main navigation">
-    <button class="nav-item" data-target="about" type="button" aria-controls="about">
-        <span class="nav-command">cat about.txt</span>
-    </button>
-    <button class="nav-item" data-target="projects" type="button" aria-controls="projects">
-        <span class="nav-command">ls projects/</span>
-    </button>
-    <button class="nav-item" data-target="guides" type="button" aria-controls="guides">
-        <span class="nav-command">ls guides/</span>
-    </button>
-    <button class="nav-item" data-target="blog" type="button" aria-controls="blog">
-        <span class="nav-command">ls blog/</span>
-    </button>
-    <button class="nav-item" data-target="contact" type="button" aria-controls="contact">
-        <span class="nav-command">contact.sh</span>
-    </button>
-</nav>
-
-<section id="about" class="section active" aria-labelledby="about-heading">
-    <h2 id="about-heading">// ABOUT ME</h2>
-    <p>Computer Engineering student at the University of Santiago de Compostela with a focus on software development and cybersecurity. Interested in penetration testing and building secure, efficient systems.</p>
-    <p>Currently seeking opportunities to apply technical skills in real-world projects and contribute to technology solutions.</p>
-    
-    <h3>// EDUCATION</h3>
-    <div class="education">
-        <p><strong>University of Santiago de Compostela</strong></p>
-        <p>Bachelor's Degree in Computer Engineering</p>
-        <p>Start Date: 2022</p>
-    </div>
-
-    <h3>// CERTIFICATIONS</h3>
-    <div class="certifications">
-        <ul>
-            <li><strong>Advanced Cybersecurity in Operational Technology Environments</strong> - MainJobs/Aprendea</li>
-            <li><strong>B2 First Certificate in English</strong> - Cambridge English</li>
-        </ul>
-    </div>
-    
-    <div class="skills">
-        <h3>// TECHNICAL SKILLS</h3>
-        <div class="skill-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">Java</span>
-            <span class="skill-tag">C/C++</span>
-            <span class="skill-tag">JavaScript</span>
-            <span class="skill-tag">R</span>
-            <span class="skill-tag">Bash/Shell Scripting</span>
-            <span class="skill-tag">HTML/CSS</span>
-            <span class="skill-tag">SQL</span>
-            <span class="skill-tag">Linux</span>
-            <span class="skill-tag">Git</span>
-            <span class="skill-tag">LaTeX</span>
-            <span class="skill-tag">Docker</span>
-            <span class="skill-tag">Penetration Testing</span>
-            <span class="skill-tag">Vulnerability Assessment</span>
-        </div>
-    </div>
-    
-    <div class="skills">
-        <h3>// SOFT SKILLS</h3>
-        <div class="skill-tags">
-            <span class="skill-tag">Problem Solving</span>
-            <span class="skill-tag">Team Collaboration</span>
-            <span class="skill-tag">Communication</span>
-            <span class="skill-tag">Project Management</span>
-            <span class="skill-tag">Adaptability</span>
-            <span class="skill-tag">Critical Thinking</span>
+<section class="hero">
+    <div class="hero-content">
+        <h1>Xoel Rodríguez</h1>
+        <p class="hero-subtitle">Computer Engineering · Cybersecurity</p>
+        <p class="hero-description">
+            Building secure systems. Breaking insecure ones.
+        </p>
+        <div class="hero-links">
+            <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer" class="hero-link" aria-label="GitHub Profile">
+                <i class="fab fa-github" aria-hidden="true"></i> GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer" class="hero-link" aria-label="LinkedIn Profile">
+                <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
+            </a>
+            <a href="mailto:{{ site.email }}" class="hero-link" aria-label="Send email">
+                <i class="fas fa-envelope" aria-hidden="true"></i> Email
+            </a>
         </div>
     </div>
 </section>
 
-<section id="projects" class="section" aria-labelledby="projects-heading">
-    <h2 id="projects-heading">// PROJECTS</h2>
-    <div class="projects-grid">
-        {% assign sorted_projects = site.projects | sort: "date" | reverse %}
-        {% for project in sorted_projects limit:2 %}
-        <div class="project-card">
-            <h3>{{ project.title }}</h3>
-            <p>{{ project.excerpt }}</p>
-            <div class="project-details">
-                <p><strong>Technologies:</strong> {{ project.technologies }}</p>
-                <p><strong>Status:</strong> {{ project.status }}</p>
+{% assign latest_project = site.projects | sort: "date" | reverse | first %}
+{% if latest_project %}
+<div class="current-project">
+    <span class="current-project-label">Currently working on</span>
+    <a href="{{ latest_project.url }}" class="current-project-link">
+        {{ latest_project.title }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
+    </a>
+</div>
+{% endif %}
+
+<nav class="home-nav" aria-label="Section navigation">
+    <button class="home-nav-item active" data-target="about" type="button" aria-controls="about" aria-selected="true">
+        About
+    </button>
+    <button class="home-nav-item" data-target="projects" type="button" aria-controls="projects" aria-selected="false">
+        Projects
+    </button>
+    <button class="home-nav-item" data-target="guides" type="button" aria-controls="guides" aria-selected="false">
+        Guides
+    </button>
+    <button class="home-nav-item" data-target="blog" type="button" aria-controls="blog" aria-selected="false">
+        Blog
+    </button>
+    <button class="home-nav-item" data-target="contact" type="button" aria-controls="contact" aria-selected="false">
+        Contact
+    </button>
+</nav>
+
+<section id="about" class="home-section active" aria-labelledby="about-heading">
+    <div class="about-content">
+        <div class="about-intro">
+            <p>
+                I'm a Computer Engineering student at the University of Santiago de Compostela, drawn to the intersection of software development and security. My interest in cybersecurity started with curiosity about how systems fail, and evolved into a methodical approach to building and breaking things.
+            </p>
+            <p>
+                Most of my work focuses on understanding vulnerabilities: how they emerge from design decisions, how they're exploited, and how they can be prevented. I approach security not as an afterthought but as a fundamental aspect of software engineering.
+            </p>
+            <p>
+                Beyond the technical, I'm interested in the broader implications of technology: open knowledge, digital rights, and the responsibility that comes with building systems that people depend on.
+            </p>
+        </div>
+
+        <div class="about-block">
+            <h3>Education</h3>
+            <p><strong>Bachelor's Degree in Computer Engineering</strong></p>
+            <p>University of Santiago de Compostela, 2022 – Present</p>
+        </div>
+
+        <div class="about-block">
+            <h3>Certifications</h3>
+            <ul class="certifications-list">
+                <li>
+                    <span class="cert-name">Advanced Cybersecurity in Operational Technology Environments</span>
+                    <span class="cert-issuer">MainJobs / Aprendea</span>
+                </li>
+                <li>
+                    <span class="cert-name">B2 First Certificate in English</span>
+                    <span class="cert-issuer">Cambridge English</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h4>Languages</h4>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">C/C++</span>
+                    <span class="skill-tag">Go</span>
+                    <span class="skill-tag">Bash</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">HTML/CSS</span>
+                </div>
             </div>
-            <div class="project-tags">
+            <div class="skill-category">
+                <h4>Offensive</h4>
+                <div class="skill-tags">
+                    <span class="skill-tag">Nmap</span>
+                    <span class="skill-tag">Wireshark</span>
+                    <span class="skill-tag">Burp Suite</span>
+                    <span class="skill-tag">Metasploit</span>
+                    <span class="skill-tag">Netcat</span>
+                    <span class="skill-tag">John the Ripper</span>
+                    <span class="skill-tag">theHarvester</span>
+                    <span class="skill-tag">Shodan</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h4>Defensive</h4>
+                <div class="skill-tags">
+                    <span class="skill-tag">Ansible</span>
+                    <span class="skill-tag">Lynis</span>
+                    <span class="skill-tag">CIS Benchmarks</span>
+                    <span class="skill-tag">AppArmor</span>
+                    <span class="skill-tag">auditd</span>
+                    <span class="skill-tag">nftables</span>
+                    <span class="skill-tag">Fail2Ban</span>
+                    <span class="skill-tag">AIDE</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h4>Infrastructure</h4>
+                <div class="skill-tags">
+                    <span class="skill-tag">Linux</span>
+                    <span class="skill-tag">Docker</span>
+                    <span class="skill-tag">Git</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="projects" class="home-section" aria-labelledby="projects-heading">
+    <div class="section-header">
+        <h2 id="projects-heading" class="section-title">Projects</h2>
+        <p class="section-subtitle">Selected work from recent years</p>
+    </div>
+    
+    <div class="cards-grid">
+        {% assign sorted_projects = site.projects | sort: "date" | reverse %}
+        {% for project in sorted_projects limit:3 %}
+        <article class="card">
+            <h3 class="card-title">
+                <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
+            </h3>
+            <p class="card-meta">{{ project.technologies }}</p>
+            <p class="card-excerpt">{{ project.excerpt }}</p>
+            <div class="card-tags">
                 {% for tag in project.tags %}
                 <span class="tag">{{ tag }}</span>
                 {% endfor %}
             </div>
-            <div class="project-links">
-                <a href="{{ project.url | relative_url }}">View Details</a>
+            <div class="card-footer">
+                <a href="{{ project.url | relative_url }}" class="card-link primary">View Details</a>
                 {% if project.github_url == "Private Repository" %}
-                <span class="private-repo" aria-label="Private repository"><i class="fas fa-lock" aria-hidden="true"></i> Private</span>
+                <span class="card-link disabled"><i class="fas fa-lock" aria-hidden="true"></i> Private</span>
                 {% else %}
-                <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+                <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="card-link">
+                    <i class="fab fa-github" aria-hidden="true"></i> Code
+                </a>
                 {% endif %}
             </div>
-        </div>
+        </article>
         {% endfor %}
     </div>
-    <p class="view-more"><a href="{{ '/projects/' | relative_url }}">View all projects</a></p>
+    
+    <div class="view-more">
+        <a href="{{ '/projects/' | relative_url }}" class="view-more-link">
+            View all projects <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
 </section>
 
-<section id="guides" class="section" aria-labelledby="guides-heading">
-    <h2 id="guides-heading">// GUIDES & TUTORIALS</h2>
-    <div class="guides-list">
-        {% for guide in site.guides limit:2 %}
-        <div class="guide-item">
-            <h3>{{ guide.title }}</h3>
-            <p>{{ guide.excerpt }}</p>
-            <div class="project-tags">
+<section id="guides" class="home-section" aria-labelledby="guides-heading">
+    <div class="section-header">
+        <h2 id="guides-heading" class="section-title">Guides</h2>
+        <p class="section-subtitle">Technical writeups and tutorials</p>
+    </div>
+    
+    <div class="cards-grid">
+        {% for guide in site.guides limit:3 %}
+        <article class="card">
+            <h3 class="card-title">
+                <a href="{{ guide.url | relative_url }}">{{ guide.title }}</a>
+            </h3>
+            <p class="card-excerpt">{{ guide.excerpt }}</p>
+            <div class="card-tags">
                 {% for topic in guide.topics %}
                 <span class="tag">{{ topic }}</span>
                 {% endfor %}
             </div>
-            <p><a href="{{ guide.url | relative_url }}">Read guide</a></p>
-        </div>
+            <div class="card-footer">
+                <a href="{{ guide.url | relative_url }}" class="card-link primary">Read Guide</a>
+            </div>
+        </article>
         {% endfor %}
     </div>
-    <p class="view-more"><a href="{{ '/guides/' | relative_url }}">View all guides</a></p>
+    
+    <div class="view-more">
+        <a href="{{ '/guides/' | relative_url }}" class="view-more-link">
+            View all guides <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
 </section>
 
-<section id="blog" class="section" aria-labelledby="blog-heading">
-    <h2 id="blog-heading">// BLOG</h2>
-    <div class="blog-list">
-        {% for post in site.posts limit:2 %}
-        <div class="blog-item">
-            <h3>{{ post.title }}</h3>
-            <p class="blog-meta">Published: {{ post.date | date: "%B %d, %Y" }} | {{ post.read_time }}</p>
-            <p>{{ post.excerpt }}</p>
-            <p><a href="{{ post.url | relative_url }}">Read more</a></p>
-        </div>
+<section id="blog" class="home-section" aria-labelledby="blog-heading">
+    <div class="section-header">
+        <h2 id="blog-heading" class="section-title">Blog</h2>
+        <p class="section-subtitle">Thoughts on technology and software</p>
+    </div>
+    
+    <div class="cards-grid">
+        {% for post in site.posts limit:3 %}
+        {% assign words = post.content | number_of_words %}
+        {% assign read_time = words | divided_by: 200 | plus: 1 %}
+        <article class="card">
+            <h3 class="card-title">
+                <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            </h3>
+            <p class="card-meta">{{ post.date | date: "%B %d, %Y" }} · {{ read_time }} min read</p>
+            <p class="card-excerpt">{{ post.content | markdownify | strip_html | truncatewords: 25 }}</p>
+            <div class="card-footer">
+                <a href="{{ post.url | relative_url }}" class="card-link primary">Read Article</a>
+            </div>
+        </article>
         {% endfor %}
     </div>
-    <p class="view-more"><a href="{{ '/blog/' | relative_url }}">Read more articles</a></p>
+    
+    <div class="view-more">
+        <a href="{{ '/blog/' | relative_url }}" class="view-more-link">
+            View all articles <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
 </section>
 
-<section id="contact" class="section" aria-labelledby="contact-heading">
-    <h2 id="contact-heading">// CONTACT</h2>
-    <p>Open to opportunities in software development and cybersecurity. Available for questions, collaboration proposals, or potential positions.</p>
-    <div class="contact-methods">
-        <div class="contact-item">
+<section id="contact" class="home-section" aria-labelledby="contact-heading">
+    <div class="section-header">
+        <h2 id="contact-heading" class="section-title">Contact</h2>
+        <p class="section-subtitle">Open to opportunities and collaboration</p>
+    </div>
+    
+    <div class="contact-grid">
+        <a href="mailto:{{ site.email }}" class="contact-button">
             <i class="fas fa-envelope" aria-hidden="true"></i>
-            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-        </div>
-        <div class="contact-item">
+            <span>{{ site.email }}</span>
+        </a>
+        <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer" class="contact-button">
             <i class="fab fa-github" aria-hidden="true"></i>
-            <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">github.com/{{ site.github_username }}</a>
-        </div>
-        <div class="contact-item">
+            <span>github.com/{{ site.github_username }}</span>
+        </a>
+        <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer" class="contact-button">
             <i class="fab fa-linkedin" aria-hidden="true"></i>
-            <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer">linkedin.com/in/{{ site.linkedin_username }}</a>
-        </div>
+            <span>linkedin.com/in/{{ site.linkedin_username }}</span>
+        </a>
     </div>
 </section>

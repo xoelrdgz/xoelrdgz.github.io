@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xoelrdgz.github.io/sitemap.xml
+

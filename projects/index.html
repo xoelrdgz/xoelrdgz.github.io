@@ -1,41 +1,64 @@
 ---
 layout: default
 title: Projects
-terminal_title: xoelrdgz@github:~/projects
-terminal_path: ~/projects
-terminal_command: ls -la
 ---
 
-<h1>// PROJECTS</h1>
-<p>Here are some of the projects I've worked on.</p>
+<header class="page-header">
+    <h1>Projects</h1>
+    <p class="meta">A collection of work spanning software development and security</p>
+</header>
 
-<div class="projects-grid">
+{% comment %} Collect all unique tags {% endcomment %}
+{% assign all_tags = "" | split: "" %}
+{% for project in site.projects %}
+    {% for tag in project.tags %}
+        {% unless all_tags contains tag %}
+            {% assign all_tags = all_tags | push: tag %}
+        {% endunless %}
+    {% endfor %}
+{% endfor %}
+{% assign all_tags = all_tags | sort %}
+
+<div class="tag-filters" role="group" aria-label="Filter projects by tag">
+    <button class="tag-filter active" data-tag="all" type="button">All</button>
+    {% for tag in all_tags %}
+    <button class="tag-filter" data-tag="{{ tag | downcase | replace: ' ', '-' }}" type="button">{{ tag }}</button>
+    {% endfor %}
+</div>
+
+<div class="cards-grid">
     {% assign sorted_projects = site.projects | sort: "date" | reverse %}
     {% for project in sorted_projects %}
-    <div class="project-card">
-        <h3>{{ project.title }}</h3>
-        <p>{{ project.excerpt }}</p>
-        <div class="project-details">
-            <p><strong>Technologies:</strong> {{ project.technologies }}</p>
-            <p><strong>Status:</strong> {{ project.status }}</p>
-        </div>
-        <div class="project-tags">
+    {% assign tags_normalized = "" %}
+    {% for tag in project.tags %}
+        {% assign tag_normalized = tag | downcase | replace: ' ', '-' %}
+        {% if forloop.first %}
+            {% assign tags_normalized = tag_normalized %}
+        {% else %}
+            {% assign tags_normalized = tags_normalized | append: "," | append: tag_normalized %}
+        {% endif %}
+    {% endfor %}
+    <article class="card" data-tags="{{ tags_normalized }}">
+        <h3 class="card-title">
+            <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
+        </h3>
+        <p class="card-meta">{{ project.technologies }}</p>
+        <p class="card-excerpt">{{ project.excerpt }}</p>
+        <div class="card-tags">
             {% for tag in project.tags %}
             <span class="tag">{{ tag }}</span>
             {% endfor %}
         </div>
-        <div class="project-links">
-            <a href="{{ project.url | relative_url }}">View Details</a>
+        <div class="card-footer">
+            <a href="{{ project.url | relative_url }}" class="card-link primary">View Details</a>
             {% if project.github_url == "Private Repository" %}
-            <span class="private-repo"><i class="fas fa-lock"></i> Private</span>
+            <span class="card-link disabled"><i class="fas fa-lock" aria-hidden="true"></i> Private</span>
             {% else %}
-            <a href="{{ project.github_url }}" target="_blank" class="github-link"><i class="fab fa-github"></i> GitHub</a>
+            <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="card-link">
+                <i class="fab fa-github" aria-hidden="true"></i> Code
+            </a>
             {% endif %}
         </div>
-    </div>
+    </article>
     {% endfor %}
-</div>
-
-<div class="back-link">
-    <a href="{{ '/' | relative_url }}"><i class="fas fa-arrow-left"></i> Back to main page</a>
 </div>

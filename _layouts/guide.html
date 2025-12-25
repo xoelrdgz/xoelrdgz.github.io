@@ -2,13 +2,27 @@
 layout: default
 ---
 
-<h1>{{ page.title }}</h1>
-<p class="blog-meta">{% if page.last_updated %}Last updated: {{ page.last_updated | date: "%B %d, %Y" }}{% endif %}</p>
+{% assign words = content | number_of_words %}
+{% assign read_time = words | divided_by: 200 | plus: 1 %}
 
-<div class="blog-content">
-    {{ content }}
-</div>
+<article>
+    <div class="back-link">
+        <a href="{{ '/guides/' | relative_url }}"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to guides</a>
+    </div>
 
-<div class="back-link">
-    <a href="{{ '/guides/' | relative_url }}"><i class="fas fa-arrow-left"></i> Back to guides</a>
-</div>
+    <header class="page-header">
+        <h1>{{ page.title }}</h1>
+        <p class="meta">
+            {% if page.last_updated %}Last updated: {{ page.last_updated | date: "%B %d, %Y" }} · {% endif %}{{ read_time }} min read
+        </p>
+    </header>
+
+    <!-- Table of Contents -->
+    <nav class="toc" aria-label="Table of contents">
+        <p class="toc-title">Contents</p>
+    </nav>
+
+    <div class="guide-content">
+        {{ content }}
+    </div>
+</article>

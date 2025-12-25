@@ -2,10 +2,6 @@
 layout: post
 title: "Automation, Abundance, and the Question of Distribution"
 date: 2025-10-05
-read_time: "7 min read"
-terminal_title: xoelrdgz@github:~/blog/automation-abundance
-terminal_path: ~/blog/automation-abundance
-terminal_command: cat post.md
 ---
 
 We are living through the early stages of an automation revolution that may ultimately rival or exceed the Industrial Revolution in its impact on human society. Artificial intelligence, robotics, and advanced manufacturing are rapidly expanding the range of tasks that machines can perform, from driving vehicles to diagnosing diseases to generating creative content.
