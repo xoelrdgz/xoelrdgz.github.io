@@ -3,9 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</title>
+    <title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+    <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | truncate: 160 }}{% else %}{{ site.description | strip_html | truncate: 160 }}{% endif %}">
+    <meta name="author" content="{{ site.title }}">
+    <meta name="keywords" content="computer engineering, software development, cybersecurity, penetration testing, portfolio">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
+    <meta property="og:description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | truncate: 160 }}{% else %}{{ site.description | strip_html | truncate: 160 }}{% endif %}">
+    <meta property="og:site_name" content="{{ site.title }}">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
+    <meta name="twitter:description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | truncate: 160 }}{% else %}{{ site.description | strip_html | truncate: 160 }}{% endif %}">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    
+    <!-- Preload fonts for better performance -->
+    <link rel="preload" href="{{ '/assets/CommitMonoNerdFont-Regular.otf' | relative_url }}" as="font" type="font/otf" crossorigin>
+    <link rel="preload" href="{{ '/assets/BigBlueTerm437NerdFontMono-Regular.ttf' | relative_url }}" as="font" type="font/truetype" crossorigin>
+    
     <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}" type="image/x-icon">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-VHVM23BXT8"></script>
@@ -18,29 +41,25 @@
     </script>
 </head>
 <body>
-    <div class="terminal-container">
-        <div class="terminal-header">
-            <div class="terminal-dots">
-                <div class="dot red"></div>
-                <div class="dot yellow"></div>
-                <div class="dot green"></div>
-            </div>
-            <div class="terminal-title">{{ page.terminal_title }}</div>
-        </div>
+    <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle light/dark mode">
+        <i class="fas fa-sun icon-sun" aria-hidden="true"></i>
+        <i class="fas fa-moon icon-moon" aria-hidden="true"></i>
+    </button>
+    <main class="terminal-container" role="main">
         <div class="terminal-body">
             <div class="terminal-content">
-                <div class="prompt">
-                    <span class="prompt-user">xoelrdgz@github</span>:<span class="prompt-path">{{ page.terminal_path }}</span>$ {{ page.terminal_command }}<span class="cursor">█</span>
+                <div class="prompt" aria-hidden="true">
+                    <span class="prompt-user">xoelrdgz@github</span>:<span class="prompt-path">{{ page.terminal_path }}</span>$ {{ page.terminal_command }}<span class="cursor" aria-hidden="true">█</span>
                 </div>
                 
                 {{ content }}
                 
-                <div class="prompt-footer">
+                <footer class="prompt-footer" aria-hidden="true">
                     <span class="prompt-user">xoelrdgz@github</span>:<span class="prompt-path">{{ page.terminal_path }}</span>$ 
-                </div>
+                </footer>
             </div>
         </div>
-    </div>
+    </main>
     
     <script src="{{ '/js/script.js' | relative_url }}"></script>
 </body>

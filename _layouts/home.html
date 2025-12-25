@@ -2,38 +2,38 @@
 layout: default
 ---
 
-<div class="welcome-message">
+<header class="welcome-message">
     <h1>{{ site.title }}</h1>
     <p class="subtitle">Computer Engineering Student</p>
-    <div class="social-links">
-        <a href="https://github.com/{{ site.github_username }}" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-        <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-        <a href="mailto:{{ site.email }}"><i class="fas fa-envelope"></i> Email</a>
-    </div>
-</div>
+    <nav class="social-links" aria-label="Social links">
+        <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+        <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <a href="mailto:{{ site.email }}" aria-label="Send email"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
+    </nav>
+</header>
 
-<div class="navigation">
-    <div class="nav-item" data-target="about">
+<nav class="navigation" aria-label="Main navigation">
+    <button class="nav-item" data-target="about" type="button" aria-controls="about">
         <span class="nav-command">cat about.txt</span>
-    </div>
-    <div class="nav-item" data-target="projects">
+    </button>
+    <button class="nav-item" data-target="projects" type="button" aria-controls="projects">
         <span class="nav-command">ls projects/</span>
-    </div>
-    <div class="nav-item" data-target="guides">
+    </button>
+    <button class="nav-item" data-target="guides" type="button" aria-controls="guides">
         <span class="nav-command">ls guides/</span>
-    </div>
-    <div class="nav-item" data-target="blog">
+    </button>
+    <button class="nav-item" data-target="blog" type="button" aria-controls="blog">
         <span class="nav-command">ls blog/</span>
-    </div>
-    <div class="nav-item" data-target="contact">
+    </button>
+    <button class="nav-item" data-target="contact" type="button" aria-controls="contact">
         <span class="nav-command">contact.sh</span>
-    </div>
-</div>
+    </button>
+</nav>
 
-<div id="about" class="section active">
-    <h2>// ABOUT ME</h2>
-    <p>I'm Xoel Rodriguez, a Computer Engineering student at the University of Santiago de Compostela. I'm passionate about both software development and cybersecurity, with a particular focus on penetration testing.</p>
-    <p>As I approach graduation, I'm actively seeking opportunities to apply my skills in real-world projects and contribute to innovative technology solutions.</p>
+<section id="about" class="section active" aria-labelledby="about-heading">
+    <h2 id="about-heading">// ABOUT ME</h2>
+    <p>Computer Engineering student at the University of Santiago de Compostela with a focus on software development and cybersecurity. Interested in penetration testing and building secure, efficient systems.</p>
+    <p>Currently seeking opportunities to apply technical skills in real-world projects and contribute to technology solutions.</p>
     
     <h3>// EDUCATION</h3>
     <div class="education">
@@ -81,10 +81,10 @@ layout: default
             <span class="skill-tag">Critical Thinking</span>
         </div>
     </div>
-</div>
+</section>
 
-<div id="projects" class="section">
-    <h2>// PROJECTS</h2>
+<section id="projects" class="section" aria-labelledby="projects-heading">
+    <h2 id="projects-heading">// PROJECTS</h2>
     <div class="projects-grid">
         {% assign sorted_projects = site.projects | sort: "date" | reverse %}
         {% for project in sorted_projects limit:2 %}
@@ -103,19 +103,19 @@ layout: default
             <div class="project-links">
                 <a href="{{ project.url | relative_url }}">View Details</a>
                 {% if project.github_url == "Private Repository" %}
-                <span class="private-repo"><i class="fas fa-lock"></i> Private</span>
+                <span class="private-repo" aria-label="Private repository"><i class="fas fa-lock" aria-hidden="true"></i> Private</span>
                 {% else %}
-                <a href="{{ project.github_url }}" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                 {% endif %}
             </div>
         </div>
         {% endfor %}
     </div>
-    <p class="view-more"><a href="{{ '/projects/' | relative_url }}">View all projects →</a></p>
-</div>
+    <p class="view-more"><a href="{{ '/projects/' | relative_url }}">View all projects</a></p>
+</section>
 
-<div id="guides" class="section">
-    <h2>// GUIDES & TUTORIALS</h2>
+<section id="guides" class="section" aria-labelledby="guides-heading">
+    <h2 id="guides-heading">// GUIDES & TUTORIALS</h2>
     <div class="guides-list">
         {% for guide in site.guides limit:2 %}
         <div class="guide-item">
@@ -126,43 +126,43 @@ layout: default
                 <span class="tag">{{ topic }}</span>
                 {% endfor %}
             </div>
-            <p><a href="{{ guide.url | relative_url }}">Read guide →</a></p>
+            <p><a href="{{ guide.url | relative_url }}">Read guide</a></p>
         </div>
         {% endfor %}
     </div>
-    <p class="view-more"><a href="{{ '/guides/' | relative_url }}">View all guides →</a></p>
-</div>
+    <p class="view-more"><a href="{{ '/guides/' | relative_url }}">View all guides</a></p>
+</section>
 
-<div id="blog" class="section">
-    <h2>// BLOG</h2>
+<section id="blog" class="section" aria-labelledby="blog-heading">
+    <h2 id="blog-heading">// BLOG</h2>
     <div class="blog-list">
         {% for post in site.posts limit:2 %}
         <div class="blog-item">
             <h3>{{ post.title }}</h3>
             <p class="blog-meta">Published: {{ post.date | date: "%B %d, %Y" }} | {{ post.read_time }}</p>
             <p>{{ post.excerpt }}</p>
-            <p><a href="{{ post.url | relative_url }}">Read more →</a></p>
+            <p><a href="{{ post.url | relative_url }}">Read more</a></p>
         </div>
         {% endfor %}
     </div>
-    <p class="view-more"><a href="{{ '/blog/' | relative_url }}">Read more articles →</a></p>
-</div>
+    <p class="view-more"><a href="{{ '/blog/' | relative_url }}">Read more articles</a></p>
+</section>
 
-<div id="contact" class="section">
-    <h2>// CONTACT</h2>
-    <p>I'm actively seeking opportunities to apply my skills in software development and cybersecurity. Feel free to reach out if you have any questions, collaboration proposals, or potential job opportunities.</p>
+<section id="contact" class="section" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">// CONTACT</h2>
+    <p>Open to opportunities in software development and cybersecurity. Available for questions, collaboration proposals, or potential positions.</p>
     <div class="contact-methods">
         <div class="contact-item">
-            <i class="fas fa-envelope"></i>
+            <i class="fas fa-envelope" aria-hidden="true"></i>
             <a href="mailto:{{ site.email }}">{{ site.email }}</a>
         </div>
         <div class="contact-item">
-            <i class="fab fa-github"></i>
-            <a href="https://github.com/{{ site.github_username }}" target="_blank">github.com/{{ site.github_username }}</a>
+            <i class="fab fa-github" aria-hidden="true"></i>
+            <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">github.com/{{ site.github_username }}</a>
         </div>
         <div class="contact-item">
-            <i class="fab fa-linkedin"></i>
-            <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank">linkedin.com/in/{{ site.linkedin_username }}</a>
+            <i class="fab fa-linkedin" aria-hidden="true"></i>
+            <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer">linkedin.com/in/{{ site.linkedin_username }}</a>
         </div>
     </div>
-</div>
+</section>
