@@ -100,6 +100,58 @@
   background-color: rgba(0, 0, 0, 0.06);
 }
 
+[data-theme="light"] .blog-content pre {
+  background-color: #f8f8f8;
+  border-color: #d0d0d0;
+}
+
+[data-theme="light"] .blog-content pre code {
+  color: #1a1a1a;
+}
+
+/* Light mode syntax highlighting */
+[data-theme="light"] .highlight .k,
+[data-theme="light"] .highlight .kd,
+[data-theme="light"] .highlight .kn,
+[data-theme="light"] .highlight .kp,
+[data-theme="light"] .highlight .kr,
+[data-theme="light"] .highlight .kt {
+  color: #0033b3;
+}
+
+[data-theme="light"] .highlight .s,
+[data-theme="light"] .highlight .s1,
+[data-theme="light"] .highlight .s2,
+[data-theme="light"] .highlight .se {
+  color: #067d17;
+}
+
+[data-theme="light"] .highlight .c,
+[data-theme="light"] .highlight .c1,
+[data-theme="light"] .highlight .cm {
+  color: #8c8c8c;
+}
+
+[data-theme="light"] .highlight .nf,
+[data-theme="light"] .highlight .nb {
+  color: #00627a;
+}
+
+[data-theme="light"] .highlight .mi,
+[data-theme="light"] .highlight .mf {
+  color: #1750eb;
+}
+
+[data-theme="light"] .highlight .o,
+[data-theme="light"] .highlight .p {
+  color: #1a1a1a;
+}
+
+[data-theme="light"] .highlight .n,
+[data-theme="light"] .highlight .nv {
+  color: #1a1a1a;
+}
+
 [data-theme="light"] .certifications li {
   border-bottom-color: rgba(0, 0, 0, 0.05);
 }
@@ -843,6 +895,21 @@ h1,
 
 .blog-content a:hover {
   color: var(--terminal-light-gray);
+}
+
+/* Images */
+.blog-content img {
+  display: block;
+  margin: 20px auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+}
+
+.blog-content p img {
+  display: block;
+  margin: 20px auto;
 }
 
 /* Tables */
