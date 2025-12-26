@@ -30,7 +30,6 @@ This project implements a complete security hardening solution for Ubuntu Server
 | Metric | Before | After | Change |
 |--------|--------|-------|--------|
 | **Lynis Hardening Score** | 62 | 84 | **+22 points** |
-| **AppArmor Profiles in Enforce** | 112 | 119 | +7 |
 | **Unconfined Profiles** | 7 | 0 | -7 |
 | **Lynis Suggestions** | 35 | 23 | -12 |
 | **Security Tools Installed** | 0 | 7 | +7 |
@@ -91,17 +90,17 @@ This project implements a complete security hardening solution for Ubuntu Server
 | Network | 3.3.5 | Reject secure ICMP redirects | L1 |
 | Network | 3.3.9 | Log suspicious packets (martians) | L1 |
 | Network | 3.3.10 | Enable TCP SYN cookies | L1 |
-| Firewall | 3.5.x | Configure nftables firewall | L1 |
-| SSH | 5.1.x | SSH server hardening | L1 |
-| Sudo | 5.2.x | Sudo configuration | L1 |
-| PAM | 5.3.x | PAM password policies | L1 |
+| Firewall | x | Configure nftables firewall | L1 |
+| SSH | x | SSH server hardening | L1 |
+| Sudo | x | Sudo configuration | L1 |
+| PAM | x | PAM password policies | L1 |
 | Auth | 5.4.1.4 | Enforce SHA512 password hashing | L1 |
 | Auth | 5.4.1.5 | Configure inactive password lock | L1 |
 | Auth | 5.4.2.1 | Ensure root is only UID 0 account | L1 |
 | Logging | 6.1.3.4 | Configure rsyslog file permissions | L1 |
 | Audit | 6.2.1.2 | Enable auditd service | L2 |
 | Audit | 6.2.2.3 | Configure disk full action | L2 |
-| Audit | 6.2.3.x | Comprehensive audit rules | L2 |
+| Audit | x | Comprehensive audit rules | L2 |
 | Audit | 6.2.3.20 | Make audit configuration immutable | L2 |
 | Integrity | 6.3.1 | Install and configure AIDE | L1 |
 
@@ -121,52 +120,6 @@ The solution implements a six-phase hardening workflow:
 | 4. Lynis Improvements | Additional hardening based on Lynis suggestions | 12 additional fixes |
 | 5. Configure Firewall | Deploy nftables with SSH rate limiting | Default-deny policy |
 | 6. Generate Report | Post-hardening analysis and comparison | Score: 84 (+22 points) |
-
-### Project Structure
-
-```
-hardening-project/
-├── README.md
-├── LICENSE
-├── CONTRIBUTING.md
-│
-├── scripts/                          # Bash implementation
-│   ├── 00-cis-hardening-main.sh      # Main orchestrator
-│   ├── 01-*.sh to 33-*.sh            # Individual CIS controls
-│   ├── 40-install-security-tools.sh  # Security tools installer
-│   ├── 41-lynis-improvements.sh      # Lynis score improvements
-│   ├── 42-configure-nftables.sh      # Firewall configuration
-│   └── cis-analyze.sh                # Security analysis with Lynis
-│
-├── ansible/
-│   ├── site.yml                      # Main playbook
-│   ├── ansible.cfg                   # Configuration
-│   ├── requirements.yml              # Collection dependencies
-│   ├── group_vars/
-│   │   └── all/
-│   │       ├── main.yml              # Global variables
-│   │       └── vault.yml             # Encrypted secrets (GRUB password)
-│   └── roles/
-│       └── cis_hardening/
-│           ├── defaults/main.yml     # Default variables
-│           ├── handlers/main.yml     # Service handlers
-│           ├── tasks/
-│           │   ├── section0_security_tools.yml
-│           │   ├── section0_lynis_improvements.yml
-│           │   └── section1-6_*.yml  # CIS sections
-│           ├── templates/            # 15 Jinja2 templates
-│           │   ├── nftables.conf.j2
-│           │   ├── fail2ban_jail.local.j2
-│           │   └── sshd_cis.conf.j2
-│           └── vars/
-│               ├── level1.yml        # Level 1 profile
-│               └── level2.yml        # Level 2 profile
-│
-└── docs/
-    ├── workflow.md                   # Detailed workflow documentation
-    ├── initial_state_report.md       # Pre-hardening assessment
-    └── hardening_results_report.md   # Post-hardening results
-```
 
 ---
 
@@ -232,20 +185,14 @@ The role supports both CIS Level 1 and Level 2 profiles:
 | MaxAuthTries | 6 | 3 | 5.1.6 |
 | ClientAliveInterval | 0 | 300 | 5.1.7 |
 | PermitRootLogin | yes | no | 5.1.20 |
-| X11Forwarding | yes | no | 5.1.x |
-| LogLevel | INFO | VERBOSE | 5.1.x |
-| Banner | none | /etc/issue.net | 5.1.x |
-| MaxStartups | default | 10:30:60 | 5.1.x |
+| X11Forwarding | yes | no | x |
+| LogLevel | INFO | VERBOSE | x |
+| Banner | none | /etc/issue.net | x |
+| MaxStartups | default | 10:30:60 | x |
 
 ### AppArmor Improvements
 
-| Metric | Before | After |
-|--------|--------|-------|
-| Profiles Loaded | 119 | 119 |
-| Profiles in Enforce Mode | 112 | 119 |
-| Profiles Unconfined | 7 | 0 |
-
-All 7 LXC-related profiles (lxc-attach, lxc-create, etc.) were moved to enforce mode.
+Applied 119 profiles in enforce mode, eliminating all unconfined profiles.
 
 ---
 
@@ -270,7 +217,6 @@ All 7 LXC-related profiles (lxc-attach, lxc-create, etc.) were moved to enforce 
 | Initial (default Ubuntu 24.04) | 62 | baseline |
 | After CIS controls | ~75 | +13 |
 | After Lynis improvements | 84 | +9 |
-| With compiler removal (optional) | ~90 | +6 |
 
 ### Additional Lynis Improvements Applied
 
@@ -467,14 +413,3 @@ findmnt /dev/shm -o OPTIONS | grep noexec
 - Lynis scoring provides measurable security improvement metrics
 - Handler-based notifications allow controlled maintenance windows
 - Documentation is critical for reproducibility and compliance audits
-
----
-
-## References
-
-- [CIS Ubuntu Linux 24.04 LTS Benchmark v1.0.0](https://www.cisecurity.org/benchmark/ubuntu_linux)
-- [Lynis Security Auditing Tool](https://cisofy.com/lynis/)
-- [Ansible Documentation](https://docs.ansible.com/)
-- [Ubuntu Security Guide](https://ubuntu.com/security)
-- [NIST SP 800-123: Guide to General Server Security](https://csrc.nist.gov/publications/detail/sp/800-123/final)
-- [NIST SP 800-53: Security and Privacy Controls](https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final)

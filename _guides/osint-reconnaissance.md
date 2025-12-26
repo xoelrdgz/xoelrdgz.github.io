@@ -422,4 +422,3 @@ Key principles:
 5. Protect your own operational security
 
 The more thorough your OSINT phase, the more effective your subsequent testing will be. Practice these techniques regularly to develop intuition for where valuable information hides.
-

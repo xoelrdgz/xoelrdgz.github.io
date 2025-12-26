@@ -337,7 +337,7 @@ DNS translates human-readable domain names to IP addresses.
 
 | Type | Purpose | Example |
 |------|---------|---------|
-| A | IPv4 address | www.example.com -> 93.184.216.34 |
+| A | IPv4 address | <www.example.com> -> 93.184.216.34 |
 | AAAA | IPv6 address | IPv6 equivalent of A |
 | CNAME | Alias | www -> example.com |
 | MX | Mail server | example.com -> mail.example.com |
@@ -478,4 +478,3 @@ Key takeaways:
 5. Supporting protocols like DNS, DHCP, and ARP make networking practical
 
 These fundamentals remain constant even as specific technologies evolve.
-

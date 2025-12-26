@@ -440,4 +440,3 @@ Key takeaways:
 5. Aliases save time
 
 The more comfortable you become with these tools, the more naturally they'll integrate into your daily workflow.
-
