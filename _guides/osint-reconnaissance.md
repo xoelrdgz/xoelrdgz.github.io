@@ -7,6 +7,7 @@ topics:
   - information-gathering
   - security
   - penetration-testing
+difficulty: intermediate
 last_updated: 2025-10-14
 terminal_title: xoelrdgz@github:~/guides/osint-reconnaissance
 terminal_path: ~/guides/osint-reconnaissance

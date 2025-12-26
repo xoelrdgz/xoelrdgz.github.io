@@ -10,6 +10,8 @@ topics:
   - privilege escalation
   - vulnerability exploitation
   - enumeration
+difficulty: beginner
+featured: true
 last_updated: 2025-09-10
 terminal_title: xoelrdgz@github:~/guides/cap-writeup
 terminal_path: ~/guides/cap-writeup

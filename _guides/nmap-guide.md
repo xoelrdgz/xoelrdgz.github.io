@@ -8,6 +8,8 @@ topics:
   - port-scanning
   - network-security
   - penetration-testing
+difficulty: intermediate
+featured: true
 last_updated: 2025-08-26
 terminal_title: xoelrdgz@github:~/guides/nmap-guide
 terminal_path: ~/guides/nmap-guide

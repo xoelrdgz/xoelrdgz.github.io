@@ -11,11 +11,11 @@ title: Guides
 {% comment %} Collect all unique topics {% endcomment %}
 {% assign all_topics = "" | split: "" %}
 {% for guide in site.guides %}
-    {% for topic in guide.topics %}
-        {% unless all_topics contains topic %}
-            {% assign all_topics = all_topics | push: topic %}
-        {% endunless %}
-    {% endfor %}
+{% for topic in guide.topics %}
+{% unless all_topics contains topic %}
+{% assign all_topics = all_topics | push: topic %}
+{% endunless %}
+{% endfor %}
 {% endfor %}
 {% assign all_topics = all_topics | sort %}
 
@@ -26,32 +26,31 @@ title: Guides
     {% endfor %}
 </div>
 
-<div class="cards-grid">
+<div class="guides-list">
     {% for guide in site.guides %}
     {% assign topics_normalized = "" %}
     {% for topic in guide.topics %}
-        {% assign topic_normalized = topic | downcase | replace: ' ', '-' %}
-        {% if forloop.first %}
-            {% assign topics_normalized = topic_normalized %}
-        {% else %}
-            {% assign topics_normalized = topics_normalized | append: "," | append: topic_normalized %}
-        {% endif %}
+    {% assign topic_normalized = topic | downcase | replace: ' ', '-' %}
+    {% if forloop.first %}
+    {% assign topics_normalized = topic_normalized %}
+    {% else %}
+    {% assign topics_normalized = topics_normalized | append: "," | append: topic_normalized %}
+    {% endif %}
     {% endfor %}
-    <article class="card" data-tags="{{ topics_normalized }}">
-        <h3 class="card-title">
-            <a href="{{ guide.url | relative_url }}">{{ guide.title }}</a>
-        </h3>
-        {% if guide.last_updated %}
-        <p class="card-meta">Last updated: {{ guide.last_updated | date: "%B %d, %Y" }}</p>
-        {% endif %}
-        <p class="card-excerpt">{{ guide.excerpt }}</p>
-        <div class="card-tags">
-            {% for topic in guide.topics limit:5 %}
-            <span class="tag">{{ topic }}</span>
-            {% endfor %}
-        </div>
-        <div class="card-footer">
-            <a href="{{ guide.url | relative_url }}" class="card-link primary">Read Guide</a>
+    <article class="guide-card" data-tags="{{ topics_normalized }}">
+        <div class="guide-content">
+            <h3 class="guide-title">
+                <a href="{{ guide.url | relative_url }}">{{ guide.title }}</a>
+            </h3>
+            <p class="guide-excerpt">{{ guide.excerpt | truncatewords: 15 }}</p>
+            <div class="guide-topics">
+                {% for topic in guide.topics %}
+                <span>{{ topic }}</span>
+                {% unless forloop.last %}<span class="topic-sep">/</span>{% endunless %}
+                {% endfor %}
+            </div>
+            <a href="{{ guide.url | relative_url }}" class="guide-link">Read Guide <i class="fas fa-arrow-right"
+                    aria-hidden="true"></i></a>
         </div>
     </article>
     {% endfor %}

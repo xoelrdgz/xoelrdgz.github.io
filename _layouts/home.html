@@ -10,14 +10,20 @@ layout: default
             Building secure systems. Breaking insecure ones.
         </p>
         <div class="hero-links">
-            <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer" class="hero-link" aria-label="GitHub Profile">
+            <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer"
+                class="hero-link" aria-label="GitHub Profile">
                 <i class="fab fa-github" aria-hidden="true"></i> GitHub
             </a>
-            <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer" class="hero-link" aria-label="LinkedIn Profile">
+            <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer"
+                class="hero-link" aria-label="LinkedIn Profile">
                 <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
             </a>
             <a href="mailto:{{ site.email }}" class="hero-link" aria-label="Send email">
                 <i class="fas fa-envelope" aria-hidden="true"></i> Email
+            </a>
+            <a href="{{ '/assets/cv.pdf' | relative_url }}" download rel="noopener" class="hero-link cv-download"
+                aria-label="Download CV">
+                <i class="fas fa-file-download" aria-hidden="true"></i> CV
             </a>
         </div>
     </div>
@@ -55,13 +61,24 @@ layout: default
     <div class="about-content">
         <div class="about-intro">
             <p>
-                It started with an old Acer laptop running Windows XP and a dust covered desktop with Windows Server 2003 at my parents' grocery distribution warehouse. They weren't fast, and they certainly weren't powerful, but for me, it was an infinite puzzle. I spent my childhood trying to understand how it all worked. That old hardware sparked a curiosity that never went away: I needed to know what was happening behind the screen.
+                It started with an old Acer laptop running Windows XP and a dust covered desktop with Windows Server
+                2003 at my parents' grocery distribution warehouse. They weren't fast, and they certainly weren't
+                powerful, but for me, it was an infinite puzzle. I spent my childhood trying to understand how it all
+                worked. That old hardware sparked a curiosity that never went away: I needed to know what was happening
+                behind the screen.
             </p>
             <p>
-                That drive led me to the University of Santiago de Compostela, where I’ve turned that tinkering into an engineering discipline. Today, I operate at the intersection of software development and cybersecurity. I realized early on that these aren't separate fields; to build resilient architecture, you have to think like an adversary. To exploit a vulnerability, you have to understand the design decisions that created it.
+                That drive led me to the University of Santiago de Compostela, where I’ve turned that tinkering into an
+                engineering discipline. Today, I operate at the intersection of software development and cybersecurity.
+                I realized early on that these aren't separate fields; to build resilient architecture, you have to
+                think like an adversary. To exploit a vulnerability, you have to understand the design decisions that
+                created it.
             </p>
             <p>
-                My work is grounded in a belief that technology carries weight. Beyond the technical challenge of code, I am driven by the broader implications of the systems we build, advocating for privacy, open knowledge, and the responsibility that comes with digital engineering. Because at the end of the day, everything we create shapes the world we live in.
+                My work is grounded in a belief that technology carries weight. Beyond the technical challenge of code,
+                I am driven by the broader implications of the systems we build, advocating for privacy, open knowledge,
+                and the responsibility that comes with digital engineering. Because at the end of the day, everything we
+                create shapes the world we live in.
             </p>
         </div>
 
@@ -78,10 +95,7 @@ layout: default
                     <span class="cert-name">Advanced Cybersecurity in Operational Technology Environments</span>
                     <span class="cert-issuer">MainJobs / Aprendea</span>
                 </li>
-                <li>
-                    <span class="cert-name">B2 First Certificate in English</span>
-                    <span class="cert-issuer">Cambridge English</span>
-                </li>
+
             </ul>
         </div>
 
@@ -141,22 +155,29 @@ layout: default
         <h2 id="projects-heading" class="section-title">Projects</h2>
         <p class="section-subtitle">Selected work from recent years</p>
     </div>
-    
-    <div class="cards-grid">
-        {% assign sorted_projects = site.projects | sort: "date" | reverse %}
+
+    <div class="projects-grid">
+        {% assign featured_projects = site.projects | where: "featured", true | sort: "date" | reverse %}
+        {% assign other_projects = site.projects | where_exp: "p", "p.featured != true" | sort: "date" | reverse %}
+        {% assign sorted_projects = featured_projects | concat: other_projects %}
         {% for project in sorted_projects limit:3 %}
-        <article class="card">
-            <h3 class="card-title">
+        <article class="project-card">
+            <div class="project-card-header">
+                <span class="project-badge">PROJECT</span>
+                {% if project.featured %}<span class="featured-badge"><i class="fas fa-star" aria-hidden="true"></i>
+                    Featured</span>{% endif %}
+            </div>
+            <h3 class="project-title">
                 <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
             </h3>
-            <p class="card-meta">{{ project.technologies }}</p>
-            <p class="card-excerpt">{{ project.excerpt }}</p>
-            <div class="card-tags">
-                {% for tag in project.tags %}
+            <p class="project-tech">{{ project.technologies }}</p>
+            <p class="project-excerpt">{{ project.excerpt | truncatewords: 15 }}</p>
+            <div class="project-tags">
+                {% for tag in project.tags limit: 3 %}
                 <span class="tag">{{ tag }}</span>
                 {% endfor %}
             </div>
-            <div class="card-footer">
+            <div class="project-footer">
                 <a href="{{ project.url | relative_url }}" class="card-link primary">View Details</a>
                 {% if project.github_url == "Private Repository" %}
                 <span class="card-link disabled"><i class="fas fa-lock" aria-hidden="true"></i> Private</span>
@@ -169,7 +190,7 @@ layout: default
         </article>
         {% endfor %}
     </div>
-    
+
     <div class="view-more">
         <a href="{{ '/projects/' | relative_url }}" class="view-more-link">
             View all projects <i class="fas fa-arrow-right" aria-hidden="true"></i>
@@ -182,26 +203,38 @@ layout: default
         <h2 id="guides-heading" class="section-title">Guides</h2>
         <p class="section-subtitle">Technical writeups and tutorials</p>
     </div>
-    
-    <div class="cards-grid">
-        {% for guide in site.guides limit:3 %}
-        <article class="card">
-            <h3 class="card-title">
-                <a href="{{ guide.url | relative_url }}">{{ guide.title }}</a>
-            </h3>
-            <p class="card-excerpt">{{ guide.excerpt }}</p>
-            <div class="card-tags">
-                {% for topic in guide.topics %}
-                <span class="tag">{{ topic }}</span>
-                {% endfor %}
-            </div>
-            <div class="card-footer">
-                <a href="{{ guide.url | relative_url }}" class="card-link primary">Read Guide</a>
+
+    <div class="guides-list">
+        {% assign featured_guides = site.guides | where: "featured", true %}
+        {% assign other_guides = site.guides | where_exp: "g", "g.featured != true" %}
+        {% assign sorted_guides = featured_guides | concat: other_guides %}
+        {% for guide in sorted_guides limit:3 %}
+        <article class="guide-card">
+            <div class="guide-content">
+                <div class="guide-header-meta">
+                    {% if guide.difficulty %}
+                    <span class="difficulty-badge {{ guide.difficulty }}">{{ guide.difficulty }}</span>
+                    {% endif %}
+                    {% if guide.featured %}<span class="featured-badge"><i class="fas fa-star" aria-hidden="true"></i>
+                        Featured</span>{% endif %}
+                </div>
+                <h3 class="guide-title">
+                    <a href="{{ guide.url | relative_url }}">{{ guide.title }}</a>
+                </h3>
+                <p class="guide-excerpt">{{ guide.excerpt | truncatewords: 15 }}</p>
+                <div class="guide-topics">
+                    {% for topic in guide.topics %}
+                    <span>{{ topic }}</span>
+                    {% unless forloop.last %}<span class="topic-sep">/</span>{% endunless %}
+                    {% endfor %}
+                </div>
+                <a href="{{ guide.url | relative_url }}" class="guide-link">Read Guide <i class="fas fa-arrow-right"
+                        aria-hidden="true"></i></a>
             </div>
         </article>
         {% endfor %}
     </div>
-    
+
     <div class="view-more">
         <a href="{{ '/guides/' | relative_url }}" class="view-more-link">
             View all guides <i class="fas fa-arrow-right" aria-hidden="true"></i>
@@ -214,24 +247,31 @@ layout: default
         <h2 id="blog-heading" class="section-title">Blog</h2>
         <p class="section-subtitle">Thoughts on technology and software</p>
     </div>
-    
-    <div class="cards-grid">
+
+    <div class="blog-list">
         {% for post in site.posts limit:3 %}
         {% assign words = post.content | number_of_words %}
         {% assign read_time = words | divided_by: 200 | plus: 1 %}
-        <article class="card">
-            <h3 class="card-title">
-                <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-            </h3>
-            <p class="card-meta">{{ post.date | date: "%B %d, %Y" }} · {{ read_time }} min read</p>
-            <p class="card-excerpt">{{ post.content | markdownify | strip_html | truncatewords: 25 }}</p>
-            <div class="card-footer">
-                <a href="{{ post.url | relative_url }}" class="card-link primary">Read Article</a>
+        <article class="blog-card">
+            <div class="blog-date">
+                <span class="blog-month">{{ post.date | date: "%b" }}</span>
+                <span class="blog-day">{{ post.date | date: "%d" }}</span>
+            </div>
+            <div class="blog-content">
+                <h3 class="blog-title">
+                    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                </h3>
+                <p class="blog-excerpt">{{ post.content | markdownify | strip_html | truncatewords: 15 }}</p>
+                <div class="blog-footer">
+                    <span class="blog-read-time">{{ read_time }} min read</span>
+                    <a href="{{ post.url | relative_url }}" class="blog-link">Read Article <i class="fas fa-arrow-right"
+                            aria-hidden="true"></i></a>
+                </div>
             </div>
         </article>
         {% endfor %}
     </div>
-    
+
     <div class="view-more">
         <a href="{{ '/blog/' | relative_url }}" class="view-more-link">
             View all articles <i class="fas fa-arrow-right" aria-hidden="true"></i>
@@ -244,17 +284,19 @@ layout: default
         <h2 id="contact-heading" class="section-title">Contact</h2>
         <p class="section-subtitle">Open to opportunities and collaboration</p>
     </div>
-    
+
     <div class="contact-grid">
         <a href="mailto:{{ site.email }}" class="contact-button">
             <i class="fas fa-envelope" aria-hidden="true"></i>
             <span>{{ site.email }}</span>
         </a>
-        <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer" class="contact-button">
+        <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer"
+            class="contact-button">
             <i class="fab fa-github" aria-hidden="true"></i>
             <span>github.com/{{ site.github_username }}</span>
         </a>
-        <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer" class="contact-button">
+        <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer"
+            class="contact-button">
             <i class="fab fa-linkedin" aria-hidden="true"></i>
             <span>linkedin.com/in/{{ site.linkedin_username }}</span>
         </a>

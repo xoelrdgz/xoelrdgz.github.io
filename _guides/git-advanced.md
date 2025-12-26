@@ -7,6 +7,7 @@ topics:
   - collaboration
   - workflow
   - development
+difficulty: intermediate
 last_updated: 2025-12-03
 terminal_title: xoelrdgz@github:~/guides/git-advanced
 terminal_path: ~/guides/git-advanced

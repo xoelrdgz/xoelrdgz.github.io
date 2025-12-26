@@ -25,4 +25,33 @@ layout: default
     <div class="blog-content">
         {{ content }}
     </div>
+
+    {% assign posts = site.posts %}
+    {% assign current_index = nil %}
+    {% for p in posts %}
+    {% if p.url == page.url %}
+    {% assign current_index = forloop.index0 %}
+    {% endif %}
+    {% endfor %}
+
+    {% if current_index %}
+    <nav class="article-nav" aria-label="Blog navigation">
+        {% assign next_index = current_index | plus: 1 %}
+        {% if next_index < posts.size %} {% assign older_post=posts[next_index] %} <a
+            href="{{ older_post.url | relative_url }}" class="article-nav-link prev">
+            <span class="article-nav-label">← Older</span>
+            <span class="article-nav-title">{{ older_post.title }}</span>
+            </a>
+            {% endif %}
+
+            {% if current_index > 0 %}
+            {% assign prev_index = current_index | minus: 1 %}
+            {% assign newer_post = posts[prev_index] %}
+            <a href="{{ newer_post.url | relative_url }}" class="article-nav-link next">
+                <span class="article-nav-label">Newer →</span>
+                <span class="article-nav-title">{{ newer_post.title }}</span>
+            </a>
+            {% endif %}
+    </nav>
+    {% endif %}
 </article>

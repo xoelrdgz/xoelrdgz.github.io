@@ -7,13 +7,22 @@ layout: default
 
 <article>
     <div class="back-link">
-        <a href="{{ '/guides/' | relative_url }}"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to guides</a>
+        <a href="{{ '/guides/' | relative_url }}"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to
+            guides</a>
     </div>
 
     <header class="page-header">
+        <div class="page-header-meta">
+            {% if page.difficulty %}
+            <span class="difficulty-badge {{ page.difficulty }}">{{ page.difficulty }}</span>
+            {% endif %}
+            {% if page.featured %}<span class="featured-badge"><i class="fas fa-star" aria-hidden="true"></i>
+                Featured</span>{% endif %}
+        </div>
         <h1>{{ page.title }}</h1>
         <p class="meta">
-            {% if page.last_updated %}Last updated: {{ page.last_updated | date: "%B %d, %Y" }} · {% endif %}{{ read_time }} min read
+            {% if page.last_updated %}Last updated: {{ page.last_updated | date: "%B %d, %Y" }} · {% endif %}{{
+            read_time }} min read
         </p>
     </header>
 
@@ -25,4 +34,33 @@ layout: default
     <div class="guide-content">
         {{ content }}
     </div>
+
+    {% assign guides = site.guides %}
+    {% assign current_index = nil %}
+    {% for g in guides %}
+    {% if g.url == page.url %}
+    {% assign current_index = forloop.index0 %}
+    {% endif %}
+    {% endfor %}
+
+    {% if current_index %}
+    <nav class="article-nav" aria-label="Guide navigation">
+        {% if current_index > 0 %}
+        {% assign prev_index = current_index | minus: 1 %}
+        {% assign prev_guide = guides[prev_index] %}
+        <a href="{{ prev_guide.url | relative_url }}" class="article-nav-link prev">
+            <span class="article-nav-label">← Previous</span>
+            <span class="article-nav-title">{{ prev_guide.title }}</span>
+        </a>
+        {% endif %}
+
+        {% assign next_index = current_index | plus: 1 %}
+        {% if next_index < guides.size %} {% assign next_guide=guides[next_index] %} <a
+            href="{{ next_guide.url | relative_url }}" class="article-nav-link next">
+            <span class="article-nav-label">Next →</span>
+            <span class="article-nav-title">{{ next_guide.title }}</span>
+            </a>
+            {% endif %}
+    </nav>
+    {% endif %}
 </article>

@@ -4,6 +4,7 @@ title: "Hardening Ubuntu Server 24.04 LTS with CIS Benchmarks"
 excerpt: "A comprehensive security hardening solution implementing 30+ CIS Benchmark controls, integrated Lynis auditing, automated security tools installation, and enterprise-grade nftables firewall configuration through Bash scripts and an idempotent Ansible role. Achieved a Lynis score improvement from 62 to 84 (+22 points)."
 technologies: "Bash, Ansible, Lynis, auditd, AppArmor, AIDE, nftables, Fail2Ban, rkhunter, PAM"
 status: "Completed"
+featured: true
 tags: 
   - Security
   - System Administration

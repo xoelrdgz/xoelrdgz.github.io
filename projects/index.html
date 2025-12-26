@@ -11,11 +11,11 @@ title: Projects
 {% comment %} Collect all unique tags {% endcomment %}
 {% assign all_tags = "" | split: "" %}
 {% for project in site.projects %}
-    {% for tag in project.tags %}
-        {% unless all_tags contains tag %}
-            {% assign all_tags = all_tags | push: tag %}
-        {% endunless %}
-    {% endfor %}
+{% for tag in project.tags %}
+{% unless all_tags contains tag %}
+{% assign all_tags = all_tags | push: tag %}
+{% endunless %}
+{% endfor %}
 {% endfor %}
 {% assign all_tags = all_tags | sort %}
 
@@ -26,30 +26,31 @@ title: Projects
     {% endfor %}
 </div>
 
-<div class="cards-grid">
+<div class="projects-grid">
     {% assign sorted_projects = site.projects | sort: "date" | reverse %}
     {% for project in sorted_projects %}
     {% assign tags_normalized = "" %}
     {% for tag in project.tags %}
-        {% assign tag_normalized = tag | downcase | replace: ' ', '-' %}
-        {% if forloop.first %}
-            {% assign tags_normalized = tag_normalized %}
-        {% else %}
-            {% assign tags_normalized = tags_normalized | append: "," | append: tag_normalized %}
-        {% endif %}
+    {% assign tag_normalized = tag | downcase | replace: ' ', '-' %}
+    {% if forloop.first %}
+    {% assign tags_normalized = tag_normalized %}
+    {% else %}
+    {% assign tags_normalized = tags_normalized | append: "," | append: tag_normalized %}
+    {% endif %}
     {% endfor %}
-    <article class="card" data-tags="{{ tags_normalized }}">
-        <h3 class="card-title">
+    <article class="project-card" data-tags="{{ tags_normalized }}">
+        <span class="project-badge">PROJECT</span>
+        <h3 class="project-title">
             <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
         </h3>
-        <p class="card-meta">{{ project.technologies }}</p>
-        <p class="card-excerpt">{{ project.excerpt }}</p>
-        <div class="card-tags">
+        <p class="project-tech">{{ project.technologies }}</p>
+        <p class="project-excerpt">{{ project.excerpt | truncatewords: 15 }}</p>
+        <div class="project-tags">
             {% for tag in project.tags %}
             <span class="tag">{{ tag }}</span>
             {% endfor %}
         </div>
-        <div class="card-footer">
+        <div class="project-footer">
             <a href="{{ project.url | relative_url }}" class="card-link primary">View Details</a>
             {% if project.github_url == "Private Repository" %}
             <span class="card-link disabled"><i class="fas fa-lock" aria-hidden="true"></i> Private</span>

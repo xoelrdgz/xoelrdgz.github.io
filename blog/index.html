@@ -8,18 +8,25 @@ title: Blog
     <p class="meta">Thoughts on technology, software, and the digital landscape</p>
 </header>
 
-<div class="cards-grid">
+<div class="blog-list">
     {% for post in site.posts %}
     {% assign words = post.content | number_of_words %}
     {% assign read_time = words | divided_by: 200 | plus: 1 %}
-    <article class="card">
-        <h3 class="card-title">
-            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        </h3>
-        <p class="card-meta">{{ post.date | date: "%B %d, %Y" }} · {{ read_time }} min read</p>
-        <p class="card-excerpt">{{ post.content | markdownify | strip_html | truncatewords: 35 }}</p>
-        <div class="card-footer">
-            <a href="{{ post.url | relative_url }}" class="card-link primary">Read Article</a>
+    <article class="blog-card">
+        <div class="blog-date">
+            <span class="blog-month">{{ post.date | date: "%b" }}</span>
+            <span class="blog-day">{{ post.date | date: "%d" }}</span>
+        </div>
+        <div class="blog-content">
+            <h3 class="blog-title">
+                <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            </h3>
+            <p class="blog-excerpt">{{ post.content | markdownify | strip_html | truncatewords: 15 }}</p>
+            <div class="blog-footer">
+                <span class="blog-read-time">{{ read_time }} min read</span>
+                <a href="{{ post.url | relative_url }}" class="blog-link">Read Article <i class="fas fa-arrow-right"
+                        aria-hidden="true"></i></a>
+            </div>
         </div>
     </article>
     {% endfor %}

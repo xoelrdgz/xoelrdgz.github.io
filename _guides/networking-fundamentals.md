@@ -7,6 +7,7 @@ topics:
   - osi-model
   - protocols
   - subnetting
+difficulty: beginner
 last_updated: 2025-09-20
 terminal_title: xoelrdgz@github:~/guides/networking-fundamentals
 terminal_path: ~/guides/networking-fundamentals
