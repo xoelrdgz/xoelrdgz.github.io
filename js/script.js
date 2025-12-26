@@ -355,19 +355,5 @@ document.addEventListener('DOMContentLoaded', function () {
 
         window.addEventListener('scroll', updateProgress, { passive: true });
         updateProgress();
-
-        // Add anchor links to headings
-        const headings = articleContent.querySelectorAll('h2, h3');
-        headings.forEach((heading, index) => {
-            if (!heading.id) {
-                heading.id = 'section-' + (index + 1);
-            }
-            const anchor = document.createElement('a');
-            anchor.className = 'anchor-link';
-            anchor.href = '#' + heading.id;
-            anchor.innerHTML = '<i class="fas fa-link" aria-hidden="true"></i>';
-            anchor.setAttribute('aria-label', 'Link to this section');
-            heading.insertBefore(anchor, heading.firstChild);
-        });
     }
 });
