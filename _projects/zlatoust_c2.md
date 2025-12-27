@@ -11,10 +11,8 @@ tags:
   - Rust
 github_url: "https://github.com/xoelrdgz/zlatoust"
 date: 2025-12-25
-terminal_title: xoelrdgz@github:~/projects/zlatoust
-terminal_path: ~/projects/zlatoust
-terminal_command: cat README.md
 ---
+
 
 ## Project Overview
 

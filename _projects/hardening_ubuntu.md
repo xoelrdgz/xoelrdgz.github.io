@@ -12,10 +12,8 @@ tags:
   - Automation
 github_url: "https://github.com/xoelrdgz/hardening-project"
 date: 2025-12-20
-terminal_title: xoelrdgz@github:~/projects/hardening_ubuntu
-terminal_path: ~/projects/hardening_ubuntu
-terminal_command: cat project.md
 ---
+
 
 ## Executive Summary
 

@@ -46,7 +46,6 @@
   --color-text-muted: #5c5c5c;
   --color-border: #c8c8c8;
   --color-border-subtle: #e0e0e0;
-  /* WCAG AA compliant: #8a6914 on #fafafa = 4.56:1 contrast ratio */
   --color-accent: #8a6914;
   --color-accent-hover: #6b5010;
   --color-accent-muted: rgba(138, 105, 20, 0.12);
@@ -86,12 +85,10 @@ body {
   color: var(--color-bg);
 }
 
-/* Utility classes */
 .hidden {
   display: none !important;
 }
 
-/* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -111,7 +108,6 @@ body {
   background: #444444;
 }
 
-/* Code block scrollbars - darker for contrast */
 pre::-webkit-scrollbar,
 .highlight pre::-webkit-scrollbar {
   width: 6px;
@@ -134,7 +130,6 @@ pre::-webkit-scrollbar-thumb:hover,
   background: #444444;
 }
 
-/* Firefox scrollbar */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--color-border) var(--color-bg-subtle);
@@ -891,10 +886,6 @@ button:focus-visible {
   background-color: var(--color-bg-elevated);
 }
 
-/* ========================================
-   PROJECT CARDS - Badge + Tech Stack
-   ======================================== */
-
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -985,10 +976,6 @@ button:focus-visible {
   gap: var(--space-md);
   margin-top: var(--space-lg);
 }
-
-/* ========================================
-   GUIDE CARDS - Border Marker Style
-   ======================================== */
 
 .guides-list {
   display: grid;
@@ -1083,10 +1070,6 @@ button:focus-visible {
 .guide-link:hover i {
   transform: translateX(4px);
 }
-
-/* ========================================
-   BLOG CARDS - Editorial Style
-   ======================================== */
 
 .blog-list {
   display: grid;
@@ -1198,7 +1181,6 @@ button:focus-visible {
   transform: translateX(4px);
 }
 
-/* Responsive adjustments */
 @media (max-width: 600px) {
   .blog-card {
     flex-direction: column;
@@ -1322,8 +1304,6 @@ button:focus-visible {
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
-
-/* Old TOC ol/li styles removed - now using .toc-list and .toc-item */
 
 .blog-content,
 .guide-content,
@@ -2009,10 +1989,6 @@ button:focus-visible {
   color: white;
 }
 
-/* ========================================
-   CODE BLOCK HEADER
-   ======================================== */
-
 .code-block-wrapper {
   margin: var(--space-lg) 0;
 }
@@ -2062,11 +2038,6 @@ button:focus-visible {
   font-size: 0.75rem;
 }
 
-/* ========================================
-   TERMINAL/CONSOLE SYNTAX 
-   ======================================== */
-
-/* Terminal block styling - dark terminal background */
 .highlight.language-console pre,
 .highlight.language-terminal pre,
 .highlight.language-text pre,
@@ -2088,47 +2059,37 @@ pre.terminal,
   color: var(--color-accent);
 }
 
-/* Rouge/Kramdown syntax classes for console */
 .highlight .gp {
-  /* Generic.Prompt - user@host:~$ */
   color: var(--color-accent);
   font-weight: 600;
 }
 
 .highlight .go {
-  /* Generic.Output - command output */
   color: #888888;
 }
 
 .highlight .gt {
-  /* Generic.Traceback - errors */
   color: #c97a7a;
 }
 
 .highlight .gs {
-  /* Generic.Strong */
   font-weight: bold;
   color: #d4d4d4;
 }
 
 .highlight .ge {
-  /* Generic.Emph */
   font-style: italic;
   color: #b8b8b8;
 }
 
-/* Linux ls colors - muted to match aesthetic */
 .highlight .nb {
-  /* Builtin names */
   color: #d4b896;
 }
 
 .highlight .nf {
-  /* Function name */
   color: #c9a227;
 }
 
-/* Terminal prompt component styling */
 .terminal-prompt {
   color: var(--color-accent);
 }
@@ -2148,7 +2109,6 @@ pre.terminal,
   color: #666666;
 }
 
-/* Command and output colors - muted palette */
 .terminal-cmd {
   color: #d4d4d4;
   font-weight: 500;
@@ -2174,7 +2134,6 @@ pre.terminal,
   color: #a0a0a0;
 }
 
-/* Common Linux output colors - muted */
 .terminal-dir {
   color: #a0a0a0;
   font-weight: 600;
@@ -2192,23 +2151,19 @@ pre.terminal,
   color: #c97a7a;
 }
 
-/* Root prompt */
 .terminal-root {
   color: #c97a7a;
   font-weight: 600;
 }
 
-/* IP addresses and ports */
 .terminal-ip {
   color: #d4b896;
 }
 
-/* File permissions */
 .terminal-perm {
   color: #8fa876;
 }
 
-/* Light theme - code blocks and terminals */
 [data-theme="light"] .highlight pre,
 [data-theme="light"] pre {
   background-color: #ffffff !important;
@@ -2259,7 +2214,6 @@ pre.terminal,
   color: #333333;
 }
 
-/* Light theme scrollbars for code blocks */
 [data-theme="light"] pre::-webkit-scrollbar-thumb,
 [data-theme="light"] .highlight pre::-webkit-scrollbar-thumb {
   background: #d0d0d0;
@@ -2269,10 +2223,6 @@ pre.terminal,
 [data-theme="light"] .highlight pre::-webkit-scrollbar-thumb:hover {
   background: #b0b0b0;
 }
-
-/* ========================================
-   SCROLL ANIMATIONS
-   ======================================== */
 
 .animate-on-scroll {
   opacity: 0;
@@ -2285,7 +2235,6 @@ pre.terminal,
   transform: translateY(0);
 }
 
-/* Staggered animations for grid items */
 .projects-grid .animate-on-scroll:nth-child(1) {
   transition-delay: 0s;
 }
@@ -2310,7 +2259,6 @@ pre.terminal,
   transition-delay: 0.2s;
 }
 
-/* Respect user preference */
 @media (prefers-reduced-motion: reduce) {
   .animate-on-scroll {
     opacity: 1;
@@ -2318,10 +2266,6 @@ pre.terminal,
     transition: none;
   }
 }
-
-/* ========================================
-   DIFFICULTY BADGES
-   ======================================== */
 
 .difficulty-badge {
   display: inline-flex;
@@ -2353,7 +2297,6 @@ pre.terminal,
   background-color: var(--color-accent-muted);
 }
 
-/* Featured Badge */
 .featured-badge {
   display: inline-flex;
   align-items: center;
@@ -2373,7 +2316,6 @@ pre.terminal,
   font-size: 0.6rem;
 }
 
-/* Badge container */
 .guide-badges,
 .project-badges {
   display: flex;
@@ -2410,10 +2352,6 @@ pre.terminal,
   background-color: rgba(138, 105, 20, 0.15);
   font-weight: 600;
 }
-
-/* ========================================
-   TERMINAL HEADER COMPONENT
-   ======================================== */
 
 .terminal-header {
   background-color: var(--color-bg-subtle);
@@ -2490,7 +2428,6 @@ pre.terminal,
   color: var(--color-text);
 }
 
-/* Terminal for cards */
 .card-terminal {
   margin-top: auto;
   margin-bottom: var(--space-md);
@@ -2513,10 +2450,6 @@ pre.terminal,
   padding: var(--space-sm);
   border-radius: 0 0 6px 6px;
 }
-
-/* ========================================
-   ARTICLE NAVIGATION (PREV/NEXT)
-   ======================================== */
 
 .article-nav {
   display: flex;
@@ -2584,10 +2517,6 @@ pre.terminal,
   }
 }
 
-/* ========================================
-   ANCHOR LINKS ON HEADERS
-   ======================================== */
-
 .blog-content h2,
 .guide-content h2,
 .project-content h2,
@@ -2619,10 +2548,6 @@ pre.terminal,
 .anchor-link:hover {
   color: var(--color-accent);
 }
-
-/* ========================================
-   SEARCH MODAL (Ctrl+K)
-   ======================================== */
 
 .search-overlay {
   position: fixed;
@@ -2771,10 +2696,6 @@ pre.terminal,
   color: var(--color-text-muted);
 }
 
-/* ========================================
-   FEATURED BADGE
-   ======================================== */
-
 .featured-badge {
   display: inline-flex;
   align-items: center;
@@ -2793,10 +2714,6 @@ pre.terminal,
   font-size: 0.6rem;
 }
 
-/* ========================================
-   READ TIME IN CARDS
-   ======================================== */
-
 .card-read-time {
   font-size: 0.8rem;
   color: var(--color-text-muted);
@@ -2808,10 +2725,6 @@ pre.terminal,
 .card-read-time i {
   font-size: 0.75rem;
 }
-
-/* ========================================
-   KEYBOARD SHORTCUT HINT
-   ======================================== */
 
 .keyboard-hint {
   position: fixed;
@@ -2844,10 +2757,6 @@ pre.terminal,
     display: flex;
   }
 }
-
-/* ========================================
-   LINE NUMBERS FOR CODE
-   ======================================== */
 
 .line-numbers pre {
   counter-reset: line;
@@ -2961,10 +2870,6 @@ pre.terminal,
   }
 }
 
-/* ========================================
-   TABLE OF CONTENTS
-   ======================================== */
-
 .toc {
   margin-bottom: var(--space-xl);
   padding: var(--space-md) var(--space-lg);
@@ -3016,10 +2921,6 @@ pre.terminal,
   margin-right: 0.3em;
 }
 
-/* ========================================
-   SHARE BUTTONS
-   ======================================== */
-
 .share-buttons {
   display: flex;
   align-items: center;
@@ -3066,10 +2967,6 @@ pre.terminal,
   border-color: var(--color-accent);
   background-color: rgba(138, 105, 20, 0.1);
 }
-
-/* ========================================
-   FOOTER
-   ======================================== */
 
 .site-footer {
   margin-top: var(--space-4xl);

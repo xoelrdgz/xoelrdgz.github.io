@@ -10,10 +10,8 @@ tags:
   - Database
 github_url: "Private Repository"
 date: 2025-05-05
-terminal_title: xoelrdgz@github:~/projects/casino_management
-terminal_path: ~/projects/casino_management
-terminal_command: cat project.md
 ---
+
 
 ## Overview
 

@@ -8,10 +8,8 @@ topics:
 difficulty: intermediate
 featured: true
 last_updated: 2025-08-26
-terminal_title: xoelrdgz@github:~/guides/nmap-guide
-terminal_path: ~/guides/nmap-guide
-terminal_command: cat guide.md
 ---
+
 
 Nmap (Network Mapper) is a powerful open-source tool for network discovery and security auditing. This comprehensive guide will take you from a complete beginner to an advanced user capable of performing sophisticated network reconnaissance and enumeration.
 

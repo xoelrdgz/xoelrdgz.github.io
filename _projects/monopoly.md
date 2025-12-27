@@ -9,10 +9,8 @@ tags:
   - Java
 github_url: "Private Repository"
 date: 2024-12-01
-terminal_title: xoelrdgz@github:~/projects/monopoly
-terminal_path: ~/projects/monopoly
-terminal_command: cat project.md
 ---
+
 
 ## Overview
 

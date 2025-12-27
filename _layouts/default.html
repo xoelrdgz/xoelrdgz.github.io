@@ -12,7 +12,6 @@
         content="computer engineering, software development, cybersecurity, penetration testing, portfolio">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
     <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
@@ -27,22 +26,17 @@
     <meta name="twitter:description"
         content="{% if page.excerpt %}{{ page.excerpt | strip_html | truncate: 160 }}{% else %}{{ site.description | strip_html | truncate: 160 }}{% endif %}">
 
-    <!-- Canonical URL -->
     <link rel="canonical" href="{{ page.url | absolute_url }}">
 
-    <!-- Favicon -->
     <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}" type="image/x-icon">
 
-    <!-- Preconnect to Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
-    <!-- Preload critical fonts for better LCP -->
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&display=swap"
         as="style">
 
-    <!-- Prevent flash of wrong theme -->
     <script>
         (function () {
             var theme = localStorage.getItem('theme') || 'dark';
@@ -50,12 +44,10 @@
         })();
     </script>
 
-    <!-- Stylesheets -->
     <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         crossorigin="anonymous" referrerpolicy="no-referrer">
 
-    <!-- JSON-LD Structured Data -->
     {% if page.layout == 'post' %}
     <script type="application/ld+json">
     {
@@ -133,7 +125,6 @@
     </script>
     {% endif %}
 
-    <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-VHVM23BXT8"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -144,7 +135,7 @@
 </head>
 
 <body>
-    <!-- Site Header with Global Navigation -->
+
     <header class="site-header">
         <div class="header-content">
             <a href="{{ '/' | relative_url }}" class="site-logo">Xoel Rodríguez</a>
@@ -171,14 +162,12 @@
         </div>
     </header>
 
-    <!-- Main Content -->
     <main class="site-main">
         <div class="container">
             {{ content }}
         </div>
     </main>
 
-    <!-- Footer -->
     <footer class="site-footer">
         <div class="container">
             <div class="footer-tagline">

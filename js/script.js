@@ -1,7 +1,4 @@
 document.addEventListener('DOMContentLoaded', function () {
-
-
-
     const themeToggle = document.querySelector('.theme-toggle');
     const storedTheme = localStorage.getItem('theme');
 
@@ -24,9 +21,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-
-
-
     const navToggle = document.querySelector('.nav-toggle');
     const siteNav = document.querySelector('.site-nav');
 
@@ -35,13 +29,11 @@ document.addEventListener('DOMContentLoaded', function () {
             const isOpen = siteNav.classList.toggle('open');
             navToggle.setAttribute('aria-expanded', isOpen);
 
-
             const icon = navToggle.querySelector('i');
             if (icon) {
                 icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
             }
         });
-
 
         document.addEventListener('click', function (e) {
             if (!navToggle.contains(e.target) && !siteNav.contains(e.target)) {
@@ -53,20 +45,15 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-
-
-
     const homeNavItems = document.querySelectorAll('.home-nav-item');
     const homeSections = document.querySelectorAll('.home-section');
 
     if (homeNavItems.length > 0 && homeSections.length > 0) {
         function showSection(targetId) {
-
             homeSections.forEach(section => {
                 section.classList.remove('active');
                 section.setAttribute('aria-hidden', 'true');
             });
-
 
             const targetSection = document.getElementById(targetId);
             if (targetSection) {
@@ -74,14 +61,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 targetSection.setAttribute('aria-hidden', 'false');
             }
 
-
             homeNavItems.forEach(navItem => {
                 const isActive = navItem.getAttribute('data-target') === targetId;
                 navItem.classList.toggle('active', isActive);
                 navItem.setAttribute('aria-selected', isActive);
             });
         }
-
 
         function handleHashChange() {
             const hash = window.location.hash.slice(1);
@@ -92,13 +77,11 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-
         homeNavItems.forEach(item => {
             item.addEventListener('click', function () {
                 const targetId = this.getAttribute('data-target');
                 window.location.hash = targetId;
             });
-
 
             item.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -108,15 +91,9 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
 
-
         window.addEventListener('hashchange', handleHashChange);
-
-
         handleHashChange();
     }
-
-
-
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
@@ -136,9 +113,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-
-
-
     const scrollBtn = document.createElement('button');
     scrollBtn.className = 'scroll-top';
     scrollBtn.innerHTML = '<i class="fas fa-arrow-up" aria-hidden="true"></i>';
@@ -156,9 +130,6 @@ document.addEventListener('DOMContentLoaded', function () {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-
-
-
     const tocContainer = document.querySelector('.toc');
     const contentContainer = document.querySelector('.blog-content, .guide-content, .project-content');
 
@@ -169,7 +140,6 @@ document.addEventListener('DOMContentLoaded', function () {
             const tocList = document.createElement('ol');
 
             headings.forEach((heading, index) => {
-
                 if (!heading.id) {
                     heading.id = 'section-' + (index + 1);
                 }
@@ -184,13 +154,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
             tocContainer.appendChild(tocList);
         } else {
-
             tocContainer.style.display = 'none';
         }
     }
-
-
-
 
     const tagFilters = document.querySelectorAll('.tag-filter');
     const filterableCards = document.querySelectorAll('.project-card[data-tags], .guide-card[data-tags]');
@@ -200,10 +166,8 @@ document.addEventListener('DOMContentLoaded', function () {
             filter.addEventListener('click', function () {
                 const selectedTag = this.getAttribute('data-tag');
 
-
                 tagFilters.forEach(f => f.classList.remove('active'));
                 this.classList.add('active');
-
 
                 filterableCards.forEach(card => {
                     if (selectedTag === 'all') {
@@ -218,20 +182,16 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
                 });
 
-
                 const visibleCards = document.querySelectorAll('.card:not(.hidden)');
                 visibleCards.forEach((card, index) => {
                     card.style.animationDelay = (index * 0.05) + 's';
                     card.style.animation = 'none';
-                    card.offsetHeight; // Trigger reflow
+                    card.offsetHeight;
                     card.style.animation = '';
                 });
             });
         });
     }
-
-
-
 
     if ('loading' in HTMLImageElement.prototype) {
         const images = document.querySelectorAll('img[loading="lazy"]');
@@ -268,7 +228,6 @@ document.addEventListener('DOMContentLoaded', function () {
         pre.parentNode.insertBefore(wrapper, pre);
         wrapper.appendChild(pre);
 
-        // Detect language from code element class
         const codeEl = pre.querySelector('code');
         let language = '';
         if (codeEl && codeEl.className) {
@@ -277,15 +236,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 language = match[1];
             }
         }
-        // Also check highlight div (Rouge uses 'highlight' class with language in div above)
+
         const highlightDiv = pre.closest('.highlight');
         if (!language && highlightDiv) {
-            // Try language-* format
             const langClass = highlightDiv.className.match(/language-(\w+)/);
             if (langClass) {
                 language = langClass[1];
             } else {
-                // Rouge sometimes uses direct language class or parent figure with data-lang
                 const parentFig = highlightDiv.closest('figure');
                 if (parentFig && parentFig.className) {
                     const figLang = parentFig.className.match(/highlight-(\w+)|language-(\w+)/);
@@ -293,7 +250,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
         }
-        // Check parent div class for common language names as fallback
+
         if (!language && highlightDiv) {
             const commonLangs = ['bash', 'shell', 'python', 'ruby', 'javascript', 'java', 'c', 'cpp', 'rust', 'go', 'yaml', 'json', 'xml', 'html', 'css', 'sql', 'nmap'];
             for (const lang of commonLangs) {
@@ -304,24 +261,19 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        // Set data attribute for CSS targeting
         wrapper.setAttribute('data-lang', language || 'text');
 
-        // Friendly display names for terminal-type languages
         const terminalLangs = ['console', 'terminal', 'shell', 'sh', 'text', 'plaintext', 'bash', ''];
         let displayLang = language || 'terminal';
         const langLower = language.toLowerCase();
 
-        // Apply terminal styling to command-line languages
         if (terminalLangs.includes(langLower) || !language) {
             wrapper.classList.add('terminal-block');
-            // Keep bash/shell labels for clarity, others become 'terminal'
             if (!['bash', 'sh', 'shell'].includes(langLower)) {
                 displayLang = 'terminal';
             }
         }
 
-        // Create header with language and copy button
         const header = document.createElement('div');
         header.className = 'code-block-header';
 
@@ -354,7 +306,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // Subtle scroll animations (respects prefers-reduced-motion)
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (!prefersReducedMotion) {
@@ -394,14 +345,10 @@ document.addEventListener('DOMContentLoaded', function () {
         updateProgress();
     }
 
-    // ========================================
-    // TABLE OF CONTENTS
-    // ========================================
     const tocNav = document.querySelector('.toc');
     const contentArea = document.querySelector('.blog-content, .guide-content, .project-content');
 
     if (tocNav && contentArea) {
-        // Remove any existing TOC lists (prevents duplicates, including Kramdown-generated ol)
         const existingUl = tocNav.querySelector('.toc-list');
         const existingOl = tocNav.querySelector('ol');
         if (existingUl) existingUl.remove();
@@ -417,7 +364,6 @@ document.addEventListener('DOMContentLoaded', function () {
             let h3Count = 0;
 
             headings.forEach((heading, index) => {
-                // Add ID to heading if it doesn't have one
                 if (!heading.id) {
                     heading.id = 'heading-' + index;
                 }
@@ -444,14 +390,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
             tocNav.appendChild(tocList);
         } else {
-            // Hide TOC if not enough headings
             tocNav.style.display = 'none';
         }
     }
 
-    // ========================================
-    // SHARE BUTTONS
-    // ========================================
     const articleHeader = document.querySelector('.page-header');
     const pageTitle = document.querySelector('.page-header h1');
 
@@ -477,7 +419,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
         articleHeader.appendChild(shareContainer);
 
-        // Copy link functionality
         const copyLinkBtn = shareContainer.querySelector('.copy-link-btn');
         copyLinkBtn.addEventListener('click', async () => {
             try {
@@ -492,9 +433,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // ========================================
-    // LAZY LOADING FOR IMAGES
-    // ========================================
     const images = document.querySelectorAll('.blog-content img, .guide-content img, .project-content img');
     images.forEach(img => {
         if (!img.hasAttribute('loading')) {

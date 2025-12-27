@@ -5,11 +5,10 @@ topics:
   - Security
   - Offensive
 difficulty: intermediate
+featured: false
 last_updated: 2025-10-14
-terminal_title: xoelrdgz@github:~/guides/osint-reconnaissance
-terminal_path: ~/guides/osint-reconnaissance
-terminal_command: cat guide.md
 ---
+
 
 Open Source Intelligence (OSINT) refers to the collection and analysis of information from publicly available sources. In security assessments and penetration testing, OSINT is typically the first phase of reconnaissance, providing valuable insights about a target without direct interaction.
 

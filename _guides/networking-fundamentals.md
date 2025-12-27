@@ -5,10 +5,9 @@ topics:
   - Networking
 difficulty: beginner
 last_updated: 2025-09-20
-terminal_title: xoelrdgz@github:~/guides/networking-fundamentals
-terminal_path: ~/guides/networking-fundamentals
-terminal_command: cat guide.md
+featured: false
 ---
+
 
 Computer networking is the foundation of modern computing. Understanding how data travels across networks is essential for anyone working in software development, system administration, or cybersecurity.
 

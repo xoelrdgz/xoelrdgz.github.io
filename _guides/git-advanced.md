@@ -5,11 +5,10 @@ topics:
   - Development
   - Tools
 difficulty: intermediate
+featured: false
 last_updated: 2025-12-03
-terminal_title: xoelrdgz@github:~/guides/git-advanced
-terminal_path: ~/guides/git-advanced
-terminal_command: cat guide.md
 ---
+
 
 Git is far more powerful than most developers realize. While most users know the basics of commit, push, and pull, mastering Git's advanced features can significantly improve your workflow and help you recover from complex situations.
 
