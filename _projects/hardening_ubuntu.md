@@ -7,14 +7,9 @@ status: "Completed"
 featured: true
 tags: 
   - Security
-  - System Administration
-  - Ubuntu
-  - CIS Benchmarks
-  - Ansible
-  - Bash
-  - Compliance
-  - Lynis
-  - Firewall
+  - Defensive
+  - Linux
+  - Automation
 github_url: "https://github.com/xoelrdgz/hardening-project"
 date: 2025-12-20
 terminal_title: xoelrdgz@github:~/projects/hardening_ubuntu

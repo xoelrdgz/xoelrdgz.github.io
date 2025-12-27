@@ -5,10 +5,8 @@ excerpt: "A Java implementation of the classic Monopoly board game with advanced
 technologies: "Java, OOP, ArrayList, HashMap"
 status: "Completed"
 tags: 
-  - Game Development
-  - Object-Oriented Programming
-  - Board Game Simulation
-  - University Project
+  - Development
+  - Java
 github_url: "Private Repository"
 date: 2024-12-01
 terminal_title: xoelrdgz@github:~/projects/monopoly

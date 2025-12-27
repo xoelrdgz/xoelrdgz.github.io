@@ -2,11 +2,7 @@
 layout: guide
 title: "Networking Fundamentals: Core Concepts"
 topics:
-  - networking
-  - tcp-ip
-  - osi-model
-  - protocols
-  - subnetting
+  - Networking
 difficulty: beginner
 last_updated: 2025-09-20
 terminal_title: xoelrdgz@github:~/guides/networking-fundamentals

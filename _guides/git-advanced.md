@@ -2,11 +2,8 @@
 layout: guide
 title: "Advanced Git: Beyond the Basics"
 topics:
-  - git
-  - version-control
-  - collaboration
-  - workflow
-  - development
+  - Development
+  - Tools
 difficulty: intermediate
 last_updated: 2025-12-03
 terminal_title: xoelrdgz@github:~/guides/git-advanced

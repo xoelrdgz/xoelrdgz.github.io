@@ -2,11 +2,8 @@
 layout: guide
 title: "OSINT Reconnaissance: Information Gathering Techniques"
 topics:
-  - osint
-  - reconnaissance
-  - information-gathering
-  - security
-  - penetration-testing
+  - Security
+  - Offensive
 difficulty: intermediate
 last_updated: 2025-10-14
 terminal_title: xoelrdgz@github:~/guides/osint-reconnaissance

@@ -27,7 +27,9 @@ title: Projects
 </div>
 
 <div class="projects-grid">
-    {% assign sorted_projects = site.projects | sort: "date" | reverse %}
+    {% assign featured_projects = site.projects | where: "featured", true | sort: "date" | reverse %}
+    {% assign non_featured_projects = site.projects | where_exp: "p", "p.featured != true" | sort: "date" | reverse %}
+    {% assign sorted_projects = featured_projects | concat: non_featured_projects %}
     {% for project in sorted_projects %}
     {% assign tags_normalized = "" %}
     {% for tag in project.tags %}
@@ -39,7 +41,11 @@ title: Projects
     {% endif %}
     {% endfor %}
     <article class="project-card" data-tags="{{ tags_normalized }}">
-        <span class="project-badge">PROJECT</span>
+        <div class="project-badges">
+            {% if project.featured %}<span class="featured-badge"><i class="fas fa-star" aria-hidden="true"></i>
+                Featured</span>{% endif %}
+            <span class="project-badge">PROJECT</span>
+        </div>
         <h3 class="project-title">
             <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
         </h3>

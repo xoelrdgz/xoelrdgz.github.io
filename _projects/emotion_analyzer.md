@@ -5,10 +5,9 @@ excerpt: "A Streamlit application for analyzing emotions and sentiment in text u
 technologies: "Python, Streamlit, Hugging Face Transformers, Plotly"
 status: "Completed"
 tags: 
-  - Natural Language Processing
+  - Development
+  - Python
   - Machine Learning
-  - Text Analysis
-  - Web Application
 github_url: "https://github.com/xoelrdgz/emotion_analyzer"
 date: 2025-05-01
 terminal_title: xoelrdgz@github:~/projects/emotion_analyzer

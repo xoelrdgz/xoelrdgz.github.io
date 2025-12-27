@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
     const tagFilters = document.querySelectorAll('.tag-filter');
-    const filterableCards = document.querySelectorAll('.card[data-tags]');
+    const filterableCards = document.querySelectorAll('.project-card[data-tags], .guide-card[data-tags]');
 
     if (tagFilters.length > 0 && filterableCards.length > 0) {
         tagFilters.forEach(filter => {
@@ -277,11 +277,48 @@ document.addEventListener('DOMContentLoaded', function () {
                 language = match[1];
             }
         }
-        // Also check highlight div
+        // Also check highlight div (Rouge uses 'highlight' class with language in div above)
         const highlightDiv = pre.closest('.highlight');
         if (!language && highlightDiv) {
+            // Try language-* format
             const langClass = highlightDiv.className.match(/language-(\w+)/);
-            if (langClass) language = langClass[1];
+            if (langClass) {
+                language = langClass[1];
+            } else {
+                // Rouge sometimes uses direct language class or parent figure with data-lang
+                const parentFig = highlightDiv.closest('figure');
+                if (parentFig && parentFig.className) {
+                    const figLang = parentFig.className.match(/highlight-(\w+)|language-(\w+)/);
+                    if (figLang) language = figLang[1] || figLang[2];
+                }
+            }
+        }
+        // Check parent div class for common language names as fallback
+        if (!language && highlightDiv) {
+            const commonLangs = ['bash', 'shell', 'python', 'ruby', 'javascript', 'java', 'c', 'cpp', 'rust', 'go', 'yaml', 'json', 'xml', 'html', 'css', 'sql', 'nmap'];
+            for (const lang of commonLangs) {
+                if (highlightDiv.className.includes(lang)) {
+                    language = lang;
+                    break;
+                }
+            }
+        }
+
+        // Set data attribute for CSS targeting
+        wrapper.setAttribute('data-lang', language || 'text');
+
+        // Friendly display names for terminal-type languages
+        const terminalLangs = ['console', 'terminal', 'shell', 'sh', 'text', 'plaintext', 'bash', ''];
+        let displayLang = language || 'terminal';
+        const langLower = language.toLowerCase();
+
+        // Apply terminal styling to command-line languages
+        if (terminalLangs.includes(langLower) || !language) {
+            wrapper.classList.add('terminal-block');
+            // Keep bash/shell labels for clarity, others become 'terminal'
+            if (!['bash', 'sh', 'shell'].includes(langLower)) {
+                displayLang = 'terminal';
+            }
         }
 
         // Create header with language and copy button
@@ -290,7 +327,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const langLabel = document.createElement('span');
         langLabel.className = 'code-lang-label';
-        langLabel.textContent = language || 'code';
+        langLabel.textContent = displayLang;
         header.appendChild(langLabel);
 
         const copyBtn = document.createElement('button');
@@ -356,4 +393,112 @@ document.addEventListener('DOMContentLoaded', function () {
         window.addEventListener('scroll', updateProgress, { passive: true });
         updateProgress();
     }
+
+    // ========================================
+    // TABLE OF CONTENTS
+    // ========================================
+    const tocNav = document.querySelector('.toc');
+    const contentArea = document.querySelector('.blog-content, .guide-content, .project-content');
+
+    if (tocNav && contentArea) {
+        // Remove any existing TOC lists (prevents duplicates, including Kramdown-generated ol)
+        const existingUl = tocNav.querySelector('.toc-list');
+        const existingOl = tocNav.querySelector('ol');
+        if (existingUl) existingUl.remove();
+        if (existingOl) existingOl.remove();
+
+        const headings = contentArea.querySelectorAll('h2, h3');
+
+        if (headings.length > 2) {
+            const tocList = document.createElement('ul');
+            tocList.className = 'toc-list';
+
+            let h2Count = 0;
+            let h3Count = 0;
+
+            headings.forEach((heading, index) => {
+                // Add ID to heading if it doesn't have one
+                if (!heading.id) {
+                    heading.id = 'heading-' + index;
+                }
+
+                const li = document.createElement('li');
+                const link = document.createElement('a');
+                link.href = '#' + heading.id;
+                link.className = 'toc-link';
+
+                if (heading.tagName === 'H2') {
+                    h2Count++;
+                    h3Count = 0;
+                    li.className = 'toc-item';
+                    link.innerHTML = `<span class="toc-number">${h2Count}.</span> ${heading.textContent}`;
+                } else {
+                    h3Count++;
+                    li.className = 'toc-item toc-h3';
+                    link.innerHTML = `<span class="toc-number">${h2Count}.${h3Count}</span> ${heading.textContent}`;
+                }
+
+                li.appendChild(link);
+                tocList.appendChild(li);
+            });
+
+            tocNav.appendChild(tocList);
+        } else {
+            // Hide TOC if not enough headings
+            tocNav.style.display = 'none';
+        }
+    }
+
+    // ========================================
+    // SHARE BUTTONS
+    // ========================================
+    const articleHeader = document.querySelector('.page-header');
+    const pageTitle = document.querySelector('.page-header h1');
+
+    if (articleHeader && pageTitle && (document.querySelector('.blog-content') || document.querySelector('.guide-content') || document.querySelector('.project-content'))) {
+        const shareContainer = document.createElement('div');
+        shareContainer.className = 'share-buttons';
+
+        const pageUrl = encodeURIComponent(window.location.href);
+        const title = encodeURIComponent(pageTitle.textContent);
+
+        shareContainer.innerHTML = `
+            <span class="share-label">Share:</span>
+            <a href="https://twitter.com/intent/tweet?url=${pageUrl}&text=${title}" target="_blank" rel="noopener noreferrer" class="share-btn" aria-label="Share on X">
+                <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}" target="_blank" rel="noopener noreferrer" class="share-btn" aria-label="Share on LinkedIn">
+                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+            </a>
+            <button class="share-btn copy-link-btn" aria-label="Copy link">
+                <i class="fas fa-link" aria-hidden="true"></i>
+            </button>
+        `;
+
+        articleHeader.appendChild(shareContainer);
+
+        // Copy link functionality
+        const copyLinkBtn = shareContainer.querySelector('.copy-link-btn');
+        copyLinkBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                copyLinkBtn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i>';
+                setTimeout(() => {
+                    copyLinkBtn.innerHTML = '<i class="fas fa-link" aria-hidden="true"></i>';
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy link');
+            }
+        });
+    }
+
+    // ========================================
+    // LAZY LOADING FOR IMAGES
+    // ========================================
+    const images = document.querySelectorAll('.blog-content img, .guide-content img, .project-content img');
+    images.forEach(img => {
+        if (!img.hasAttribute('loading')) {
+            img.setAttribute('loading', 'lazy');
+        }
+    });
 });

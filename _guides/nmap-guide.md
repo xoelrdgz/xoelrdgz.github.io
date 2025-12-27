@@ -2,12 +2,9 @@
 layout: guide
 title: "Complete Guide to Nmap: From Zero to Hero"
 topics:
-  - nmap
-  - network-scanning
-  - network-discovery
-  - port-scanning
-  - network-security
-  - penetration-testing
+  - Security
+  - Networking
+  - Tools
 difficulty: intermediate
 featured: true
 last_updated: 2025-08-26

@@ -7,12 +7,8 @@ status: "In Development"
 featured: true
 tags: 
   - Security
-  - Offensive Security
-  - Red Team
+  - Offensive
   - Rust
-  - Go
-  - Malware Development
-  - C2 Framework
 github_url: "https://github.com/xoelrdgz/zlatoust"
 date: 2025-12-25
 terminal_title: xoelrdgz@github:~/projects/zlatoust

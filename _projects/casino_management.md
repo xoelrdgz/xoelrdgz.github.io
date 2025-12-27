@@ -5,10 +5,9 @@ excerpt: "A Java-based desktop application for managing a casino's operations, i
 technologies: "Java, Swing, PostgreSQL, JDBC"
 status: "Completed"
 tags: 
-  - Database Management
-  - Desktop Application
-  - University Project
-  - Swing GUI
+  - Development
+  - Java
+  - Database
 github_url: "Private Repository"
 date: 2025-05-05
 terminal_title: xoelrdgz@github:~/projects/casino_management

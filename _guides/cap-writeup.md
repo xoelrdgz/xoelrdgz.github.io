@@ -2,14 +2,9 @@
 layout: guide
 title: "Cap Writeup - HTB"
 topics:
-  - nmap
-  - ftp
-  - wireshark
-  - ssh
-  - linpeas
-  - privilege escalation
-  - vulnerability exploitation
-  - enumeration
+  - Security
+  - CTF
+  - Linux
 difficulty: beginner
 featured: true
 last_updated: 2025-09-10

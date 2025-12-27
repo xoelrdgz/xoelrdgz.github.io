@@ -27,7 +27,11 @@ title: Guides
 </div>
 
 <div class="guides-list">
-    {% for guide in site.guides %}
+    {% assign featured_guides = site.guides | where: "featured", true | sort: "last_updated" | reverse %}
+    {% assign non_featured_guides = site.guides | where_exp: "g", "g.featured != true" | sort: "last_updated" | reverse
+    %}
+    {% assign sorted_guides = featured_guides | concat: non_featured_guides %}
+    {% for guide in sorted_guides %}
     {% assign topics_normalized = "" %}
     {% for topic in guide.topics %}
     {% assign topic_normalized = topic | downcase | replace: ' ', '-' %}
@@ -39,6 +43,12 @@ title: Guides
     {% endfor %}
     <article class="guide-card" data-tags="{{ topics_normalized }}">
         <div class="guide-content">
+            <div class="guide-badges">
+                {% if guide.featured %}<span class="featured-badge"><i class="fas fa-star" aria-hidden="true"></i>
+                    Featured</span>{% endif %}
+                {% if guide.difficulty %}<span class="difficulty-badge {{ guide.difficulty }}">{{ guide.difficulty
+                    }}</span>{% endif %}
+            </div>
             <h3 class="guide-title">
                 <a href="{{ guide.url | relative_url }}">{{ guide.title }}</a>
             </h3>
