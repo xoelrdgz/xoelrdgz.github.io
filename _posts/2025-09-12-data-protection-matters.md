@@ -10,7 +10,7 @@ Every day, billions of people generate vast amounts of data through their digita
 
 ## The Scale of Collection
 
-The scope of modern data collection is unprecedented in its granularity. It goes far beyond simple demographics to encompass a complete digital mirror of an individual’s life. This includes intimate communication patterns, such as who you talk to and how often, alongside a detailed history of physical movements, browsing behaviors, and financial transactions.
+The scope of modern data collection is unprecedented in its granularity. It goes far beyond simple demographics to encompass a complete digital mirror of an individual's life. This includes intimate communication patterns, such as who you talk to and how often, alongside a detailed history of physical movements, browsing behaviors, and financial transactions.
 
 Even more invasive is the aggregation of health metrics like heart rate and sleep patterns combined with biometric identifiers such as voice prints or gait analysis. When these elements are synthesized with behavioral routines, like knowing exactly when a person wakes up or is most active, they create a comprehensive profile that may know the individual better than they know themselves.
 

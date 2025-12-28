@@ -39,25 +39,31 @@ layout: default
 </div>
 {% endif %}
 
-<nav class="home-nav" aria-label="Section navigation">
-    <button class="home-nav-item active" data-target="about" type="button" aria-controls="about" aria-selected="true">
+<nav class="home-nav" role="tablist" aria-label="Section navigation">
+    <button class="home-nav-item active" data-target="about" type="button" role="tab" aria-controls="about"
+        aria-selected="true">
         About
     </button>
-    <button class="home-nav-item" data-target="projects" type="button" aria-controls="projects" aria-selected="false">
+    <button class="home-nav-item" data-target="projects" type="button" role="tab" aria-controls="projects"
+        aria-selected="false">
         Projects
     </button>
-    <button class="home-nav-item" data-target="guides" type="button" aria-controls="guides" aria-selected="false">
+    <button class="home-nav-item" data-target="guides" type="button" role="tab" aria-controls="guides"
+        aria-selected="false">
         Guides
     </button>
-    <button class="home-nav-item" data-target="blog" type="button" aria-controls="blog" aria-selected="false">
+    <button class="home-nav-item" data-target="blog" type="button" role="tab" aria-controls="blog"
+        aria-selected="false">
         Blog
     </button>
-    <button class="home-nav-item" data-target="contact" type="button" aria-controls="contact" aria-selected="false">
+    <button class="home-nav-item" data-target="contact" type="button" role="tab" aria-controls="contact"
+        aria-selected="false">
         Contact
     </button>
 </nav>
 
 <section id="about" class="home-section active" aria-labelledby="about-heading">
+    <h2 id="about-heading" class="sr-only">About Me</h2>
     <div class="about-content">
         <div class="about-intro">
             <p>
@@ -68,7 +74,7 @@ layout: default
                 behind the screen.
             </p>
             <p>
-                That drive led me to the University of Santiago de Compostela, where I’ve turned that tinkering into an
+                That drive led me to the University of Santiago de Compostela, where I've turned that tinkering into an
                 engineering discipline. Today, I operate at the intersection of software development and cybersecurity.
                 I realized early on that these aren't separate fields; to build resilient architecture, you have to
                 think like an adversary. To exploit a vulnerability, you have to understand the design decisions that
