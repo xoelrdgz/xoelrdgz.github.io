@@ -2,19 +2,16 @@ document.addEventListener('DOMContentLoaded', function () {
     const themeToggle = document.querySelector('.theme-toggle');
     const storedTheme = localStorage.getItem('theme');
 
-    // Dynamic favicon based on theme
     function updateFavicon(theme) {
         const favicon = document.querySelector('link[rel="icon"]');
         if (favicon) {
-            // Use light favicon (bright icon) for dark theme, dark favicon for light theme
             const faviconPath = theme === 'light'
                 ? '/assets/favicon-dark.svg'
                 : '/assets/favicon-light.svg';
 
-            // Only update if alternate favicon exists (fallback to default)
             const img = new Image();
             img.onload = () => { favicon.href = faviconPath; };
-            img.onerror = () => { /* Keep default favicon */ };
+            img.onerror = () => { };
             img.src = faviconPath;
         }
     }
@@ -23,7 +20,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.documentElement.setAttribute('data-theme', storedTheme);
         updateFavicon(storedTheme);
     } else {
-        updateFavicon('dark'); // Default theme
+        updateFavicon('dark');
     }
 
     if (themeToggle) {
@@ -490,4 +487,9 @@ document.addEventListener('DOMContentLoaded', function () {
             img.setAttribute('loading', 'lazy');
         }
     });
+
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js')
+            .catch(err => console.log('SW registration failed:', err));
+    }
 });

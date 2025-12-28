@@ -28,7 +28,13 @@
 
     <link rel="canonical" href="{{ page.url | absolute_url }}">
 
-    <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}" type="image/x-icon">
+    <link rel="icon" href="{{ '/assets/favicon-light.svg' | relative_url }}" type="image/svg+xml">
+    <link rel="alternate icon" href="{{ '/assets/og-image.png' | relative_url }}" type="image/png">
+    <link rel="manifest" href="{{ '/manifest.json' | relative_url }}">
+    <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <link rel="preconnect" href="https://xoelrdgz.goatcounter.com" crossorigin>
     <link rel="dns-prefetch" href="https://gc.zgo.at">
