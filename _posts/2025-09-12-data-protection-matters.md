@@ -28,7 +28,7 @@ Second, surveillance creates chilling effects. When people know they are being w
 
 ## The "Nothing to Hide" Fallacy
 
-A common dismissal of privacy concerns is the refrain claiming that one has nothing to hide. This argument fundamentally creates a misunderstanding of privacy, which is not about secrecy but about autonomy and context. Information shared in one context, such as with a close friend, may be damaging if exposed to an employer or an insurance company. This context collapse is dangerous.
+A common dismissal of privacy concerns is the refrain claiming that one has nothing to hide. This argument fundamentally misunderstands privacy, which concerns autonomy and context rather than secrecy. Information shared in one context, such as with a close friend, may be damaging if exposed to an employer or an insurance company. This context collapse is dangerous.
 
 Furthermore, the argument that one has nothing to hide fails to account for future uncertainty because data acceptable today may be weaponized tomorrow under different political or social conditions. Privacy enables the different levels of disclosure necessary for human relationships and protects individuals from the unpredictable shifting of power dynamics. Even if one feels safe today, universal transparency flattens relationships and leaves society vulnerable to future abuses.
 
@@ -52,6 +52,6 @@ Ultimately, individual choices are most powerful when they collectively shape ma
 
 ## Conclusion
 
-Data protection is not an abstract legal principle but a fundamental question about the kind of society we wish to inhabit. The choice is between a world of pervasive surveillance where human autonomy is undermined by algorithmic prediction, or a world where technology serves human dignity.
+Data protection is a fundamental question about the kind of society we wish to inhabit, far beyond an abstract legal principle. The choice is between a world of pervasive surveillance where human autonomy is undermined by algorithmic prediction, or a world where technology serves human dignity.
 
-Privacy should not be viewed as a sacrifice for convenience but as an investment in autonomy. The returns on that investment regarding freedom, dignity, and a balanced society are worth the cost. The current trajectory is not inevitable. Through stronger regulation, technical innovation, and shifting social norms, we can still choose a future where technology respects the individual.
+Privacy should be viewed as an investment in autonomy rather than a sacrifice for convenience. The returns on that investment regarding freedom, dignity, and a balanced society are worth the cost. The current trajectory is not inevitable. Through stronger regulation, technical innovation, and shifting social norms, we can still choose a future where technology respects the individual.

@@ -18,7 +18,7 @@ The current wave of automation extends to cognitive tasks previously thought to 
 
 Yet the benefits of automation are not automatically distributed evenly. When a company automates a task, the productivity gains accrue primarily to the company's owners. The workers whose jobs are automated may find themselves displaced and competing for fewer remaining positions which often creates downward pressure on wages.
 
-This is not an argument against automation but an observation that technological progress does not automatically translate into broad-based prosperity. The relationship between productivity and wages was once closely linked but has diverged significantly since the 1970s in most developed economies. Productivity has continued to grow while median wages have stagnated. The question is not whether automation is good or bad in the abstract. It is how we organize society to ensure that the gains from automation are shared broadly rather than concentrated narrowly.
+This observation does not argue against automation; it simply notes that technological progress does not automatically translate into broad-based prosperity. The relationship between productivity and wages was once closely linked but has diverged significantly since the 1970s in most developed economies. Productivity has continued to grow while median wages have stagnated. The relevant question concerns how we organize society to ensure that the gains from automation are shared broadly rather than concentrated narrowly.
 
 ## Historical Lessons
 
@@ -36,7 +36,7 @@ This acceleration creates challenges for adaptation. Workers displaced by automa
 
 Automation also invites us to reconsider the relationship between work and value. Much economically necessary work is undervalued. This includes caregiving, teaching, and community service. Conversely, much economically rewarded work is of questionable social value. The market does not necessarily align compensation with contribution.
 
-If automation can handle more routine economic production, perhaps there is an opportunity to redirect human effort toward activities that are socially valuable but currently under-resourced. Areas such as education, healthcare, elder care, environmental restoration, arts and culture, and community building are all sectors where human contribution matters and where current resources are often inadequate. This is not about paying people to do nothing. It is about recognizing that the valuable work humans can do extends far beyond what is currently captured in market transactions.
+If automation can handle more routine economic production, perhaps there is an opportunity to redirect human effort toward activities that are socially valuable but currently under-resourced. Areas such as education, healthcare, elder care, environmental restoration, arts and culture, and community building are all sectors where human contribution matters and where current resources are often inadequate. The goal here concerns recognizing that the valuable work humans can do extends far beyond what is currently captured in market transactions, rather than paying people to do nothing.
 
 ## Policy Considerations
 
@@ -66,6 +66,6 @@ Some of this adaptation will happen through markets as businesses and workers fi
 
 ## Conclusion
 
-The automation revolution is not something to be feared or celebrated in the abstract. It is a transformation to be managed, guided, and shaped to serve human needs. The technology exists to create abundance. The question is whether we will choose to share that abundance broadly or allow it to concentrate narrowly. This is not primarily a technical question but a political and moral one.
+The automation revolution is a transformation to be managed, guided, and shaped to serve human needs, rather than something to be feared or celebrated in the abstract. The technology exists to create abundance. The question is whether we will choose to share that abundance broadly or allow it to concentrate narrowly. This is primarily a political and moral question rather than a technical one.
 
 History suggests that technological progress can lead to broadly shared prosperity but only when accompanied by deliberate effort to distribute gains and manage transitions. The same is true today. The outcome is not predetermined. It is something we collectively choose. The conversation about automation should not be limited to technical capabilities or narrow economic metrics. It should include questions about what we value, how we want to live, and what kind of society we want to build. Technology provides tools but we decide how to use them.

@@ -10,7 +10,7 @@ A truly robust security strategy must address these systemic risks head-on. The 
 
 ## Anti-Surveillance is Pro-Security
 
-Mass data collection creates enormous, centralized honeypots for adversaries, whether they are cybercriminals or nation-states. Every byte of unnecessary user data stored is a liability. Privacy-by-design is therefore not just an ethical choice, it's the pinnacle of operational security. By advocating for strong encryption, data minimization, and end-to-end security, we are:
+Mass data collection creates enormous, centralized honeypots for adversaries, whether they are cybercriminals or nation-states. Every byte of unnecessary user data stored is a liability. Privacy-by-design is therefore both an ethical imperative and the pinnacle of operational security. By advocating for strong encryption, data minimization, and end-to-end security, we are:
 
 - Reducing the Attack Surface: Limiting the data available to be stolen in a breach.
 - Building Trust: Demonstrating to users that their sovereignty is respected.
@@ -23,7 +23,7 @@ Open-source development is the antidote. It allows for public scrutiny, peer rev
 
 ## Ethical Hacking as a Practice of Liberation
 
-The core ethos of hacking is to understand systems so deeply that you can bend them to new purposes. In an ethical context, this means relentlessly testing systems not just for technical bugs, but for their potential to be misused. We must ask ourselves: "Can this voting software be manipulated?" or "Can this social media platform be weaponized?".
+The core ethos of hacking is to understand systems so deeply that you can bend them to new purposes. In an ethical context, this means relentlessly testing systems for technical bugs and for their potential to be misused. We must ask ourselves: "Can this voting software be manipulated?" or "Can this social media platform be weaponized?".
 
 Finding and fortifying these vulnerabilities is a direct practice of preventing digital oppression. It ensures that technology remains a tool for human empowerment, not control.
 
@@ -41,6 +41,6 @@ This has to be the future of building critical infrastructure.
 
 The professionals who will be the most valued are strategic thinkers who can think beyond the firewall and understand that the stability of the digital world is inextricably linked to principles of freedom, transparency, and resilience.
 
-Companies that embrace this ethos won't just be on the right side of history; they will have a significant strategic advantage. They will attract top talent, build deeper trust with their users, and create products that are inherently more secure and robust by design.
+Companies that embrace this ethos will be on the right side of history and gain a significant strategic advantage. They will attract top talent, build deeper trust with their users, and create products that are inherently more secure and robust by design.
 
-By committing to security practices that are anti-surveillance, pro-privacy, and built on open collaboration, we do more than protect assets, we fortify the very foundations of a free and open digital society.
+By committing to security practices that are anti-surveillance, pro-privacy, and built on open collaboration, we protect assets while fortifying the very foundations of a free and open digital society.
