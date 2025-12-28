@@ -1,6 +1,6 @@
 title: Xoel Rodriguez
 email: xoel2r@gmail.com
-description: >- # this means to ignore newlines until "baseurl:"
+description: >-
   Welcome to my personal portfolio website! This repository contains the source code 
   for my web presence as a Computer Engineering student at the University of Santiago 
   de Compostela, showcasing my projects, technical guides, and blog.
@@ -9,7 +9,6 @@ url: "https://xoelrdgz.github.io"
 github_username:  xoelrdgz
 linkedin_username: xoelrdgz
 
-# Build settings
 markdown: kramdown
 highlighter: rouge
 theme: minima
@@ -17,7 +16,6 @@ plugins:
   - jekyll-feed
   - jekyll-sitemap
 
-# Collections
 collections:
   guides:
     output: true
@@ -26,7 +24,6 @@ collections:
     output: true
     permalink: /projects/:path/
 
-# Exclude from processing.
 exclude:
   - .sass-cache/
   - .jekyll-cache/
@@ -39,3 +36,6 @@ exclude:
   - vendor/gems/
   - vendor/ruby/
   - templates/
+
+sass:
+  style: compressed
