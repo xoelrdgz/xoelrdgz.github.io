@@ -206,9 +206,12 @@ document.addEventListener('DOMContentLoaded', function () {
             const visibleCards = document.querySelectorAll('.project-card:not(.hidden), .guide-card:not(.hidden)');
             visibleCards.forEach((card, index) => {
                 card.style.animationDelay = (index * 0.05) + 's';
-                card.style.animation = 'none';
-                card.offsetHeight;
-                card.style.animation = '';
+                card.classList.remove('card-animate');
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        card.classList.add('card-animate');
+                    });
+                });
             });
         }
 

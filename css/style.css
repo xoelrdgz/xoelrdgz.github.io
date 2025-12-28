@@ -788,6 +788,10 @@ button:focus-visible {
   }
 }
 
+.card-animate {
+  animation: cardReveal 0.5s ease forwards;
+}
+
 .card:hover {
   border-color: var(--color-accent);
 }
