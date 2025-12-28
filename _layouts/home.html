@@ -12,18 +12,18 @@ layout: default
         <div class="hero-links">
             <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer"
                 class="hero-link" aria-label="GitHub Profile">
-                <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                {% include icon.html name="github" %} GitHub
             </a>
             <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer"
                 class="hero-link" aria-label="LinkedIn Profile">
-                <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
+                {% include icon.html name="linkedin" %} LinkedIn
             </a>
             <a href="mailto:{{ site.email }}" class="hero-link" aria-label="Send email">
-                <i class="fas fa-envelope" aria-hidden="true"></i> Email
+                {% include icon.html name="envelope" %} Email
             </a>
             <a href="{{ '/assets/cv.pdf' | relative_url }}" download rel="noopener" class="hero-link cv-download"
                 aria-label="Download CV">
-                <i class="fas fa-file-download" aria-hidden="true"></i> CV
+                {% include icon.html name="file-download" %} CV
             </a>
         </div>
     </div>
@@ -34,7 +34,7 @@ layout: default
 <div class="current-project">
     <span class="current-project-label">Currently working on</span>
     <a href="{{ latest_project.url }}" class="current-project-link">
-        {{ latest_project.title }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        {{ latest_project.title }} {% include icon.html name="arrow-right" %}
     </a>
 </div>
 {% endif %}
@@ -164,7 +164,7 @@ layout: default
         <article class="project-card">
             <div class="project-card-header">
                 <span class="project-badge">PROJECT</span>
-                {% if project.featured %}<span class="featured-badge"><i class="fas fa-star" aria-hidden="true"></i>
+                {% if project.featured %}<span class="featured-badge">{% include icon.html name="star" %}
                     Featured</span>{% endif %}
             </div>
             <h3 class="project-title">
@@ -174,16 +174,17 @@ layout: default
             <p class="project-excerpt">{{ project.excerpt | truncatewords: 15 }}</p>
             <div class="project-tags">
                 {% for tag in project.tags limit: 3 %}
-                <span class="tag">{{ tag }}</span>
+                <a href="{{ '/projects/' | relative_url }}#{{ tag | downcase | replace: ' ', '-' }}" class="tag">{{ tag
+                    }}</a>
                 {% endfor %}
             </div>
             <div class="project-footer">
                 <a href="{{ project.url | relative_url }}" class="card-link primary">View Details</a>
                 {% if project.github_url == "Private Repository" %}
-                <span class="card-link disabled"><i class="fas fa-lock" aria-hidden="true"></i> Private</span>
+                <span class="card-link disabled">{% include icon.html name="lock" %} Private</span>
                 {% else %}
                 <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="card-link">
-                    <i class="fab fa-github" aria-hidden="true"></i> Code
+                    {% include icon.html name="github" %} Code
                 </a>
                 {% endif %}
             </div>
@@ -193,7 +194,7 @@ layout: default
 
     <div class="view-more">
         <a href="{{ '/projects/' | relative_url }}" class="view-more-link">
-            View all projects <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            View all projects {% include icon.html name="arrow-right" %}
         </a>
     </div>
 </section>
@@ -215,7 +216,7 @@ layout: default
                     {% if guide.difficulty %}
                     <span class="difficulty-badge {{ guide.difficulty }}">{{ guide.difficulty }}</span>
                     {% endif %}
-                    {% if guide.featured %}<span class="featured-badge"><i class="fas fa-star" aria-hidden="true"></i>
+                    {% if guide.featured %}<span class="featured-badge">{% include icon.html name="star" %}
                         Featured</span>{% endif %}
                 </div>
                 <h3 class="guide-title">
@@ -224,12 +225,13 @@ layout: default
                 <p class="guide-excerpt">{{ guide.excerpt | truncatewords: 15 }}</p>
                 <div class="guide-topics">
                     {% for topic in guide.topics %}
-                    <span>{{ topic }}</span>
+                    <a href="{{ '/guides/' | relative_url }}#{{ topic | downcase | replace: ' ', '-' }}"
+                        class="topic-link">{{ topic }}</a>
                     {% unless forloop.last %}<span class="topic-sep">/</span>{% endunless %}
                     {% endfor %}
                 </div>
-                <a href="{{ guide.url | relative_url }}" class="guide-link">Read Guide <i class="fas fa-arrow-right"
-                        aria-hidden="true"></i></a>
+                <a href="{{ guide.url | relative_url }}" class="guide-link">Read Guide {% include icon.html
+                    name="arrow-right" %}</a>
             </div>
         </article>
         {% endfor %}
@@ -237,7 +239,7 @@ layout: default
 
     <div class="view-more">
         <a href="{{ '/guides/' | relative_url }}" class="view-more-link">
-            View all guides <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            View all guides {% include icon.html name="arrow-right" %}
         </a>
     </div>
 </section>
@@ -264,8 +266,8 @@ layout: default
                 <p class="blog-excerpt">{{ post.content | markdownify | strip_html | truncatewords: 15 }}</p>
                 <div class="blog-footer">
                     <span class="blog-read-time">{{ read_time }} min read</span>
-                    <a href="{{ post.url | relative_url }}" class="blog-link">Read Article <i class="fas fa-arrow-right"
-                            aria-hidden="true"></i></a>
+                    <a href="{{ post.url | relative_url }}" class="blog-link">Read Article {% include icon.html
+                        name="arrow-right" %}</a>
                 </div>
             </div>
         </article>
@@ -274,7 +276,7 @@ layout: default
 
     <div class="view-more">
         <a href="{{ '/blog/' | relative_url }}" class="view-more-link">
-            View all articles <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            View all articles {% include icon.html name="arrow-right" %}
         </a>
     </div>
 </section>
@@ -287,17 +289,17 @@ layout: default
 
     <div class="contact-grid">
         <a href="mailto:{{ site.email }}" class="contact-button">
-            <i class="fas fa-envelope" aria-hidden="true"></i>
+            {% include icon.html name="envelope" %}
             <span>{{ site.email }}</span>
         </a>
         <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer"
             class="contact-button">
-            <i class="fab fa-github" aria-hidden="true"></i>
+            {% include icon.html name="github" %}
             <span>github.com/{{ site.github_username }}</span>
         </a>
         <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer"
             class="contact-button">
-            <i class="fab fa-linkedin" aria-hidden="true"></i>
+            {% include icon.html name="linkedin" %}
             <span>linkedin.com/in/{{ site.linkedin_username }}</span>
         </a>
     </div>

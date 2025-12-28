@@ -44,7 +44,7 @@ title: Guides
     <article class="guide-card" data-tags="{{ topics_normalized }}">
         <div class="guide-content">
             <div class="guide-badges">
-                {% if guide.featured %}<span class="featured-badge"><i class="fas fa-star" aria-hidden="true"></i>
+                {% if guide.featured %}<span class="featured-badge">{% include icon.html name="star" %}
                     Featured</span>{% endif %}
                 {% if guide.difficulty %}<span class="difficulty-badge {{ guide.difficulty }}">{{ guide.difficulty
                     }}</span>{% endif %}
@@ -55,12 +55,13 @@ title: Guides
             <p class="guide-excerpt">{{ guide.excerpt | truncatewords: 15 }}</p>
             <div class="guide-topics">
                 {% for topic in guide.topics %}
-                <span>{{ topic }}</span>
+                <a href="#{{ topic | downcase | replace: ' ', '-' }}" class="topic-link"
+                    data-filter-tag="{{ topic | downcase | replace: ' ', '-' }}">{{ topic }}</a>
                 {% unless forloop.last %}<span class="topic-sep">/</span>{% endunless %}
                 {% endfor %}
             </div>
-            <a href="{{ guide.url | relative_url }}" class="guide-link">Read Guide <i class="fas fa-arrow-right"
-                    aria-hidden="true"></i></a>
+            <a href="{{ guide.url | relative_url }}" class="guide-link">Read Guide {% include icon.html
+                name="arrow-right" %}</a>
         </div>
     </article>
     {% endfor %}

@@ -42,7 +42,7 @@ title: Projects
     {% endfor %}
     <article class="project-card" data-tags="{{ tags_normalized }}">
         <div class="project-badges">
-            {% if project.featured %}<span class="featured-badge"><i class="fas fa-star" aria-hidden="true"></i>
+            {% if project.featured %}<span class="featured-badge">{% include icon.html name="star" %}
                 Featured</span>{% endif %}
             <span class="project-badge">PROJECT</span>
         </div>
@@ -53,16 +53,17 @@ title: Projects
         <p class="project-excerpt">{{ project.excerpt | truncatewords: 15 }}</p>
         <div class="project-tags">
             {% for tag in project.tags %}
-            <span class="tag">{{ tag }}</span>
+            <a href="#{{ tag | downcase | replace: ' ', '-' }}" class="tag"
+                data-filter-tag="{{ tag | downcase | replace: ' ', '-' }}">{{ tag }}</a>
             {% endfor %}
         </div>
         <div class="project-footer">
             <a href="{{ project.url | relative_url }}" class="card-link primary">View Details</a>
             {% if project.github_url == "Private Repository" %}
-            <span class="card-link disabled"><i class="fas fa-lock" aria-hidden="true"></i> Private</span>
+            <span class="card-link disabled">{% include icon.html name="lock" %} Private</span>
             {% else %}
             <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="card-link">
-                <i class="fab fa-github" aria-hidden="true"></i> Code
+                {% include icon.html name="github" %} Code
             </a>
             {% endif %}
         </div>

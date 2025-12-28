@@ -2,8 +2,28 @@ document.addEventListener('DOMContentLoaded', function () {
     const themeToggle = document.querySelector('.theme-toggle');
     const storedTheme = localStorage.getItem('theme');
 
+    // Dynamic favicon based on theme
+    function updateFavicon(theme) {
+        const favicon = document.querySelector('link[rel="icon"]');
+        if (favicon) {
+            // Use light favicon (bright icon) for dark theme, dark favicon for light theme
+            const faviconPath = theme === 'light'
+                ? '/assets/favicon-dark.svg'
+                : '/assets/favicon-light.svg';
+
+            // Only update if alternate favicon exists (fallback to default)
+            const img = new Image();
+            img.onload = () => { favicon.href = faviconPath; };
+            img.onerror = () => { /* Keep default favicon */ };
+            img.src = faviconPath;
+        }
+    }
+
     if (storedTheme) {
         document.documentElement.setAttribute('data-theme', storedTheme);
+        updateFavicon(storedTheme);
+    } else {
+        updateFavicon('dark'); // Default theme
     }
 
     if (themeToggle) {
@@ -18,6 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             localStorage.setItem('theme', newTheme);
+            updateFavicon(newTheme);
         });
     }
 
@@ -29,9 +50,11 @@ document.addEventListener('DOMContentLoaded', function () {
             const isOpen = siteNav.classList.toggle('open');
             navToggle.setAttribute('aria-expanded', isOpen);
 
-            const icon = navToggle.querySelector('i');
+            const icon = navToggle.querySelector('.icon');
             if (icon) {
-                icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
+                icon.outerHTML = isOpen
+                    ? '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
+                    : '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
             }
         });
 
@@ -39,8 +62,8 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!navToggle.contains(e.target) && !siteNav.contains(e.target)) {
                 siteNav.classList.remove('open');
                 navToggle.setAttribute('aria-expanded', 'false');
-                const icon = navToggle.querySelector('i');
-                if (icon) icon.className = 'fas fa-bars';
+                const icon = navToggle.querySelector('.icon');
+                if (icon) icon.outerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
             }
         });
     }
@@ -115,7 +138,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const scrollBtn = document.createElement('button');
     scrollBtn.className = 'scroll-top';
-    scrollBtn.innerHTML = '<i class="fas fa-arrow-up" aria-hidden="true"></i>';
+    scrollBtn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
     scrollBtn.setAttribute('aria-label', 'Scroll to top');
     scrollBtn.setAttribute('type', 'button');
     document.body.appendChild(scrollBtn);
@@ -162,35 +185,60 @@ document.addEventListener('DOMContentLoaded', function () {
     const filterableCards = document.querySelectorAll('.project-card[data-tags], .guide-card[data-tags]');
 
     if (tagFilters.length > 0 && filterableCards.length > 0) {
+        function applyFilter(selectedTag) {
+            tagFilters.forEach(f => {
+                f.classList.toggle('active', f.getAttribute('data-tag') === selectedTag || (selectedTag === '' && f.getAttribute('data-tag') === 'all'));
+            });
+
+            filterableCards.forEach(card => {
+                if (selectedTag === 'all' || selectedTag === '') {
+                    card.classList.remove('hidden');
+                } else {
+                    const cardTags = card.getAttribute('data-tags').split(',');
+                    if (cardTags.includes(selectedTag)) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                }
+            });
+
+            const visibleCards = document.querySelectorAll('.project-card:not(.hidden), .guide-card:not(.hidden)');
+            visibleCards.forEach((card, index) => {
+                card.style.animationDelay = (index * 0.05) + 's';
+                card.style.animation = 'none';
+                card.offsetHeight;
+                card.style.animation = '';
+            });
+        }
+
         tagFilters.forEach(filter => {
             filter.addEventListener('click', function () {
                 const selectedTag = this.getAttribute('data-tag');
-
-                tagFilters.forEach(f => f.classList.remove('active'));
-                this.classList.add('active');
-
-                filterableCards.forEach(card => {
-                    if (selectedTag === 'all') {
-                        card.classList.remove('hidden');
-                    } else {
-                        const cardTags = card.getAttribute('data-tags').split(',');
-                        if (cardTags.includes(selectedTag)) {
-                            card.classList.remove('hidden');
-                        } else {
-                            card.classList.add('hidden');
-                        }
-                    }
-                });
-
-                const visibleCards = document.querySelectorAll('.card:not(.hidden)');
-                visibleCards.forEach((card, index) => {
-                    card.style.animationDelay = (index * 0.05) + 's';
-                    card.style.animation = 'none';
-                    card.offsetHeight;
-                    card.style.animation = '';
-                });
+                window.location.hash = selectedTag === 'all' ? '' : selectedTag;
+                applyFilter(selectedTag);
             });
         });
+
+        document.querySelectorAll('.tag[data-filter-tag], .topic-link[data-filter-tag]').forEach(tag => {
+            tag.addEventListener('click', function (e) {
+                e.preventDefault();
+                const selectedTag = this.getAttribute('data-filter-tag');
+                window.location.hash = selectedTag;
+                applyFilter(selectedTag);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        function applyHashFilter() {
+            const hash = window.location.hash.slice(1);
+            if (hash) {
+                applyFilter(hash);
+            }
+        }
+
+        applyHashFilter();
+        window.addEventListener('hashchange', applyHashFilter);
     }
 
     if ('loading' in HTMLImageElement.prototype) {
@@ -284,7 +332,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const copyBtn = document.createElement('button');
         copyBtn.className = 'copy-btn';
-        copyBtn.innerHTML = '<i class="far fa-copy"></i> Copy';
+        copyBtn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy';
         copyBtn.type = 'button';
         header.appendChild(copyBtn);
 
@@ -294,14 +342,14 @@ document.addEventListener('DOMContentLoaded', function () {
             const code = pre.querySelector('code') || pre;
             try {
                 await navigator.clipboard.writeText(code.textContent);
-                copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                copyBtn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Copied!';
                 copyBtn.classList.add('copied');
                 setTimeout(() => {
-                    copyBtn.innerHTML = '<i class="far fa-copy"></i> Copy';
+                    copyBtn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy';
                     copyBtn.classList.remove('copied');
                 }, 2000);
             } catch (err) {
-                copyBtn.innerHTML = '<i class="fas fa-times"></i> Error';
+                copyBtn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Error';
             }
         });
     });
@@ -407,13 +455,13 @@ document.addEventListener('DOMContentLoaded', function () {
         shareContainer.innerHTML = `
             <span class="share-label">Share:</span>
             <a href="https://twitter.com/intent/tweet?url=${pageUrl}&text=${title}" target="_blank" rel="noopener noreferrer" class="share-btn" aria-label="Share on X">
-                <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
             </a>
             <a href="https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}" target="_blank" rel="noopener noreferrer" class="share-btn" aria-label="Share on LinkedIn">
-                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             </a>
             <button class="share-btn copy-link-btn" aria-label="Copy link">
-                <i class="fas fa-link" aria-hidden="true"></i>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             </button>
         `;
 
@@ -423,9 +471,9 @@ document.addEventListener('DOMContentLoaded', function () {
         copyLinkBtn.addEventListener('click', async () => {
             try {
                 await navigator.clipboard.writeText(window.location.href);
-                copyLinkBtn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i>';
+                copyLinkBtn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
                 setTimeout(() => {
-                    copyLinkBtn.innerHTML = '<i class="fas fa-link" aria-hidden="true"></i>';
+                    copyLinkBtn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
                 }, 2000);
             } catch (err) {
                 console.error('Failed to copy link');

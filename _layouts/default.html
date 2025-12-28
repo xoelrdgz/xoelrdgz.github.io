@@ -30,13 +30,6 @@
 
     <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}" type="image/x-icon">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&display=swap"
-        as="style">
-
     <script>
         (function () {
             var theme = localStorage.getItem('theme') || 'dark';
@@ -45,8 +38,6 @@
     </script>
 
     <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        crossorigin="anonymous" referrerpolicy="no-referrer">
 
     {% if page.layout == 'post' %}
     <script type="application/ld+json">
@@ -135,7 +126,7 @@
             <a href="{{ '/' | relative_url }}" class="site-logo">Xoel Rodríguez</a>
 
             <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-                <i class="fas fa-bars" aria-hidden="true"></i>
+                {% include icon.html name="bars" %}
             </button>
 
             <nav class="site-nav" aria-label="Main navigation">
@@ -150,8 +141,8 @@
             </nav>
 
             <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle light/dark mode">
-                <i class="fas fa-sun icon-sun" aria-hidden="true"></i>
-                <i class="fas fa-moon icon-moon" aria-hidden="true"></i>
+                {% include icon.html name="sun" class="icon-sun" %}
+                {% include icon.html name="moon" class="icon-moon" %}
             </button>
         </div>
     </header>
@@ -164,20 +155,17 @@
 
     <footer class="site-footer">
         <div class="container">
-            <div class="footer-tagline">
-                <span class="footer-accent">—</span> Building secure systems. Breaking insecure ones.
-            </div>
             <div class="footer-links">
                 <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer"
                     aria-label="GitHub">
-                    <i class="fab fa-github" aria-hidden="true"></i>
+                    {% include icon.html name="github" %}
                 </a>
                 <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank"
                     rel="noopener noreferrer" aria-label="LinkedIn">
-                    <i class="fab fa-linkedin" aria-hidden="true"></i>
+                    {% include icon.html name="linkedin" %}
                 </a>
                 <a href="mailto:{{ site.email }}" aria-label="Email">
-                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                    {% include icon.html name="envelope" %}
                 </a>
             </div>
             <p class="footer-content">© {{ 'now' | date: "%Y" }} {{ site.title }} · Santiago de Compostela</p>

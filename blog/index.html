@@ -24,8 +24,8 @@ title: Blog
             <p class="blog-excerpt">{{ post.content | markdownify | strip_html | truncatewords: 15 }}</p>
             <div class="blog-footer">
                 <span class="blog-read-time">{{ read_time }} min read</span>
-                <a href="{{ post.url | relative_url }}" class="blog-link">Read Article <i class="fas fa-arrow-right"
-                        aria-hidden="true"></i></a>
+                <a href="{{ post.url | relative_url }}" class="blog-link">Read Article {% include icon.html
+                    name="arrow-right" %}</a>
             </div>
         </div>
     </article>
