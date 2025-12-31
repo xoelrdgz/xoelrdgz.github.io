@@ -21,6 +21,8 @@ LogRadar is a specialized security tool designed to monitor HTTP access logs in 
 
 The system is engineered for high throughput on commodity hardware, capable of processing over 50,000 log lines per second with sub-millisecond detection latency. It serves as both a forensic analysis tool and a live monitoring dashboard.
 
+![Main Dashboard](/assets/logradar/ss1.png)
+
 ## Features
 
 - **High-Performance Analysis Engine**: utilizing a worker pool architecture to parallelize log processing.
@@ -32,6 +34,8 @@ The system is engineered for high throughput on commodity hardware, capable of p
 - **Hot Reload Configuration**: Updates detection rules and thresholds without service interruption using atomic swaps.
 - **Observability**: Exposes detailed Prometheus metrics for integration with Grafana dashboards.
 - **Deep Inspection**: Parses JSON logs to analyze POST bodies, HTTP headers, and cookies for hidden threats.
+
+![Analysis View](/assets/logradar/ss3.png)
 
 ## Technical Details
 
@@ -57,6 +61,8 @@ To achieve the target throughput, several low-level optimizations were implement
 ### Terminal UI Implementation
 
 The TUI is implemented using the Model-View-Update (ELM) architecture via Bubble Tea. It manages high-frequency updates by aggregating alerts into batch messages, preventing UI thread blocking. The "Top Attacking IPs" view uses a specialized `ipMaxHeap` data structure to maintain a sorted list of threats in O(log n) time.
+
+![Top Attackers](/assets/logradar/ss2.png)
 
 ## Challenges and Solutions
 
