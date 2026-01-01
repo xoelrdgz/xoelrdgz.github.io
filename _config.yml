@@ -1,9 +1,9 @@
 title: Xoel Rodriguez
 email: xoel2r@gmail.com
 description: >-
-  Welcome to my personal portfolio website! This repository contains the source code 
-  for my web presence as a Computer Engineering student at the University of Santiago 
-  de Compostela, showcasing my projects, technical guides, and blog.
+  Xoel Rodríguez - Computer Engineering student specializing in cybersecurity. 
+  Building secure systems, breaking insecure ones. Projects, technical 
+  guides, and thoughts on technology and society.
 baseurl: ""
 url: "https://xoelrdgz.github.io"
 github_username:  xoelrdgz
@@ -23,6 +23,9 @@ collections:
   projects:
     output: true
     permalink: /projects/:path/
+  blog:
+    output: true
+    permalink: /blog/:path/
 
 exclude:
   - .sass-cache/

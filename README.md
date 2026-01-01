@@ -1,29 +1,32 @@
-# Xoel Rodriguez - Computer Engineering Student
+# Xoel Rodríguez
 
-Welcome to my personal portfolio website! This repository contains the source code for my web presence as a Computer Engineering student at the University of Santiago de Compostela, showcasing my projects, technical guides, and blog.
+**Computer Engineering Student · Cybersecurity**
 
-## About Me
+Building secure systems. Breaking insecure ones.
 
-I'm Xoel Rodriguez, a Computer Engineering student at the University of Santiago de Compostela with a strong passion for both software development and cybersecurity.
+## About
 
-As I approach graduation, I'm actively seeking opportunities to apply my skills in real-world projects and contribute to innovative technology solutions.
+This repository contains the source code for my personal website at [xoelrdgz.github.io](https://xoelrdgz.github.io).
 
-## Sections
+I work at the intersection of software development and cybersecurity. My approach is grounded in the belief that to build resilient systems, you must understand how they fail. To defend effectively, you must think like an adversary.
 
-1. **About**: Introduction, education details, and skills assessment
-2. **Projects**: Showcase of projects with descriptions
-3. **Guides**: Collection of technical guides and tutorials on various topics
-4. **Blog**: Articles on software engineering, cybersecurity, and career insights
-5. **Contact**: Contact information for networking and opportunities
+## Contents
 
-## License
+- **Projects**: Security tools, system implementations, and research
+- **Guides**: Technical writeups, tutorials, and CTF walkthroughs
+- **Blog**: Essays on technology and society
 
-This project is open source and available under the [MIT License](LICENSE).
+## Tech Stack
+
+This site is built with Jekyll and hosted on GitHub Pages.
 
 ## Contact
-
-I'm actively seeking opportunities to apply my skills in software development and cybersecurity. Feel free to reach out if you have any questions, collaboration proposals, or potential job opportunities.
 
 - Email: [xoel2r@gmail.com](mailto:xoel2r@gmail.com)
 - GitHub: [github.com/xoelrdgz](https://github.com/xoelrdgz)
 - LinkedIn: [linkedin.com/in/xoelrdgz](https://www.linkedin.com/in/xoelrdgz)
+
+## License
+
+[MIT License](LICENSE)
+
