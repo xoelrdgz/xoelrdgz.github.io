@@ -19,7 +19,6 @@ Spain is a hard-difficulty Linux machine from [Dockerlabs](https://dockerlabs.es
 | **Platform** | Dockerlabs |
 | **Difficulty** | Hard |
 | **OS** | Linux (Debian) |
-| **IP Address** | 172.17.0.2 |
 | **Author** | darksblack |
 
 ### Skills Required
@@ -247,7 +246,7 @@ First, we check what security protections the binary has using `checksec`:
 
 ```terminal
 pwndbg> checksec
-File:     /home/xoel/Descargas/bitlock
+File:     /home/user/Descargas/bitlock
 Arch:     i386
 RELRO:      Partial RELRO
 Stack:      No canary found
@@ -328,7 +327,7 @@ python3 -c "print('A'*22 + 'BBBB')" | nc 127.0.0.1 9000
 
 ```terminal
 pwndbg> run
-Starting program: /home/xoel/Descargas/bitlock 
+Starting program: /home/user/Descargas/bitlock 
 [Thread debugging using libthread_db enabled]
 Using host libthread_db library "/usr/lib/libthread_db.so.1".
 Esperando conexiones en el puerto 9000...
