@@ -6,7 +6,7 @@ topics:
   - Networking
   - Tools
 difficulty: intermediate
-featured: true
+featured: false
 last_updated: 2025-08-26
 ---
 
