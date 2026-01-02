@@ -26,11 +26,11 @@ Not all effects of the new technology are negative. One of the most fascinating 
 
 Hansi Flick, upon taking charge of Barcelona, implemented an aggressive high defensive line that borders on the extreme. The Blaugrana's average defensive positioning sits at 34.7 meters from their own goal, the highest in La Liga. This is calculated exploitation of technological certainty.
 
-The logic is elegant: if the technology can detect offsides with millimeter accuracy, then a perfectly coordinated defensive line can push impossibly high, safe in the knowledge that even the slightest infringement will be caught. The gamble pays off. In the 2024-25 La Liga season alone, Barcelona caught opponents offside 181 times. Across all competitions, they provoked over 200 offsides in 36 matches.
+The logic is elegant. If the technology can detect offsides with millimeter accuracy, a perfectly coordinated defensive line can push impossibly high, safe in the knowledge that even the slightest infringement will be caught. The gamble pays off. In Flick's first 50 league matches, Barcelona caught opponents offside 181 times. Across all competitions, the numbers are even higher.
 
 Flick reportedly introduced giant-screen drills in training, with real-time visual feedback helping defenders synchronize their movement with surgical precision. The defensive quartet of Iñigo Martínez, Pau Cubarsí, Alejandro Balde, and Jules Koundé became one of the most effective units in Europe, using technology as a tactical weapon.
 
-This is a genuinely new phenomenon in football: a coaching strategy that is only viable because of the precision of the officiating technology. The high line has always existed, yet never this extreme, because marginal calls were too unpredictable. SAOT has made the previously impossible now possible.
+This is genuinely new, a coaching strategy viable only because of the precision of officiating technology. The high line has always existed, yet never this extreme, because marginal calls were too unpredictable. SAOT has made the previously impossible now possible.
 
 ## The Soul of the Game
 
@@ -42,14 +42,16 @@ The 2024-25 season has seen matches dominated by technology in ways that feel fu
 
 The technological march continues. What is being called "VAR 3.0" promises AI-assisted decisions in seconds. Smart balls embedded with microchips already communicate directly with the VAR system. Wearable sensors in player kits will track body position in 3D space. Some experts predict that AI computer vision could replace human referees entirely within decades.
 
-The questions this raises are familiar to anyone following debates about AI in other domains. Can an algorithm understand intent? Can it distinguish between a genuine attempt to play the ball and a cynical foul? Can it grasp the unwritten rules, such as the yellow card that prevents a larger conflict, or the advantage played that respects the spirit of the game?
+The questions this raises are familiar to anyone following debates about AI in other domains. Can an algorithm understand intent? Can it distinguish a genuine attempt to play the ball from a cynical foul? Can it grasp the unwritten rules: the yellow card that prevents a larger conflict, the advantage played to respect the spirit of the game?
 
 ## Precision Versus Humanity
 
 There is a philosophical tension at the heart of VAR that will not be resolved by better technology. Football, like life, has always contained a degree of chaos, injustice, and human error. The referee's mistake was part of the narrative, something to rage against, to remember, to incorporate into the story of the match.
 
-The dream of perfect officiating assumes that eliminating human error is an unqualified good. Perhaps the errors were never bugs. Perhaps they were features. Perhaps the arbitrary nature of certain calls was what made victories sweeter and defeats more bitter. Perhaps the human referee, with all their limitations, was protecting something that the algorithm cannot comprehend.
+The dream of perfect officiating assumes that eliminating human error is an unqualified good. Perhaps the errors were never bugs. Perhaps they were features. Perhaps the arbitrary nature of certain calls made victories sweeter and defeats more bitter. Perhaps the human referee was protecting something the algorithm cannot comprehend.
 
 I do not have answers. As technology continues to reshape the beautiful game, these questions become increasingly urgent. The same debates playing out in discussions of AI ethics and algorithmic governance are happening every weekend in football stadiums, in real time, with millions watching.
+
+## Conclusion
 
 The VAR paradox is this: in pursuit of perfect fairness, we may have created a new form of injustice, one that is technically correct yet feels fundamentally wrong. And in football, as in life, what feels right might matter more than what is precisely measured. The question is who controls the technology, whose interests it serves, and whether the pursuit of optimization leaves room for the human elements that give the game its meaning.
