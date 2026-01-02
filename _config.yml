@@ -14,7 +14,7 @@ highlighter: rouge
 theme: minima
 plugins:
   - jekyll-feed
-  - jekyll-sitemap
+
 
 collections:
   guides:
