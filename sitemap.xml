@@ -1,53 +1,42 @@
 ---
 layout: null
 permalink: /sitemap.xml
+sitemap: false
 ---
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-                      http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+{% assign documents = site.pages | where_exp: "page", "page.sitemap != false" %}
+{% for collection in site.collections %}
+{% if collection.output %}
+{% assign collection_docs = collection.docs | where_exp: "doc", "doc.data.sitemap != false" %}
+{% assign documents = documents | concat: collection_docs %}
+{% endif %}
+{% endfor %}
+{% assign seen_urls = "" %}
+{% for item in documents %}
+{% if item.url %}
+{% assign canonical = item.url | replace: "index.html", "" | absolute_url %}
+{% unless seen_urls contains canonical %}
+{% assign seen_urls = seen_urls | append: "|" | append: canonical %}
+{% assign lastmod = "" %}
+{% if item.data.last_modified_at %}
+{% assign lastmod = item.data.last_modified_at %}
+{% elsif item.last_modified_at %}
+{% assign lastmod = item.last_modified_at %}
+{% elsif item.data.last_updated %}
+{% assign lastmod = item.data.last_updated %}
+{% elsif item.data.updated %}
+{% assign lastmod = item.data.updated %}
+{% elsif item.date %}
+{% assign lastmod = item.date %}
+{% endif %}
   <url>
-    <loc>{{ "/" | absolute_url }}</loc>
-    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    <loc>{{ canonical | xml_escape }}</loc>
+{% if lastmod != "" %}
+    <lastmod>{{ lastmod | date_to_xmlschema }}</lastmod>
+{% endif %}
   </url>
-  <url>
-    <loc>{{ "/blog/" | absolute_url }}</loc>
-    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-  </url>
-  <url>
-    <loc>{{ "/guides/" | absolute_url }}</loc>
-    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-  </url>
-  <url>
-    <loc>{{ "/projects/" | absolute_url }}</loc>
-    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-  </url>
-
-  {% for post in site.posts %}
-  <url>
-    <loc>{{ post.url | absolute_url }}</loc>
-    <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
-  </url>
-  {% endfor %}
-
-  {% for guide in site.guides %}
-  <url>
-    <loc>{{ guide.url | absolute_url }}</loc>
-    {% if guide.last_updated %}<lastmod>{{ guide.last_updated | date_to_xmlschema }}</lastmod>
-    {% elsif guide.date %}<lastmod>{{ guide.date | date_to_xmlschema }}</lastmod>
-    {% endif %}
-  </url>
-  {% endfor %}
-
-  {% for project in site.projects %}
-  <url>
-    <loc>{{ project.url | absolute_url }}</loc>
-    {% if project.date %}<lastmod>{{ project.date | date_to_xmlschema }}</lastmod>
-    {% elsif project.last_updated %}<lastmod>{{ project.last_updated | date_to_xmlschema }}</lastmod>
-    {% endif %}
-  </url>
-  {% endfor %}
+{% endunless %}
+{% endif %}
+{% endfor %}
 </urlset>
