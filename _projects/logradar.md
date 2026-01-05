@@ -32,7 +32,7 @@ The system is engineered for high throughput on commodity hardware, capable of p
   - **Threat Intelligence**: cross-references IP addresses against known malicious sources using Bloom filters.
 - **Interactive TUI**: A terminal user interface built with the Bubble Tea framework, providing real-time visibility into top attacking IPs, alert streams, and traffic metrics.
 - **Hot Reload Configuration**: Updates detection rules and thresholds without service interruption using atomic swaps.
-- **Observability**: Exposes detailed Prometheus metrics for integration with Grafana dashboards.
+- **Observability**: Exposes key Prometheus metrics integrated with a Grafana dashboard.
 - **Deep Inspection**: Parses JSON logs to analyze POST bodies, HTTP headers, and cookies for hidden threats.
 
 ![Analysis View](/assets/logradar/ss3.png)
@@ -87,7 +87,6 @@ Long-running instances initially showed slow memory growth due to stale IP entri
 ## Future Improvements
 
 - Add Machine Learning capabilities to detect unknown attack patterns.
-- Fix Grafana integration, currently it's not working well and works just as a test.
 
 ## Lessons Learned
 
