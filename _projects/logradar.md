@@ -3,7 +3,7 @@ layout: project
 title: "LogRadar"
 excerpt: "A high-performance, real-time threat detection system for HTTP access logs featuring a TUI and millisecond-latency analysis."
 technologies: "Go, Bubble Tea, Prometheus, Docker, Regex, maphash"
-status: "In Development"
+status: "Completed"
 featured: true
 tags: 
   - Security
@@ -83,10 +83,6 @@ Initial stress testing revealed that large cookie headers could cause excessive 
 Long-running instances initially showed slow memory growth due to stale IP entries in the behavioral tracker.
 
 **Solution**: A "Stop-the-World" cleanup was too disruptive. Instead, a sharded LRU (Least Recently Used) eviction policy was added to each IP shard, combined with a background ticker that incrementally prunes expired records without locking the entire detector.
-
-## Future Improvements
-
-- Add Machine Learning capabilities to detect unknown attack patterns.
 
 ## Lessons Learned
 
