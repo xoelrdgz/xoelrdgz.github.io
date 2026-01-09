@@ -10,7 +10,7 @@ tags:
   - Offensive
   - Rust
 github_url: "https://github.com/xoelrdgz/zlatoust"
-date: 2026-01-08
+date: 2026-01-09
 ---
 
 
