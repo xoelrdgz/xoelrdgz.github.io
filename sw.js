@@ -1,4 +1,4 @@
-const CACHE_NAME = 'xr-portfolio-v1';
+const CACHE_NAME = 'xr-portfolio-v2';
 const STATIC_ASSETS = [
     '/',
     '/css/style.css',
@@ -26,14 +26,31 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-    if (event.request.method !== 'GET' || !event.request.url.startsWith(self.location.origin)) {
+    const url = new URL(event.request.url);
+
+    if (
+        url.pathname === '/sitemap.xml' ||
+        url.pathname === '/robots.txt'
+    ) {
+        return;
+    }
+
+    if (
+        event.request.method !== 'GET' ||
+        !event.request.url.startsWith(self.location.origin)
+    ) {
         return;
     }
 
     event.respondWith(
         fetch(event.request)
             .then(response => {
-                if (response.ok) {
+                if (response.ok && (
+                    url.pathname.endsWith('.css') ||
+                    url.pathname.endsWith('.js') ||
+                    url.pathname.endsWith('.woff2') ||
+                    url.pathname.endsWith('.svg')
+                )) {
                     const clone = response.clone();
                     caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
                 }
