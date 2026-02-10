@@ -1,10 +1,4 @@
 User-agent: *
 Allow: /
 
-# Exclude non-content paths
-Disallow: /assets/
-Disallow: /css/
-Disallow: /js/
-
-# Sitemap location
 Sitemap: https://xoelrdgz.github.io/sitemap.xml
