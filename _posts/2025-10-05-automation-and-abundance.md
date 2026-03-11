@@ -84,8 +84,6 @@ Technological development isn't something that happens to us like weather. It's 
 
 The automation revolution doesn't have a fixed destination. The same trajectory could lead to broadly shared prosperity or to a situation where a small number of people own the systems that produce most of what everyone consumes. Fatalism about technology tends to serve people who benefit from the current direction. The idea that AI development follows its own natural logic, rather than being built by humans making specific decisions, forecloses exactly the kind of deliberate intervention that might change the outcome.
 
----
-
 The challenges posed by automation won't be resolved by any single policy or innovation. Progress requires the same iterative effort that characterized previous transitions: identifying what works, scaling it, adjusting when it doesn't.
 
 The technology to create abundance exists. Whether that abundance gets shared is a question about power, and it won't be settled by the people who currently benefit from concentration. Progress in the past came from sustained effort by people with far less institutional power than their opponents. That's not exactly comforting. It's probably accurate.

@@ -4,7 +4,7 @@ title: "The VAR Paradox: Technology, Fairness, and the Soul of Football"
 date: 2025-12-06
 ---
 
-A brief departure from the usual territory of cybersecurity and digital privacy. Football has been on my mind lately, specifically what VAR and semi-automated officiating reveal about the same tensions we debate in AI governance every day. Who gets to define objectivity? What do we lose when we hand decisions to algorithms? These questions play out every weekend in La Liga, the Premier League, and across European competitions, in real time, in front of millions of people.
+A brief departure from the usual territory of cybersecurity and digital privacy. Football has been on my mind lately (as always), specifically what VAR and semi-automated officiating reveal about the same tensions we debate in AI governance every day. Who gets to define objectivity? What do we lose when we hand decisions to algorithms? These questions play out every weekend in La Liga, the Premier League, and across European competitions, in real time, in front of millions of people.
 
 ## The Promise of Perfect Decisions
 
