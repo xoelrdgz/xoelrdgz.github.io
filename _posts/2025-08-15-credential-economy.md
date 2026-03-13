@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "The Credential Economy: Infostealers and the Industrialization of Access"
+title: "The Credential Economy"
 date: 2025-08-15
 ---
 

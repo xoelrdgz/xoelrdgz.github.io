@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "When Hospitals Go Dark: Ransomware and the Price of Underfunded Infrastructure"
+title: "Death by Ransomware"
 date: 2026-01-19
 ---
 

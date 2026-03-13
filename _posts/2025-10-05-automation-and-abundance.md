@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Automation, Abundance, and the Question of Distribution"
+title: "Who Owns the Machine?"
 date: 2025-10-05
 ---
 

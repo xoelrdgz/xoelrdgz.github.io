@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "The Surveillance Economy: Privacy, Power, and Data"
+title: "Data as Leverage"
 date: 2025-09-12
 ---
 

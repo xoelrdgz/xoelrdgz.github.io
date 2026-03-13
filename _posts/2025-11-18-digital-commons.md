@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "The Digital Commons: Why Open Knowledge Matters"
+title: "Knowledge Scarcity Is a Choice"
 date: 2025-11-18
 ---
 

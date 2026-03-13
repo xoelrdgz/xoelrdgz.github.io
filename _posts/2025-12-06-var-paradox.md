@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "The VAR Paradox: Technology, Fairness, and the Soul of Football"
+title: "Ninety Minutes of \"Correct\" Decisions"
 date: 2025-12-06
 ---
 
