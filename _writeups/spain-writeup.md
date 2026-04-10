@@ -1,12 +1,12 @@
 ---
-layout: guide
+layout: writeup
 title: "Spain Writeup - Dockerlabs"
 topics:
   - Security
   - CTF
   - Linux
 difficulty: advanced
-featured: true
+featured: false
 last_updated: 2025-12-27
 ---
 

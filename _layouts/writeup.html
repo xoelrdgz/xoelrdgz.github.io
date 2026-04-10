@@ -7,8 +7,8 @@ layout: default
 
 <article>
     <div class="back-link">
-        <a href="{{ '/guides/' | relative_url }}">{% include icon.html name="arrow-left" %} Back to
-            guides</a>
+        <a href="{{ '/writeups/' | relative_url }}">{% include icon.html name="arrow-left" %} Back to
+            writeups</a>
     </div>
 
     <header class="page-header">
@@ -34,30 +34,32 @@ layout: default
         {{ content }}
     </div>
 
-    {% assign guides = site.guides %}
+    {% assign featured_writeups = site.writeups | where: "featured", true | sort: "last_updated" | reverse %}
+    {% assign non_featured_writeups = site.writeups | where_exp: "w", "w.featured != true" | sort: "last_updated" | reverse %}
+    {% assign writeups = featured_writeups | concat: non_featured_writeups %}
     {% assign current_index = nil %}
-    {% for g in guides %}
-    {% if g.url == page.url %}
+    {% for w in writeups %}
+    {% if w.url == page.url %}
     {% assign current_index = forloop.index0 %}
     {% endif %}
     {% endfor %}
 
     {% if current_index %}
-    <nav class="article-nav" aria-label="Guide navigation">
+    <nav class="article-nav" aria-label="Writeup navigation">
         {% if current_index > 0 %}
         {% assign prev_index = current_index | minus: 1 %}
-        {% assign prev_guide = guides[prev_index] %}
-        <a href="{{ prev_guide.url | relative_url }}" class="article-nav-link prev">
+        {% assign prev_writeup = writeups[prev_index] %}
+        <a href="{{ prev_writeup.url | relative_url }}" class="article-nav-link prev">
             <span class="article-nav-label">← Previous</span>
-            <span class="article-nav-title">{{ prev_guide.title }}</span>
+            <span class="article-nav-title">{{ prev_writeup.title }}</span>
         </a>
         {% endif %}
 
         {% assign next_index = current_index | plus: 1 %}
-        {% if next_index < guides.size %} {% assign next_guide=guides[next_index] %} <a
-            href="{{ next_guide.url | relative_url }}" class="article-nav-link next">
+        {% if next_index < writeups.size %} {% assign next_writeup=writeups[next_index] %} <a
+            href="{{ next_writeup.url | relative_url }}" class="article-nav-link next">
             <span class="article-nav-label">Next →</span>
-            <span class="article-nav-title">{{ next_guide.title }}</span>
+            <span class="article-nav-title">{{ next_writeup.title }}</span>
             </a>
             {% endif %}
     </nav>

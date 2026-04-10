@@ -1,5 +1,5 @@
 ---
-layout: guide
+layout: writeup
 title: "Linux Privilege Escalation: Advanced Techniques"
 topics:
   - Security
@@ -8,6 +8,7 @@ topics:
 difficulty: advanced
 featured: false
 last_updated: 2025-12-07
+published: false
 ---
 
 Privilege escalation is a critical phase in penetration testing where an attacker attempts to gain higher-level permissions than initially obtained. This guide covers advanced techniques for escalating privileges on Linux systems.

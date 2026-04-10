@@ -1,5 +1,5 @@
 ---
-layout: guide
+layout: writeup
 title: "DoubleFlow Writeup - Dockerlabs"
 topics:
   - Security

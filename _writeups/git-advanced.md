@@ -1,5 +1,5 @@
 ---
-layout: guide
+layout: writeup
 title: "Advanced Git: Beyond the Basics"
 topics:
   - Development
@@ -7,6 +7,7 @@ topics:
 difficulty: intermediate
 featured: false
 last_updated: 2025-12-03
+published: false
 ---
 
 

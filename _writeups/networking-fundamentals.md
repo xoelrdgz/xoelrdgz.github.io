@@ -1,11 +1,12 @@
 ---
-layout: guide
+layout: writeup
 title: "Networking Fundamentals: Core Concepts"
 topics:
   - Networking
 difficulty: beginner
 last_updated: 2025-09-20
 featured: false
+published: false
 ---
 
 

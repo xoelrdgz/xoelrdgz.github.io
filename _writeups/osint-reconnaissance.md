@@ -1,5 +1,5 @@
 ---
-layout: guide
+layout: writeup
 title: "OSINT Reconnaissance: Information Gathering Techniques"
 topics:
   - Security
@@ -7,6 +7,7 @@ topics:
 difficulty: intermediate
 featured: false
 last_updated: 2025-10-14
+published: false
 ---
 
 

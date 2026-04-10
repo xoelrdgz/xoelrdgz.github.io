@@ -13,7 +13,7 @@ I work at the intersection of software development and cybersecurity. My approac
 ## Contents
 
 - **Projects**: Security tools, system implementations, and research
-- **Guides**: Technical writeups, tutorials, and CTF walkthroughs
+- **Writeups**: Malware analysis, CTF walkthroughs, and offensive security case studies
 - **Blog**: Essays on technology and society
 
 ## Tech Stack

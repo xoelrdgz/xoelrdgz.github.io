@@ -278,7 +278,7 @@
         "description": "{{ page.excerpt | strip_html | truncate: 160 | escape }}"
     }
     </script>
-    {% elsif page.layout == 'guide' %}
+    {% elsif page.layout == 'writeup' %}
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -348,8 +348,8 @@
                 <a href="{{ '/' | relative_url }}" class="nav-link{% if page.url == '/' %} active{% endif %}">Home</a>
                 <a href="{{ '/projects/' | relative_url }}"
                     class="nav-link{% if page.url contains '/projects' %} active{% endif %}">Projects</a>
-                <a href="{{ '/guides/' | relative_url }}"
-                    class="nav-link{% if page.url contains '/guides' %} active{% endif %}">Guides</a>
+                <a href="{{ '/writeups/' | relative_url }}"
+                    class="nav-link{% if page.url contains '/writeups' or page.layout == 'writeup' %} active{% endif %}">Writeups</a>
                 <a href="{{ '/blog/' | relative_url }}"
                     class="nav-link{% if page.url contains '/blog' or page.layout == 'post' %} active{% endif %}">Blog</a>
                 <a href="{{ '/#contact' | relative_url }}" class="nav-link">Contact</a>

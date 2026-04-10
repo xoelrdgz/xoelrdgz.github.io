@@ -1,17 +1,18 @@
 ---
 layout: default
-title: Guides
+title: Writeups
+permalink: /writeups/
 ---
 
 <header class="page-header">
-    <h1>Guides</h1>
-    <p class="meta">Technical writeups, tutorials, and reference documentation</p>
+    <h1>Writeups</h1>
+    <p class="meta">CTFs, malware analysis, and offensive security case studies</p>
 </header>
 
 {% comment %} Collect all unique topics {% endcomment %}
 {% assign all_topics = "" | split: "" %}
-{% for guide in site.guides %}
-{% for topic in guide.topics %}
+{% for writeup in site.writeups %}
+{% for topic in writeup.topics %}
 {% unless all_topics contains topic %}
 {% assign all_topics = all_topics | push: topic %}
 {% endunless %}
@@ -19,7 +20,7 @@ title: Guides
 {% endfor %}
 {% assign all_topics = all_topics | sort %}
 
-<div class="tag-filters" role="group" aria-label="Filter guides by topic">
+<div class="tag-filters" role="group" aria-label="Filter writeups by topic">
     <button class="tag-filter active" data-tag="all" type="button">All</button>
     {% for topic in all_topics %}
     <button class="tag-filter" data-tag="{{ topic | downcase | replace: ' ', '-' }}" type="button">{{ topic }}</button>
@@ -27,13 +28,13 @@ title: Guides
 </div>
 
 <div class="guides-list">
-    {% assign featured_guides = site.guides | where: "featured", true | sort: "last_updated" | reverse %}
-    {% assign non_featured_guides = site.guides | where_exp: "g", "g.featured != true" | sort: "last_updated" | reverse
+    {% assign featured_writeups = site.writeups | where: "featured", true | sort: "last_updated" | reverse %}
+    {% assign non_featured_writeups = site.writeups | where_exp: "w", "w.featured != true" | sort: "last_updated" | reverse
     %}
-    {% assign sorted_guides = featured_guides | concat: non_featured_guides %}
-    {% for guide in sorted_guides %}
+    {% assign sorted_writeups = featured_writeups | concat: non_featured_writeups %}
+    {% for writeup in sorted_writeups %}
     {% assign topics_normalized = "" %}
-    {% for topic in guide.topics %}
+    {% for topic in writeup.topics %}
     {% assign topic_normalized = topic | downcase | replace: ' ', '-' %}
     {% if forloop.first %}
     {% assign topics_normalized = topic_normalized %}
@@ -44,23 +45,23 @@ title: Guides
     <article class="guide-card" data-tags="{{ topics_normalized }}">
         <div class="guide-content">
             <div class="guide-badges">
-                {% if guide.featured %}<span class="featured-badge">{% include icon.html name="star" %}
+                {% if writeup.featured %}<span class="featured-badge">{% include icon.html name="star" %}
                     Featured</span>{% endif %}
-                {% if guide.difficulty %}<span class="difficulty-badge {{ guide.difficulty }}">{{ guide.difficulty
+                {% if writeup.difficulty %}<span class="difficulty-badge {{ writeup.difficulty }}">{{ writeup.difficulty
                     }}</span>{% endif %}
             </div>
             <h3 class="guide-title">
-                <a href="{{ guide.url | relative_url }}">{{ guide.title }}</a>
+                <a href="{{ writeup.url | relative_url }}">{{ writeup.title }}</a>
             </h3>
-            <p class="guide-excerpt">{{ guide.excerpt | truncatewords: 15 }}</p>
+            <p class="guide-excerpt">{{ writeup.excerpt | truncatewords: 15 }}</p>
             <div class="guide-topics">
-                {% for topic in guide.topics %}
+                {% for topic in writeup.topics %}
                 <a href="#{{ topic | downcase | replace: ' ', '-' }}" class="topic-link"
                     data-filter-tag="{{ topic | downcase | replace: ' ', '-' }}">{{ topic }}</a>
                 {% unless forloop.last %}<span class="topic-sep">/</span>{% endunless %}
                 {% endfor %}
             </div>
-            <a href="{{ guide.url | relative_url }}" class="guide-link">Read Guide {% include icon.html
+            <a href="{{ writeup.url | relative_url }}" class="guide-link">Read Writeup {% include icon.html
                 name="arrow-right" %}</a>
         </div>
     </article>

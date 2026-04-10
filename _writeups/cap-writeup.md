@@ -1,5 +1,5 @@
 ---
-layout: guide
+layout: writeup
 title: "Cap Writeup - HTB"
 topics:
   - Security

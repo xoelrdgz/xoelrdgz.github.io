@@ -1,13 +1,13 @@
 ---
-layout: guide
-title: "Guide Template"
+layout: writeup
+title: "Writeup Template"
 last_updated: yyyy-mm-dd
-terminal_title: xoelrdgz@github:~/guides/guide-template
-terminal_path: ~/guides/guide-template
-terminal_command: cat guide.md
+terminal_title: xoelrdgz@github:~/writeups/writeup-template
+terminal_path: ~/writeups/writeup-template
+terminal_command: cat writeup.md
 ---
 
-Introduction to the guide, brief overview.
+Introduction to the writeup, brief overview.
 
 ## Introduction
 

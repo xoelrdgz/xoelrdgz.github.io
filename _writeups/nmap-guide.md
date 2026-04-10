@@ -1,5 +1,5 @@
 ---
-layout: guide
+layout: writeup
 title: "Complete Guide to Nmap: From Zero to Hero"
 topics:
   - Security
@@ -8,6 +8,7 @@ topics:
 difficulty: intermediate
 featured: false
 last_updated: 2025-08-26
+published: false
 ---
 
 

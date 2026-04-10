@@ -45,9 +45,9 @@ layout: default
         aria-selected="false">
         Projects
     </button>
-    <button class="home-nav-item" data-target="guides" type="button" role="tab" aria-controls="guides"
+    <button class="home-nav-item" data-target="writeups" type="button" role="tab" aria-controls="writeups"
         aria-selected="false">
-        Guides
+        Writeups
     </button>
     <button class="home-nav-item" data-target="blog" type="button" role="tab" aria-controls="blog"
         aria-selected="false">
@@ -210,38 +210,38 @@ layout: default
     </div>
 </section>
 
-<section id="guides" class="home-section" aria-labelledby="guides-heading">
+<section id="writeups" class="home-section" aria-labelledby="writeups-heading">
     <div class="section-header">
-        <h2 id="guides-heading" class="section-title">Guides</h2>
-        <p class="section-subtitle">Technical writeups and tutorials</p>
+        <h2 id="writeups-heading" class="section-title">Writeups</h2>
+        <p class="section-subtitle">CTFs, malware analysis, and offensive security case studies</p>
     </div>
 
     <div class="guides-list">
-        {% assign featured_guides = site.guides | where: "featured", true %}
-        {% assign other_guides = site.guides | where_exp: "g", "g.featured != true" %}
-        {% assign sorted_guides = featured_guides | concat: other_guides %}
-        {% for guide in sorted_guides limit:3 %}
+        {% assign featured_writeups = site.writeups | where: "featured", true | sort: "last_updated" | reverse %}
+        {% assign other_writeups = site.writeups | where_exp: "w", "w.featured != true" | sort: "last_updated" | reverse %}
+        {% assign sorted_writeups = featured_writeups | concat: other_writeups %}
+        {% for writeup in sorted_writeups limit:3 %}
         <article class="guide-card">
             <div class="guide-content">
                 <div class="guide-header-meta">
-                    {% if guide.difficulty %}
-                    <span class="difficulty-badge {{ guide.difficulty }}">{{ guide.difficulty }}</span>
+                    {% if writeup.difficulty %}
+                    <span class="difficulty-badge {{ writeup.difficulty }}">{{ writeup.difficulty }}</span>
                     {% endif %}
-                    {% if guide.featured %}<span class="featured-badge">{% include icon.html name="star" %}
+                    {% if writeup.featured %}<span class="featured-badge">{% include icon.html name="star" %}
                         Featured</span>{% endif %}
                 </div>
                 <h3 class="guide-title">
-                    <a href="{{ guide.url | relative_url }}">{{ guide.title }}</a>
+                    <a href="{{ writeup.url | relative_url }}">{{ writeup.title }}</a>
                 </h3>
-                <p class="guide-excerpt">{{ guide.excerpt | truncatewords: 15 }}</p>
+                <p class="guide-excerpt">{{ writeup.excerpt | truncatewords: 15 }}</p>
                 <div class="guide-topics">
-                    {% for topic in guide.topics %}
-                    <a href="{{ '/guides/' | relative_url }}#{{ topic | downcase | replace: ' ', '-' }}"
+                    {% for topic in writeup.topics %}
+                    <a href="{{ '/writeups/' | relative_url }}#{{ topic | downcase | replace: ' ', '-' }}"
                         class="topic-link">{{ topic }}</a>
                     {% unless forloop.last %}<span class="topic-sep">/</span>{% endunless %}
                     {% endfor %}
                 </div>
-                <a href="{{ guide.url | relative_url }}" class="guide-link">Read Guide {% include icon.html
+                <a href="{{ writeup.url | relative_url }}" class="guide-link">Read Writeup {% include icon.html
                     name="arrow-right" %}</a>
             </div>
         </article>
@@ -249,8 +249,8 @@ layout: default
     </div>
 
     <div class="view-more">
-        <a href="{{ '/guides/' | relative_url }}" class="view-more-link">
-            View all guides {% include icon.html name="arrow-right" %}
+        <a href="{{ '/writeups/' | relative_url }}" class="view-more-link">
+            View all writeups {% include icon.html name="arrow-right" %}
         </a>
     </div>
 </section>
