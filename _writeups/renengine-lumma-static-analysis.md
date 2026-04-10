@@ -817,7 +817,7 @@ The following 115 domains were published as LummaC2 IOCs by the FBI and CISA (No
 
 This malware demonstrates a **high level of sophistication** across multiple dimensions:
 
-- **Social engineering**: The use of a complete Ren'Py game as a distribution vehicle, combined with delivery through a trusted emulation website, creates a convincing lure that most users would not question.
+- **Social engineering**: The use of a complete Ren'Py game as a distribution vehicle, combined with delivery through a trusted emulation website, creates a lure that some sleepy users would not question.
 - **Defense evasion**: The attack chain avoids writing executable code to disk (fileless execution via memory-only shellcode), uses Microsoft-signed binaries for execution, and employs fiber-based execution to evade EDR thread-monitoring heuristics.
 - **Operational security**: The attacker uses multiple layers of encryption and encoding, randomized variable names, and corrupted marshaled bytecode to hinder analysis.
 - **Modularity**: The `.key` file-based configuration system suggests this is a **builder/framework** where the attacker can swap payloads, keys, and executables without modifying the dropper code.
