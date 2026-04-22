@@ -7,6 +7,7 @@ topics:
   - Linux
 difficulty: advanced
 featured: true
+homepage_rank: 2
 last_updated: 2026-01-01
 ---
 

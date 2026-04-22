@@ -3,12 +3,6 @@ layout: default
 title: Projects
 ---
 
-<header class="page-header">
-    <h1>Projects</h1>
-    <p class="meta">A collection of work spanning software development and security</p>
-</header>
-
-{% comment %} Collect all unique tags {% endcomment %}
 {% assign all_tags = "" | split: "" %}
 {% for project in site.projects %}
 {% for tag in project.tags %}
@@ -18,6 +12,15 @@ title: Projects
 {% endfor %}
 {% endfor %}
 {% assign all_tags = all_tags | sort %}
+{% assign sorted_projects = site.projects | sort: "date" | reverse %}
+
+<section class="listing-hero">
+    <p class="section-eyebrow">Projects</p>
+    <h1>Projects in software, systems, and security.</h1>
+    <p class="listing-intro">
+        A selected body of work across backend development, Linux, automation, observability, and cybersecurity.
+    </p>
+</section>
 
 <div class="tag-filters" role="group" aria-label="Filter projects by tag">
     <button class="tag-filter active" data-tag="all" type="button">All</button>
@@ -26,10 +29,7 @@ title: Projects
     {% endfor %}
 </div>
 
-<div class="projects-grid">
-    {% assign featured_projects = site.projects | where: "featured", true | sort: "date" | reverse %}
-    {% assign non_featured_projects = site.projects | where_exp: "p", "p.featured != true" | sort: "date" | reverse %}
-    {% assign sorted_projects = featured_projects | concat: non_featured_projects %}
+<div class="listing-stack">
     {% for project in sorted_projects %}
     {% assign tags_normalized = "" %}
     {% for tag in project.tags %}
@@ -40,32 +40,33 @@ title: Projects
     {% assign tags_normalized = tags_normalized | append: "," | append: tag_normalized %}
     {% endif %}
     {% endfor %}
-    <article class="project-card" data-tags="{{ tags_normalized }}">
-        <div class="project-badges">
-            {% if project.featured %}<span class="featured-badge">{% include icon.html name="star" %}
-                Featured</span>{% endif %}
-            <span class="project-badge">PROJECT</span>
+    <article class="listing-card project-listing" data-tags="{{ tags_normalized }}">
+        <div class="listing-card-meta">
+            <span>{{ project.date | date: "%Y" }}</span>
+            {% if project.featured %}<span>Featured</span>{% endif %}
+            <span>{{ project.status }}</span>
         </div>
-        <h3 class="project-title">
-            <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
-        </h3>
-        <p class="project-tech">{{ project.technologies }}</p>
-        <p class="project-excerpt">{{ project.excerpt | truncatewords: 15 }}</p>
-        <div class="project-tags">
-            {% for tag in project.tags %}
-            <a href="#{{ tag | downcase | replace: ' ', '-' }}" class="tag"
-                data-filter-tag="{{ tag | downcase | replace: ' ', '-' }}">{{ tag }}</a>
-            {% endfor %}
+        <div class="listing-card-main">
+            <div>
+                <h2><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h2>
+                <p class="listing-tech">{{ project.technologies }}</p>
+            </div>
+            <p class="listing-excerpt">{{ project.excerpt }}</p>
         </div>
-        <div class="project-footer">
-            <a href="{{ project.url | relative_url }}" class="card-link primary">View Details</a>
-            {% if project.github_url == "Private Repository" %}
-            <span class="card-link disabled">{% include icon.html name="lock" %} Private</span>
-            {% else %}
-            <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="card-link">
-                {% include icon.html name="github" %} Code
-            </a>
-            {% endif %}
+        <div class="listing-card-footer">
+            <div class="editorial-tags">
+                {% for tag in project.tags %}
+                <a href="#{{ tag | downcase | replace: ' ', '-' }}" class="chip chip-link" data-filter-tag="{{ tag | downcase | replace: ' ', '-' }}">{{ tag }}</a>
+                {% endfor %}
+            </div>
+            <div class="editorial-actions">
+                <a href="{{ project.url | relative_url }}" class="text-link">View project {% include icon.html name="arrow-right" %}</a>
+                {% if project.github_url == "Private Repository" %}
+                <span class="text-link subtle">Private Repository</span>
+                {% else %}
+                <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="text-link subtle">GitHub</a>
+                {% endif %}
+            </div>
         </div>
     </article>
     {% endfor %}

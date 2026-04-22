@@ -5,6 +5,7 @@ excerpt: "A privacy-preserving cardiovascular risk prediction system using Fully
 technologies: "Rust, tfhe-rs, Python, SQLite, Ratatui, Argon2, AES-256-GCM, Ed25519"
 status: "Completed"
 featured: true
+homepage_rank: 1
 tags: 
   - Security
   - Rust

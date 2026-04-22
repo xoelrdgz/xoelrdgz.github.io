@@ -7,6 +7,7 @@ topics:
   - Reverse Engineering
 difficulty: advanced
 featured: true
+homepage_rank: 1
 last_updated: 2026-04-10
 ---
 

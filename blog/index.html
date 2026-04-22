@@ -3,30 +3,30 @@ layout: default
 title: Blog
 ---
 
-<header class="page-header">
-    <h1>Blog</h1>
-    <p class="meta">Thoughts on technology and society</p>
-</header>
+<section class="listing-hero listing-hero-journal">
+    <p class="section-eyebrow">Blog</p>
+    <h1>Essays on technology and its implications on society.</h1>
+    <p class="listing-intro">
+        Longer writing on technology and society, kept separate from the main technical portfolio.
+    </p>
+</section>
 
-<div class="blog-list">
+<div class="journal-archive">
     {% for post in site.posts %}
     {% assign words = post.content | number_of_words %}
     {% assign read_time = words | divided_by: 200 | plus: 1 %}
-    <article class="blog-card">
-        <div class="blog-date">
-            <span class="blog-month">{{ post.date | date: "%b" }}</span>
-            <span class="blog-day">{{ post.date | date: "%d" }}</span>
+    <article class="journal-entry">
+        <div class="journal-entry-date">
+            <span>{{ post.date | date: "%Y" }}</span>
+            <span>{{ post.date | date: "%b %d" }}</span>
         </div>
-        <div class="blog-content">
-            <h3 class="blog-title">
-                <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-            </h3>
-            <p class="blog-excerpt">{{ post.content | markdownify | strip_html | truncatewords: 15 }}</p>
-            <div class="blog-footer">
-                <span class="blog-read-time">{{ read_time }} min read</span>
-                <a href="{{ post.url | relative_url }}" class="blog-link">Read Article {% include icon.html
-                    name="arrow-right" %}</a>
-            </div>
+        <div class="journal-entry-body">
+            <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+            <p>{{ post.content | markdownify | strip_html | truncatewords: 32 }}</p>
+        </div>
+        <div class="journal-entry-meta">
+            <span>{{ read_time }} min read</span>
+            <a href="{{ post.url | relative_url }}" class="text-link">Read post {% include icon.html name="arrow-right" %}</a>
         </div>
     </article>
     {% endfor %}

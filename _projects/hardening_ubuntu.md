@@ -5,6 +5,7 @@ excerpt: "A comprehensive security hardening solution implementing 30+ CIS Bench
 technologies: "Bash, Ansible, Lynis, auditd, AppArmor, AIDE, nftables, Fail2Ban, rkhunter, PAM"
 status: "Completed"
 featured: true
+homepage_rank: 3
 tags: 
   - Security
   - Defensive

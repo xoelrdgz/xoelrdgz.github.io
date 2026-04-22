@@ -1,4 +1,4 @@
-const CACHE_NAME = 'xr-portfolio-v2';
+const CACHE_NAME = 'xr-portfolio';
 const STATIC_ASSETS = [
     '/',
     '/css/style.css',

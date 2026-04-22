@@ -5,6 +5,7 @@ excerpt: "A high-performance, real-time threat detection system for HTTP access 
 technologies: "Go, Bubble Tea, Prometheus, Docker, Regex, maphash"
 status: "Completed"
 featured: true
+homepage_rank: 2
 tags: 
   - Security
   - Go

@@ -4,12 +4,6 @@ title: Writeups
 permalink: /writeups/
 ---
 
-<header class="page-header">
-    <h1>Writeups</h1>
-    <p class="meta">CTFs, malware analysis, and offensive security case studies</p>
-</header>
-
-{% comment %} Collect all unique topics {% endcomment %}
 {% assign all_topics = "" | split: "" %}
 {% for writeup in site.writeups %}
 {% for topic in writeup.topics %}
@@ -20,6 +14,18 @@ permalink: /writeups/
 {% endfor %}
 {% assign all_topics = all_topics | sort %}
 
+{% assign featured_writeups = site.writeups | where: "featured", true | sort: "last_updated" | reverse %}
+{% assign other_writeups = site.writeups | where_exp: "w", "w.featured != true" | sort: "last_updated" | reverse %}
+{% assign sorted_writeups = featured_writeups | concat: other_writeups %}
+
+<section class="listing-hero">
+    <p class="section-eyebrow">Writeups</p>
+    <h1>Writeups, reverse engineering, and technical analysis.</h1>
+    <p class="listing-intro">
+        Notes and walkthroughs focused on malware, Linux targets, networking, and offensive security fundamentals.
+    </p>
+</section>
+
 <div class="tag-filters" role="group" aria-label="Filter writeups by topic">
     <button class="tag-filter active" data-tag="all" type="button">All</button>
     {% for topic in all_topics %}
@@ -27,11 +33,7 @@ permalink: /writeups/
     {% endfor %}
 </div>
 
-<div class="guides-list">
-    {% assign featured_writeups = site.writeups | where: "featured", true | sort: "last_updated" | reverse %}
-    {% assign non_featured_writeups = site.writeups | where_exp: "w", "w.featured != true" | sort: "last_updated" | reverse
-    %}
-    {% assign sorted_writeups = featured_writeups | concat: non_featured_writeups %}
+<div class="listing-stack">
     {% for writeup in sorted_writeups %}
     {% assign topics_normalized = "" %}
     {% for topic in writeup.topics %}
@@ -42,27 +44,23 @@ permalink: /writeups/
     {% assign topics_normalized = topics_normalized | append: "," | append: topic_normalized %}
     {% endif %}
     {% endfor %}
-    <article class="guide-card" data-tags="{{ topics_normalized }}">
-        <div class="guide-content">
-            <div class="guide-badges">
-                {% if writeup.featured %}<span class="featured-badge">{% include icon.html name="star" %}
-                    Featured</span>{% endif %}
-                {% if writeup.difficulty %}<span class="difficulty-badge {{ writeup.difficulty }}">{{ writeup.difficulty
-                    }}</span>{% endif %}
-            </div>
-            <h3 class="guide-title">
-                <a href="{{ writeup.url | relative_url }}">{{ writeup.title }}</a>
-            </h3>
-            <p class="guide-excerpt">{{ writeup.excerpt | truncatewords: 15 }}</p>
-            <div class="guide-topics">
+    <article class="listing-card research-listing" data-tags="{{ topics_normalized }}">
+        <div class="listing-card-meta">
+            {% if writeup.last_updated %}<span>{{ writeup.last_updated | date: "%B %Y" }}</span>{% endif %}
+            {% if writeup.featured %}<span>Featured</span>{% endif %}
+            {% if writeup.difficulty %}<span>{{ writeup.difficulty }}</span>{% endif %}
+        </div>
+        <div class="listing-card-main">
+            <h2><a href="{{ writeup.url | relative_url }}">{{ writeup.title }}</a></h2>
+            <p class="listing-excerpt">{{ writeup.excerpt | default: writeup.content | markdownify | strip_html | truncatewords: 34 }}</p>
+        </div>
+        <div class="listing-card-footer">
+            <div class="editorial-tags">
                 {% for topic in writeup.topics %}
-                <a href="#{{ topic | downcase | replace: ' ', '-' }}" class="topic-link"
-                    data-filter-tag="{{ topic | downcase | replace: ' ', '-' }}">{{ topic }}</a>
-                {% unless forloop.last %}<span class="topic-sep">/</span>{% endunless %}
+                <a href="#{{ topic | downcase | replace: ' ', '-' }}" class="chip chip-link" data-filter-tag="{{ topic | downcase | replace: ' ', '-' }}">{{ topic }}</a>
                 {% endfor %}
             </div>
-            <a href="{{ writeup.url | relative_url }}" class="guide-link">Read Writeup {% include icon.html
-                name="arrow-right" %}</a>
+            <a href="{{ writeup.url | relative_url }}" class="text-link">Read writeup {% include icon.html name="arrow-right" %}</a>
         </div>
     </article>
     {% endfor %}
