@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Boss in Your Pocket"
+description: "Algorithmic management turns gig workers into data points. 78% face time tracking, 53% screen surveillance."
 date: 2026-04-05
 ---
 

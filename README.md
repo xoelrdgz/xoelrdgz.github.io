@@ -28,4 +28,4 @@ This site is built with Jekyll and hosted on GitHub Pages.
 
 ## License
 
-[MIT License](LICENSE)
+[GPL-3.0 License](LICENSE)

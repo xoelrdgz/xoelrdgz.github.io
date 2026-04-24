@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Data as Leverage"
+description: "Workplace surveillance as a product, behavioral prediction markets, and the attention economy."
 date: 2025-09-12
 ---
 

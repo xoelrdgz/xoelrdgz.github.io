@@ -1,6 +1,7 @@
 ---
 layout: writeup
 title: "Complete Guide to Nmap: From Zero to Hero"
+description: "From basic host discovery to advanced NSE scripting and firewall evasion."
 topics:
   - Security
   - Networking

@@ -1,6 +1,7 @@
 ---
 layout: project
 title: "Pulsecure"
+description: "Cardiovascular risk prediction on fully encrypted data using homomorphic encryption in Rust."
 excerpt: "A privacy-preserving cardiovascular risk prediction system using Fully Homomorphic Encryption (FHE)."
 technologies: "Rust, tfhe-rs, Python, SQLite, Ratatui, Argon2, AES-256-GCM, Ed25519"
 status: "Completed"

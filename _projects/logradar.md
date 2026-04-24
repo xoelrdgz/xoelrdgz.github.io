@@ -1,6 +1,7 @@
 ---
 layout: project
 title: "LogRadar"
+description: "Real-time HTTP threat detection engine with TUI dashboard and millisecond-latency log analysis."
 excerpt: "A high-performance, real-time threat detection system for HTTP access logs featuring a TUI and millisecond-latency analysis."
 technologies: "Go, Bubble Tea, Prometheus, Docker, Regex, maphash"
 status: "Completed"

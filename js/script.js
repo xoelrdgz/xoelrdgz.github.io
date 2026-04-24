@@ -9,8 +9,15 @@ document.addEventListener('DOMContentLoaded', () => {
         themeBtn.addEventListener('click', () => {
             const current = document.documentElement.getAttribute('data-theme') || 'dark';
             const next = current === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
+            const apply = () => {
+                document.documentElement.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+            };
+            if (document.startViewTransition) {
+                document.startViewTransition(apply);
+            } else {
+                apply();
+            }
         });
     }
 
@@ -103,16 +110,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterBtns = document.querySelectorAll('.tag-filter');
     const filterItems = document.querySelectorAll('.listing-card');
     if (filterBtns.length && filterItems.length) {
+        // aria-live region for screen readers
+        const liveRegion = document.createElement('div');
+        liveRegion.setAttribute('aria-live', 'polite');
+        liveRegion.className = 'sr-only';
+        filterItems[0].parentElement.parentElement.appendChild(liveRegion);
+
         const runFilter = (tag) => {
             filterBtns.forEach((b) => b.classList.toggle('active', b.dataset.tag === tag));
+            let visible = 0;
             filterItems.forEach((item) => {
                 if (tag === 'all') {
                     item.style.display = '';
+                    visible++;
                 } else {
                     const tags = (item.dataset.tags || '').split(',');
-                    item.style.display = tags.includes(tag) ? '' : 'none';
+                    const show = tags.includes(tag);
+                    item.style.display = show ? '' : 'none';
+                    if (show) visible++;
                 }
             });
+            liveRegion.textContent = visible + ' result' + (visible !== 1 ? 's' : '') + ' shown';
         };
         filterBtns.forEach((btn) => btn.addEventListener('click', () => runFilter(btn.dataset.tag)));
         document.querySelectorAll('.chip-link[data-filter-tag]').forEach((chip) => {
@@ -261,4 +279,17 @@ document.addEventListener('DOMContentLoaded', () => {
         table.parentNode.insertBefore(wrapper, table);
         wrapper.appendChild(table);
     });
+
+    // ----------------------------
+    // Tap-to-expand work items (touch devices)
+    // ----------------------------
+    if (window.matchMedia('(hover: none)').matches) {
+        document.querySelectorAll('.work-item').forEach((item) => {
+            item.style.cursor = 'pointer';
+            item.addEventListener('click', (e) => {
+                if (e.target.closest('a')) return;
+                item.classList.toggle('expanded');
+            });
+        });
+    }
 });

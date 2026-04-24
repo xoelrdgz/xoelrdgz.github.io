@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Credential Economy"
+description: "How stolen credentials became a tradeable commodity and what it means for security."
 date: 2025-08-15
 ---
 

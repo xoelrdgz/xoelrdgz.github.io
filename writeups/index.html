@@ -22,7 +22,7 @@ permalink: /writeups/
     <p class="section-eyebrow">Writeups</p>
     <h1>Writeups, reverse engineering, and technical analysis.</h1>
     <p class="listing-intro">
-        Notes and walkthroughs focused on malware, Linux targets, networking, and offensive security fundamentals.
+        Notes and walkthroughs focused on CTFs, reverse engineering, malware analysis and security.
     </p>
 </section>
 
@@ -50,8 +50,8 @@ permalink: /writeups/
             {% if writeup.difficulty %}<span>{{ writeup.difficulty }}</span>{% endif %}
         </div>
         <div class="listing-card-main">
-            <h2><a href="{{ writeup.url | relative_url }}">{{ writeup.title }}</a></h2>
-            <p class="listing-excerpt">{{ writeup.excerpt | default: writeup.content | markdownify | strip_html | truncatewords: 34 }}</p>
+            <h2><a href="{{ writeup.url | relative_url }}" style="view-transition-name: vt-{{ writeup.slug }}">{{ writeup.title }}</a></h2>
+            <p class="listing-excerpt">{{ writeup.description | default: writeup.excerpt | default: writeup.content | markdownify | strip_html | truncatewords: 34 }}</p>
         </div>
         <div class="listing-card-footer">
             <div class="editorial-tags">

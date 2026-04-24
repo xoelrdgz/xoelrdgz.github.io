@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The End of Online Anonymity"
+description: "Governments worldwide are dismantling online anonymity through age verification and ID mandates."
 date: 2026-02-27
 ---
 

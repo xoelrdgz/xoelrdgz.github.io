@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Who Owns the Machine?"
+description: "What happens to labor, value, and ownership when machines can do most of the work."
 date: 2025-10-05
 ---
 

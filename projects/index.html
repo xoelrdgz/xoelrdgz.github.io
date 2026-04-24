@@ -16,9 +16,9 @@ title: Projects
 
 <section class="listing-hero">
     <p class="section-eyebrow">Projects</p>
-    <h1>Projects in software, systems, and security.</h1>
+    <h1>Projects in software and security.</h1>
     <p class="listing-intro">
-        A selected body of work across backend development, Linux, automation, observability, and cybersecurity.
+        A selected body of work across backend development, Linux and cybersecurity.
     </p>
 </section>
 
@@ -47,10 +47,10 @@ title: Projects
         </div>
         <div class="listing-card-main">
             <div>
-                <h2><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h2>
+                <h2><a href="{{ project.url | relative_url }}" style="view-transition-name: vt-{{ project.slug }}">{{ project.title }}</a></h2>
                 <p class="listing-tech">{{ project.technologies }}</p>
             </div>
-            <p class="listing-excerpt">{{ project.excerpt }}</p>
+            <p class="listing-excerpt">{{ project.description | default: project.excerpt }}</p>
         </div>
         <div class="listing-card-footer">
             <div class="editorial-tags">

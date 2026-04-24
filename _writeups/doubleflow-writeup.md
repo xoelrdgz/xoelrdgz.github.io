@@ -1,6 +1,7 @@
 ---
 layout: writeup
 title: "DoubleFlow Writeup - Dockerlabs"
+description: "Two buffer overflow exploits and hash cracking on a hard Dockerlabs machine."
 topics:
   - Security
   - CTF

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Ninety Minutes of \"Correct\" Decisions"
+description: "How VAR shifted football arguments from human error to systemic design failure."
 date: 2025-12-06
 ---
 

@@ -1,6 +1,7 @@
 ---
 layout: writeup
 title: "Advanced Git: Beyond the Basics"
+description: "Interactive rebase, reflog recovery, worktrees, and advanced collaboration patterns."
 topics:
   - Development
   - Tools

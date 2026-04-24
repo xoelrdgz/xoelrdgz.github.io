@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "AI and the Illusion of Neutrality"
+description: "Every AI model reflects its funders, data, and national interests. Neutrality is a fiction."
 date: 2025-12-27
 ---
 

@@ -1,6 +1,7 @@
 ---
 layout: project
 title: "Zlatoust C2 Framework"
+description: "Custom C2 framework for Red Team ops exploring EDR evasion, Rust memory safety, and Go networking."
 excerpt: "A long-term project aimed at building a custom Command & Control framework for Red Team operations. The goal is to explore advanced EDR evasion techniques, memory safety with Rust, and high-performance networking with Go."
 technologies: "Rust, Go, Protocol Buffers, Docker, Nginx, X25519, AES-256-GCM"
 status: "In Development"

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Death by Ransomware"
+description: "A ransomware attack on a Belgian hospital forced 70 cancelled surgeries and paper-based care."
 date: 2026-01-19
 ---
 

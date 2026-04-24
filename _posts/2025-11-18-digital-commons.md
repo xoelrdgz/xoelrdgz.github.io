@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Knowledge Scarcity Is a Choice"
+description: "Open-source infrastructure, digital public goods, and alternatives to platform monopolies."
 date: 2025-11-18
 ---
 

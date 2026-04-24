@@ -5,9 +5,9 @@ title: Blog
 
 <section class="listing-hero">
     <p class="section-eyebrow">Blog</p>
-    <h1>Essays on technology and its implications on society.</h1>
+    <h1>Articles on technology and society.</h1>
     <p class="listing-intro">
-        Longer writing on technology and society, kept separate from the main technical portfolio.
+        Longer writing mainly on the intersection of technology and society, but not limited to that topics.
     </p>
 </section>
 
@@ -19,7 +19,7 @@ title: Blog
         <span class="journal-entry-date">{{ post.date | date: "%b %d, %Y" }}</span>
         <div>
             <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-            <p>{{ post.content | markdownify | strip_html | truncatewords: 32 }}</p>
+            <p>{{ post.description | default: post.content | markdownify | strip_html | truncatewords: 32 }}</p>
         </div>
         <div class="journal-entry-meta">
             <span>{{ read_time }} min</span>

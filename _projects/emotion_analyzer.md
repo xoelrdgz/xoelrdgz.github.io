@@ -1,6 +1,7 @@
 ---
 layout: project
 title: "Emotion Analyzer"
+description: "Interactive web app for detecting emotions and sentiment in text using transformer models."
 excerpt: "A Streamlit application for analyzing emotions and sentiment in text using pre-trained transformer models."
 technologies: "Python, Streamlit, Hugging Face Transformers, Plotly"
 status: "Completed"

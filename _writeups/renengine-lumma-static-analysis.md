@@ -1,6 +1,7 @@
 ---
 layout: writeup
 title: "Dissecting a Multi-Stage Trojan Dropper"
+description: "Full static analysis of a six-stage RenEngine/Lumma Stealer kill chain. No execution required."
 topics:
   - Security
   - Malware Analysis
