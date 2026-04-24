@@ -5,48 +5,40 @@ description: "How VAR shifted football arguments from human error to systemic de
 date: 2025-12-06
 ---
 
-A brief departure from the usual territory of cybersecurity and digital privacy. Football has been on my mind lately (as always), specifically what VAR and semi-automated officiating reveal about the same tensions we debate in AI governance every day. Who gets to define objectivity? What do we lose when we hand decisions to algorithms? These questions play out every weekend in La Liga, the Premier League, and across European competitions, in real time, in front of millions of people.
+Football is a small break from my usual subjects, although not as much of a break as it might seem. The arguments around VAR and semi-automated officiating sound a lot like the arguments around AI in every other field: who defines objectivity, who gets to trust the system, and what disappears when judgment is handed over to a technical process that claims to be cleaner than human discretion.
 
 ## The Promise of Perfect Decisions
 
-VAR arrived with genuine good intentions. After decades of controversy, the technology was supposed to deliver something football had always lacked: a kind of truth. Cameras would see what human eyes missed.
+VAR arrived with a simple sales pitch. Football had spent decades arguing about mistakes, so technology would reduce the noise and give us something closer to the truth. Cameras would catch what referees missed. Reviews would settle the biggest controversies. The game would become fairer.
 
-It has not worked out that cleanly. What VAR actually did was shift the terrain of disagreement. We still argue constantly, just about different things: whether the technology made the right call, whether "right" is even the correct frame, whether a pixel-level offside reflects the spirit of what the rule was ever meant to enforce.
+Anyone who watches regularly knows the story did not end there. The arguments never went away. They moved. Now we argue over freeze frames, calibration lines, frame selection, definitions of interference, and whether an offside measured to the millimeter has any relationship to the spirit of the rule people thought they were enforcing. The old mess was human. The new mess comes with a replay package and an official graphic.
 
-## When Systems Fail
+## The System Still Breaks
 
-The 2024-25 season offered a strange catalogue of failures. In August 2025, a La Liga match between Barcelona and Rayo Vallecano had to continue without VAR after the system crashed entirely. A potentially decisive penalty could not be reviewed. The match went on. The questions did not.
+The 2024-25 season kept producing moments that cut through the marketing. In August 2025, Barcelona's match against Rayo Vallecano reportedly had to continue without VAR after the system failed. A major review could not happen because the technology was simply gone for the day. Whatever promise of procedural certainty existed vanished at once, and everyone was thrown back into the older reality with extra frustration layered on top.
 
-Semi-Automated Offside Technology, the system rolled out as VAR's successor, tracked 29 body points per player during Euro 2024 with impressive accuracy. Still, questions about interference with active play required lengthy human deliberation anyway. Millimeter precision at one end, subjective interpretation at the other.
+Even when the system works, its claims are uneven. Semi-Automated Offside Technology can track dozens of body points with impressive precision, as [UEFA highlighted during Euro 2024](https://www.uefa.com/uefaeuro/history/news/028d-1ada99d5c45d-aa9eb88fcf73-1000--football-technologies-at-uefa-euro-2024/), yet important decisions still depend on human interpretation. Was the player interfering? Was the keeper's line affected? Was a challenge meaningful enough to count? The machine narrows one slice of the dispute and leaves the rest sitting exactly where it was, in judgment.
 
-The Premier League's Key Match Incidents panel identified 18 VAR errors across the 2024-25 season. Long review periods kept draining stadiums of atmosphere. Matches stalled. The tool designed to reduce uncertainty became its own source of it.
+Premier League reviews have told a similar story. Errors remain. Delays remain. Stadiums go cold while people wait for a distant room to decide whether the emotion they just felt is allowed to stand. That is a strange way to watch football, and people are right to say so.
 
 ## Flick's High Line
 
-One thing the new technology has genuinely changed: what is tactically possible.
+At the same time, it would be silly to pretend the new tools changed nothing. One of the most interesting examples has been tactical. When Hansi Flick pushed Barcelona into an aggressively high defensive line, he was working in an environment where tighter offside calls could be trusted more than they could a few years ago. That matters. If a back line believes marginal calls will consistently go its way, it can defend higher and compress space more aggressively without accepting the same level of risk.
 
-When Hansi Flick took over Barcelona, he implemented a defensive line that pushed further forward than almost any top-flight team in recent memory. The Blaugrana averaged 34.7 meters from their own goal, highest in La Liga. That figure is not accidental. It is the direct consequence of trusting SAOT to catch infractions that no linesman's eye could reliably flag.
+You could see the effect in the numbers and in the shape of the team. Barcelona caught opponents offside constantly. The line moved like a rehearsed mechanism because, to a significant degree, it was being supported by a measurement system defenders expected to hold. The high line already belonged to football theory. What changed was the margin for error. Teams could now push that idea further across a full season without accepting the same level of risk.
 
-The logic holds up. If millimeter-accurate offside detection is guaranteed, a coordinated defensive line can push to limits that would have been reckless a few years ago. In Flick's first 50 league matches, Barcelona caught opponents offside 181 times, and even more across all competitions. Flick reportedly used giant-screen video drills in training, giving defenders real-time visual feedback on their synchronization. Iñigo Martínez, Pau Cubarsí, Alejandro Balde, Jules Koundé: four defenders using the technology's certainty as an actual weapon.
+That is interesting because it shows how officiating systems do more than resolve incidents. They reshape incentives. Once clubs trust a given technical standard, tactics evolve around it.
 
-This kind of tactical evolution was simply unavailable before SAOT. The high defensive line has always existed in football theory. What changed is that marginal offside calls are now predictable enough to build an entire season around them.
+## What the Game Loses
 
-## Something Has Been Lost
+Still, something has been stripped out in the process, and anyone who has stood in a stadium can feel it before they can phrase it cleanly. A goal goes in and there is a beat of hesitation. People glance at the screen. Arms half rise, then pause. Celebration has become conditional.
 
-Watch a stadium when a goal goes in. There is a pause now. Fans look up at the screen before they let themselves celebrate. The spontaneous eruption has become conditional. We cheer provisional goals.
+That delay sounds minor until you add it up over a season. Football used to absorb error as part of its texture. Fans argued about it for years, sometimes bitterly, sometimes fondly, because those arguments became part of the memory of the match itself. VAR reduces some of that chaos, but it also replaces a living, immediate experience with a managed one. A game that once moved through momentum and emotion now keeps stopping to consult itself.
 
-That hesitation is a relatively new thing, and its cumulative effect on what football feels like is real, even if it is hard to quantify. Decisions that were once absorbed as part of the game's texture, part of the injustice that made eventual justice sweeter, are now subject to frame-by-frame review. The game becomes correct. Whether it remains compelling is a separate question.
+I do not think every referee mistake was sacred. Some were awful and some decided titles. Even so, the dream of perfectly correct football carries a cost that administrators still refuse to discuss honestly. They talk as if more precision is self-evidently better, full stop. Supporters know the game is more than a ledger of corrected incidents. It is also pace, feeling, argument, release.
 
-## VAR 3.0
+## The Familiar Debate
 
-The roadmap keeps extending. "VAR 3.0" in its current conception involves AI-assisted decisions delivered in seconds rather than minutes. Smart balls already feed data directly to officiating systems. Some technologists genuinely believe fully automated refereeing is achievable within a couple of decades.
+This is why the football argument matters beyond football. The same tension appears wherever institutions promise to replace messy human judgment with cleaner technical systems. The sales pitch always leans on accuracy. The lived experience is more complicated. Precision may improve in one narrow sense while legitimacy gets shakier in another. Authority moves further away from the people affected by the decision. The process grows harder to challenge because it arrives wearing the prestige of data.
 
-The harder question is whether the technology can do what actually matters. Can an algorithm understand intent? A cynical foul versus a clumsy challenge? The unwritten negotiations between a referee and players that keep a heated match from escalating? The advantage played because the spirit of the game demanded it? These are not edge cases. They are the game.
-
-## What Precision Costs
-
-There is a tension at the center of the VAR project that sharper technology will not resolve. Football has always carried a degree of controlled chaos. The referee's error was part of the story, something supporters argued about for decades, something that shaped how a club's history got written.
-
-The dream of perfect officiating rests on the assumption that eliminating human error is straightforwardly good. Maybe some of those errors served a function we did not appreciate. Maybe the unpredictability of certain calls made wins feel earned and losses feel meaningful in ways that a technically correct outcome does not. I am genuinely not sure. I do not think anyone is.
-
-What I do know is that the same debates happening in AI ethics circles, about accountability, interpretability, and what gets lost when judgment is automated, are being lived out by football fans every week. The technology is already here. The reckoning about what it means is still catching up.
+Maybe that trade is worth making in some domains. In football I'm far less convinced than I was when VAR first arrived. What I see now is a sport that solved part of one problem and created a different one in public view every weekend. The machine can draw the lines. It still cannot tell us what kind of game we want to watch.
