@@ -4,12 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="view-transition" content="same-origin">
     <title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
     <meta name="description"
         content="{% if page.excerpt %}{{ page.excerpt | strip_html | truncate: 160 }}{% else %}{{ site.description | strip_html | truncate: 160 }}{% endif %}">
     <meta name="author" content="{{ site.title }}">
-    <meta name="keywords"
-        content="computer engineering, software development, cybersecurity, penetration testing, portfolio">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
     <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
@@ -31,8 +30,8 @@
     <link rel="icon" href="{{ '/assets/favicon-light.svg' | relative_url }}" type="image/svg+xml">
     <link rel="alternate icon" href="{{ '/assets/og-image.png' | relative_url }}" type="image/png">
     <link rel="manifest" href="{{ '/manifest.json' | relative_url }}">
-    <meta name="theme-color" content="#111215" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#191715" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -49,149 +48,6 @@
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
-
-    <style>
-        @font-face {
-            font-family: 'Source Sans 3';
-            src: url('/assets/fonts/SourceSans3-VariableFont_wght.woff2') format('woff2');
-            font-weight: 200 900;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        @font-face {
-            font-family: 'Fraunces';
-            src: url('/assets/fonts/Fraunces-VariableFont.woff2') format('woff2');
-            font-weight: 100 900;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        :root {
-            --font-heading: 'Fraunces', Georgia, serif;
-            --font-body: 'Source Sans 3', sans-serif;
-            --color-bg: #111215;
-            --color-bg-elevated: #17191d;
-            --color-text: #f3efe4;
-            --color-text-secondary: rgba(243, 239, 228, 0.76);
-            --color-border: rgba(243, 239, 228, 0.12);
-            --color-accent: #d5b77a;
-            --space-md: 1rem;
-            --space-lg: 1.5rem;
-            --space-xl: 2rem;
-            --space-3xl: 4.5rem;
-            --space-4xl: 6rem;
-            --max-width: 1240px;
-            --header-height: 72px;
-        }
-
-        [data-theme="light"] {
-            --color-bg: #f6f4ef;
-            --color-bg-elevated: #fffef9;
-            --color-text: #1a1814;
-            --color-text-secondary: rgba(26, 24, 20, 0.76);
-            --color-border: rgba(26, 24, 20, 0.1);
-            --color-accent: #9a7b3c;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            font-size: 16px;
-        }
-
-        body {
-            margin: 0;
-            font-family: var(--font-body);
-            background-color: var(--color-bg);
-            color: var(--color-text);
-            line-height: 1.7;
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .site-header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: var(--header-height);
-            z-index: 1000;
-            border-bottom: 1px solid var(--color-border);
-            background: rgba(17, 18, 21, 0.78);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
-
-        [data-theme="light"] .site-header {
-            background: rgba(246, 244, 239, 0.92);
-        }
-
-        .header-content,
-        .container {
-            max-width: var(--max-width);
-            margin: 0 auto;
-            padding: 0 var(--space-xl);
-        }
-
-        .header-content {
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .site-logo {
-            font-family: var(--font-heading);
-            font-size: 1.3rem;
-            color: var(--color-text);
-            text-decoration: none;
-        }
-
-        .site-main {
-            padding-top: calc(var(--header-height) + var(--space-3xl));
-            padding-bottom: var(--space-4xl);
-            min-height: 100vh;
-        }
-
-        .icon {
-            width: 1em;
-            height: 1em;
-            vertical-align: -0.125em;
-            display: inline-block;
-        }
-
-        .theme-toggle .icon-sun,
-        .theme-toggle .icon-moon {
-            display: none;
-        }
-
-        .theme-toggle .icon-moon {
-            display: block;
-        }
-
-        [data-theme="light"] .theme-toggle .icon-moon {
-            display: none;
-        }
-
-        [data-theme="light"] .theme-toggle .icon-sun {
-            display: block;
-        }
-
-        @media (max-width: 768px) {
-            :root {
-                --header-height: 64px;
-            }
-
-            .header-content,
-            .container {
-                padding: 0 var(--space-lg);
-            }
-        }
-    </style>
 
     <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/css/syntax.css' | relative_url }}">
@@ -280,7 +136,7 @@
 
     <header class="site-header">
         <div class="header-content">
-            <a href="{{ '/' | relative_url }}" class="site-logo">Xoel Rodríguez</a>
+            <a href="{{ '/' | relative_url }}" class="site-logo">Xoel Rodriguez</a>
 
             <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
                 {% include icon.html name="bars" %}
@@ -293,12 +149,11 @@
                     class="nav-link{% if page.url contains '/writeups' or page.layout == 'writeup' %} active{% endif %}">Writeups</a>
                 <a href="{{ '/#about' | relative_url }}"
                     class="nav-link{% if page.url == '/' %} active{% endif %}">About</a>
-                <a href="{{ '/#contact' | relative_url }}" class="nav-link">Contact</a>
                 <a href="{{ '/blog/' | relative_url }}"
-                    class="nav-link nav-link-subtle{% if page.url contains '/blog' or page.layout == 'post' %} active{% endif %}">Blog</a>
+                    class="nav-link{% if page.url contains '/blog' or page.layout == 'post' %} active{% endif %}">Blog</a>
             </nav>
 
-            <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle light/dark mode">
+            <button class="theme-toggle" type="button" aria-label="Toggle theme">
                 {% include icon.html name="sun" class="icon-sun" %}
                 {% include icon.html name="moon" class="icon-moon" %}
             </button>
@@ -313,21 +168,15 @@
 
     <footer class="site-footer">
         <div class="container">
-            <div class="footer-links">
-                <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer"
-                    aria-label="GitHub">
-                    {% include icon.html name="github" %}
-                </a>
-                <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank"
-                    rel="noopener noreferrer" aria-label="LinkedIn">
-                    {% include icon.html name="linkedin" %}
-                </a>
-                <a href="mailto:{{ site.email }}" aria-label="Email">
-                    {% include icon.html name="envelope" %}
-                </a>
+            <div>
+                <p class="footer-copy">&copy; {{ 'now' | date: "%Y" }} {{ site.title }}</p>
+                <p class="colophon"><em>forte il cuore e il braccio nel colpir</em></p>
             </div>
-            <p class="footer-tagline"><span class="footer-accent">XR</span>Security engineering, research, and systems thinking.</p>
-            <p class="footer-content">© {{ 'now' | date: "%Y" }} {{ site.title }} · Santiago de Compostela</p>
+            <div class="footer-links">
+                <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:{{ site.email }}">Email</a>
+            </div>
         </div>
     </footer>
 

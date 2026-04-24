@@ -44,10 +44,9 @@ permalink: /writeups/
     {% assign topics_normalized = topics_normalized | append: "," | append: topic_normalized %}
     {% endif %}
     {% endfor %}
-    <article class="listing-card research-listing" data-tags="{{ topics_normalized }}">
+    <article class="listing-card" data-tags="{{ topics_normalized }}">
         <div class="listing-card-meta">
             {% if writeup.last_updated %}<span>{{ writeup.last_updated | date: "%B %Y" }}</span>{% endif %}
-            {% if writeup.featured %}<span>Featured</span>{% endif %}
             {% if writeup.difficulty %}<span>{{ writeup.difficulty }}</span>{% endif %}
         </div>
         <div class="listing-card-main">

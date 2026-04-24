@@ -40,10 +40,9 @@ title: Projects
     {% assign tags_normalized = tags_normalized | append: "," | append: tag_normalized %}
     {% endif %}
     {% endfor %}
-    <article class="listing-card project-listing" data-tags="{{ tags_normalized }}">
+    <article class="listing-card" data-tags="{{ tags_normalized }}">
         <div class="listing-card-meta">
             <span>{{ project.date | date: "%Y" }}</span>
-            {% if project.featured %}<span>Featured</span>{% endif %}
             <span>{{ project.status }}</span>
         </div>
         <div class="listing-card-main">
@@ -62,7 +61,7 @@ title: Projects
             <div class="editorial-actions">
                 <a href="{{ project.url | relative_url }}" class="text-link">View project {% include icon.html name="arrow-right" %}</a>
                 {% if project.github_url == "Private Repository" %}
-                <span class="text-link subtle">Private Repository</span>
+                <span class="text-link subtle">Private</span>
                 {% else %}
                 <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="text-link subtle">GitHub</a>
                 {% endif %}

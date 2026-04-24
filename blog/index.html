@@ -3,7 +3,7 @@ layout: default
 title: Blog
 ---
 
-<section class="listing-hero listing-hero-journal">
+<section class="listing-hero">
     <p class="section-eyebrow">Blog</p>
     <h1>Essays on technology and its implications on society.</h1>
     <p class="listing-intro">
@@ -16,17 +16,13 @@ title: Blog
     {% assign words = post.content | number_of_words %}
     {% assign read_time = words | divided_by: 200 | plus: 1 %}
     <article class="journal-entry">
-        <div class="journal-entry-date">
-            <span>{{ post.date | date: "%Y" }}</span>
-            <span>{{ post.date | date: "%b %d" }}</span>
-        </div>
-        <div class="journal-entry-body">
+        <span class="journal-entry-date">{{ post.date | date: "%b %d, %Y" }}</span>
+        <div>
             <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
             <p>{{ post.content | markdownify | strip_html | truncatewords: 32 }}</p>
         </div>
         <div class="journal-entry-meta">
-            <span>{{ read_time }} min read</span>
-            <a href="{{ post.url | relative_url }}" class="text-link">Read post {% include icon.html name="arrow-right" %}</a>
+            <span>{{ read_time }} min</span>
         </div>
     </article>
     {% endfor %}

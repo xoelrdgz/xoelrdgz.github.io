@@ -5,16 +5,15 @@ layout: default
 {% assign words = content | number_of_words %}
 {% assign read_time = words | divided_by: 200 | plus: 1 %}
 
-<article class="article-layout article-layout-project">
+<article class="article-layout">
     <div class="back-link">
-        <a href="{{ '/projects/' | relative_url }}">{% include icon.html name="arrow-left" %} Back to projects</a>
+        <a href="{{ '/projects/' | relative_url }}">{% include icon.html name="arrow-left" %} Projects</a>
     </div>
 
     <header class="page-header article-header">
         <p class="section-eyebrow">Project</p>
         <div class="page-header-meta">
             {% if page.status %}<span class="meta-chip">{{ page.status }}</span>{% endif %}
-            {% if page.featured %}<span class="meta-chip">Featured</span>{% endif %}
         </div>
         <h1>{{ page.title }}</h1>
         <p class="meta">
@@ -83,7 +82,7 @@ layout: default
         {% assign prev_index = current_index | minus: 1 %}
         {% assign prev_project = projects[prev_index] %}
         <a href="{{ prev_project.url | relative_url }}" class="article-nav-link prev">
-            <span class="article-nav-label">Previous Project</span>
+            <span class="article-nav-label">Previous</span>
             <span class="article-nav-title">{{ prev_project.title }}</span>
         </a>
         {% endif %}
@@ -92,7 +91,7 @@ layout: default
         {% if next_index < projects.size %}
         {% assign next_project = projects[next_index] %}
         <a href="{{ next_project.url | relative_url }}" class="article-nav-link next">
-            <span class="article-nav-label">Next Project</span>
+            <span class="article-nav-label">Next</span>
             <span class="article-nav-title">{{ next_project.title }}</span>
         </a>
         {% endif %}

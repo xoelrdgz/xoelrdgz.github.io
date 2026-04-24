@@ -5,16 +5,15 @@ layout: default
 {% assign words = content | number_of_words %}
 {% assign read_time = words | divided_by: 200 | plus: 1 %}
 
-<article class="article-layout article-layout-writeup">
+<article class="article-layout">
     <div class="back-link">
-        <a href="{{ '/writeups/' | relative_url }}">{% include icon.html name="arrow-left" %} Back to writeups</a>
+        <a href="{{ '/writeups/' | relative_url }}">{% include icon.html name="arrow-left" %} Writeups</a>
     </div>
 
     <header class="page-header article-header">
         <p class="section-eyebrow">Writeup</p>
         <div class="page-header-meta">
             {% if page.difficulty %}<span class="meta-chip">{{ page.difficulty }}</span>{% endif %}
-            {% if page.featured %}<span class="meta-chip">Featured</span>{% endif %}
         </div>
         <h1>{{ page.title }}</h1>
         <p class="meta">
@@ -77,7 +76,7 @@ layout: default
         {% assign prev_index = current_index | minus: 1 %}
         {% assign prev_writeup = writeups[prev_index] %}
         <a href="{{ prev_writeup.url | relative_url }}" class="article-nav-link prev">
-            <span class="article-nav-label">Previous Writeup</span>
+            <span class="article-nav-label">Previous</span>
             <span class="article-nav-title">{{ prev_writeup.title }}</span>
         </a>
         {% endif %}
@@ -86,7 +85,7 @@ layout: default
         {% if next_index < writeups.size %}
         {% assign next_writeup = writeups[next_index] %}
         <a href="{{ next_writeup.url | relative_url }}" class="article-nav-link next">
-            <span class="article-nav-label">Next Writeup</span>
+            <span class="article-nav-label">Next</span>
             <span class="article-nav-title">{{ next_writeup.title }}</span>
         </a>
         {% endif %}

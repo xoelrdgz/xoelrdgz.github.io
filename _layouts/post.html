@@ -5,34 +5,33 @@ layout: default
 {% assign words = content | number_of_words %}
 {% assign read_time = words | divided_by: 200 | plus: 1 %}
 
-<article class="article-layout article-layout-post">
+<article class="article-layout blog-layout">
     <div class="back-link">
-        <a href="{{ '/blog/' | relative_url }}">{% include icon.html name="arrow-left" %} Back to blog</a>
+        <a href="{{ '/blog/' | relative_url }}">{% include icon.html name="arrow-left" %} Blog</a>
     </div>
 
     <header class="page-header article-header">
         <p class="section-eyebrow">Blog</p>
         <h1>{{ page.title }}</h1>
         <p class="meta">
-            {% if page.date %}{{ page.date | date: "%B %d, %Y" }}{% endif %}
-            <span class="meta-separator">/</span>
-            {{ read_time }} min read
+            {{ page.date | date: "%B %d, %Y" }}<span class="meta-separator">/</span>{{ read_time }} min read
         </p>
     </header>
 
-    <div class="article-shell">
-        <aside class="article-sidebar">
-            <div class="article-sidebar-card">
-                <p class="sidebar-label">Contents</p>
-                <nav class="toc" aria-label="Table of contents"></nav>
-            </div>
-        </aside>
+    <div class="blog-content article-content">
+        {{ content }}
+    </div>
 
-        <div class="article-main">
-            <div class="blog-content article-content">
-                {{ content }}
-            </div>
-        </div>
+    <div class="share-buttons">
+        <span class="share-label">Share</span>
+        <a href="https://x.com/intent/tweet?text={{ page.title | url_encode }}&url={{ page.url | absolute_url | url_encode }}"
+            target="_blank" rel="noopener noreferrer" class="share-btn" aria-label="Share on X">
+            {% include icon.html name="x-twitter" %}
+        </a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}"
+            target="_blank" rel="noopener noreferrer" class="share-btn" aria-label="Share on LinkedIn">
+            {% include icon.html name="linkedin" %}
+        </a>
     </div>
 
     {% assign posts = site.posts %}
@@ -44,22 +43,22 @@ layout: default
     {% endfor %}
 
     {% if current_index != nil %}
-    <nav class="article-nav" aria-label="Blog navigation">
-        {% assign next_index = current_index | plus: 1 %}
-        {% if next_index < posts.size %}
-        {% assign older_post = posts[next_index] %}
-        <a href="{{ older_post.url | relative_url }}" class="article-nav-link prev">
-            <span class="article-nav-label">Older</span>
-            <span class="article-nav-title">{{ older_post.title }}</span>
+    <nav class="article-nav" aria-label="Post navigation">
+        {% if current_index > 0 %}
+        {% assign prev_index = current_index | minus: 1 %}
+        {% assign prev_post = posts[prev_index] %}
+        <a href="{{ prev_post.url | relative_url }}" class="article-nav-link prev">
+            <span class="article-nav-label">Previous</span>
+            <span class="article-nav-title">{{ prev_post.title }}</span>
         </a>
         {% endif %}
 
-        {% if current_index > 0 %}
-        {% assign prev_index = current_index | minus: 1 %}
-        {% assign newer_post = posts[prev_index] %}
-        <a href="{{ newer_post.url | relative_url }}" class="article-nav-link next">
-            <span class="article-nav-label">Newer</span>
-            <span class="article-nav-title">{{ newer_post.title }}</span>
+        {% assign next_index = current_index | plus: 1 %}
+        {% if next_index < posts.size %}
+        {% assign next_post = posts[next_index] %}
+        <a href="{{ next_post.url | relative_url }}" class="article-nav-link next">
+            <span class="article-nav-label">Next</span>
+            <span class="article-nav-title">{{ next_post.title }}</span>
         </a>
         {% endif %}
     </nav>

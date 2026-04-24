@@ -5,244 +5,138 @@ layout: default
 {% assign homepage_projects = site.projects | where_exp: "project", "project.homepage_rank != nil" | sort: "homepage_rank" %}
 {% assign homepage_writeups = site.writeups | where_exp: "writeup", "writeup.homepage_rank != nil" | sort: "homepage_rank" %}
 {% assign latest_post = site.posts | first %}
-{% assign current_project = site.projects | where: "title", "Zlatoust C2 Framework" | first %}
 
 <section class="home-hero">
-    <div class="hero-grid">
-        <div class="hero-copy">
-            <p class="section-eyebrow">Computer Engineering Student · Cybersecurity</p>
-            <p class="hero-name">Xoel Rodríguez</p>
-            <h1>Cybersecurity. Research. Systems.</h1>
-            <p class="hero-intro">Computer engineering student building projects and technical writeups around software, Linux, and cybersecurity.</p>
-            <div class="hero-actions">
-                <a href="#selected-work" class="button-primary">Selected Work {% include icon.html name="arrow-right" %}</a>
-                <a href="{{ '/writeups/' | relative_url }}" class="button-secondary">Writeups</a>
-            </div>
-        </div>
-
-        <aside class="hero-panel" aria-label="Profile highlights">
-            <div class="panel-block">
-                <span class="panel-label">Positioning</span>
-                <p>Computer engineering student focused on cybersecurity, backend systems, Linux, and applied technical research.</p>
-            </div>
-            <div class="panel-block">
-                <span class="panel-label">Studying</span>
-                <p>B.S. in Computer Engineering at the University of Santiago de Compostela.</p>
-            </div>
-            <div class="panel-block">
-                <span class="panel-label">Based in</span>
-                <p>Santiago de Compostela, Spain</p>
-            </div>
-            <div class="panel-metrics">
-                <div>
-                    <span class="metric-value">{{ site.projects | size }}</span>
-                    <span class="metric-label">Projects</span>
-                </div>
-                <div>
-                    <span class="metric-value">{{ site.writeups | size }}</span>
-                    <span class="metric-label">Writeups</span>
-                </div>
-                <div>
-                    <span class="metric-value">{{ site.posts | size }}</span>
-                    <span class="metric-label">Essays</span>
-                </div>
-            </div>
-        </aside>
-    </div>
+    <h1 class="display reveal">Xoel Rodriguez</h1>
+    <p class="hero-subtitle reveal">Computer engineering student focused on <em>cybersecurity</em>.</p>
+    <hr class="hero-rule reveal">
 </section>
 
-{% if current_project %}
-<section class="feature-band" aria-labelledby="current-project-title">
-    <div class="feature-band-heading">
-        <p class="section-eyebrow">Current Project</p>
-        <h2 id="current-project-title">{{ current_project.title }}</h2>
-    </div>
-    <div class="feature-band-body">
-        <p>{{ current_project.excerpt }}</p>
-        <div class="feature-band-meta">
-            <span>{{ current_project.technologies }}</span>
-            <span>{{ current_project.status }}</span>
-        </div>
-    </div>
-    <a href="{{ current_project.url | relative_url }}" class="feature-band-link">
-        View Project {% include icon.html name="arrow-right" %}
-    </a>
-</section>
-{% endif %}
-
-<section id="selected-work" class="home-section-block" aria-labelledby="selected-work-title">
-    <div class="section-heading">
-        <div>
-            <p class="section-eyebrow">Selected Work</p>
-            <h2 id="selected-work-title">Selected projects.</h2>
-        </div>
-        <a href="{{ '/projects/' | relative_url }}" class="section-link">All Projects {% include icon.html name="arrow-right" %}</a>
+<section id="selected-work" class="home-section">
+    <div class="section-header reveal">
+        <h2 class="section-title">Selected Projects</h2>
+        <a href="{{ '/projects/' | relative_url }}" class="section-link">All projects {% include icon.html name="arrow-right" %}</a>
     </div>
 
-    <div class="editorial-stack">
+    <ul class="work-list stagger-container">
         {% for project in homepage_projects %}
-        <article class="editorial-card project-card-elite">
-            <div class="editorial-meta">
-                <span>Project {{ project.homepage_rank }}</span>
-                {% if project.featured %}<span>Featured</span>{% endif %}
-                <span>{{ project.status }}</span>
+        <li class="work-item reveal">
+            <div class="work-item-top">
+                <a href="{{ project.url | relative_url }}" class="work-item-title">{{ project.title }}</a>
+                <span class="work-item-meta">{{ project.technologies | truncatewords: 4 }}</span>
             </div>
-            <div class="editorial-body">
-                <div>
-                    <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
-                    <p class="editorial-tech">{{ project.technologies }}</p>
-                </div>
-                <p class="editorial-excerpt">{{ project.excerpt }}</p>
-            </div>
-            <div class="editorial-footer">
-                <div class="editorial-tags">
-                    {% for tag in project.tags limit: 4 %}
-                    <span class="chip">{{ tag }}</span>
-                    {% endfor %}
-                </div>
-                <div class="editorial-actions">
-                    <a href="{{ project.url | relative_url }}" class="text-link">View project {% include icon.html name="arrow-right" %}</a>
-                    {% if project.github_url and project.github_url != "Private Repository" %}
-                    <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="text-link subtle">GitHub</a>
-                    {% endif %}
-                </div>
-            </div>
-        </article>
+            <p class="work-item-desc">{{ project.excerpt | strip_html | truncatewords: 20 }}</p>
+        </li>
         {% endfor %}
-    </div>
+    </ul>
 </section>
 
-<section class="home-section-block" aria-labelledby="research-title">
-    <div class="section-heading">
-        <div>
-            <p class="section-eyebrow">Writeups</p>
-            <h2 id="research-title">Technical writeups.</h2>
-        </div>
-        <a href="{{ '/writeups/' | relative_url }}" class="section-link">All Writeups {% include icon.html name="arrow-right" %}</a>
+<section class="home-section">
+    <div class="section-header reveal">
+        <h2 class="section-title">Selected Writeups</h2>
+        <a href="{{ '/writeups/' | relative_url }}" class="section-link">All writeups {% include icon.html name="arrow-right" %}</a>
     </div>
 
-    <div class="research-grid">
+    <ul class="work-list stagger-container">
         {% for writeup in homepage_writeups %}
-        <article class="research-card">
-            <div class="editorial-meta">
-                <span>Writeup {{ writeup.homepage_rank }}</span>
-                {% if writeup.difficulty %}<span>{{ writeup.difficulty }}</span>{% endif %}
+        <li class="work-item reveal">
+            <div class="work-item-top">
+                <a href="{{ writeup.url | relative_url }}" class="work-item-title">{{ writeup.title }}</a>
+                <span class="work-item-meta">{% if writeup.difficulty %}{{ writeup.difficulty }}{% endif %}</span>
             </div>
-            <h3><a href="{{ writeup.url | relative_url }}">{{ writeup.title }}</a></h3>
-            <p class="editorial-excerpt">{{ writeup.excerpt | default: writeup.content | markdownify | strip_html | truncatewords: 28 }}</p>
-            <div class="editorial-footer">
-                <div class="editorial-tags">
-                    {% for topic in writeup.topics limit: 4 %}
-                    <span class="chip">{{ topic }}</span>
-                    {% endfor %}
-                </div>
-                <a href="{{ writeup.url | relative_url }}" class="text-link">Read writeup {% include icon.html name="arrow-right" %}</a>
-            </div>
-        </article>
+            <p class="work-item-desc">{{ writeup.content | markdownify | strip_html | truncatewords: 20 }}</p>
+        </li>
         {% endfor %}
-    </div>
+    </ul>
 </section>
 
-<section id="about" class="home-section-block about-section" aria-labelledby="about-title">
-    <div class="section-heading">
-        <div>
-            <p class="section-eyebrow">Profile</p>
-            <h2 id="about-title">Background and focus.</h2>
-        </div>
+<section id="about" class="home-section">
+    <div class="section-header reveal">
+        <h2 class="section-title">About</h2>
     </div>
 
-    <div class="credentials-grid">
-        <article class="credential-card narrative-card">
-            <p>
-                It started with old machines at my parents' grocery distribution warehouse: an Acer laptop running
-                Windows XP and a dusty desktop with Windows Server 2003. They were not powerful, but for me they were
-                an endless puzzle. I spent a lot of time trying to understand what was happening behind the screen,
-                and that curiosity never really went away.
-            </p>
-            <p>
-                That curiosity eventually became engineering. Today I am studying computer engineering while building
-                projects around software, Linux, observability, automation, and cybersecurity. I am still a student,
-                and I do not try to hide that. What this portfolio is meant to show is how I think, how I learn, and
-                the kind of technical work I want to keep growing into.
-            </p>
-        </article>
+    <div class="about-prose reveal">
+        <p>
+            It started with old machines at my parents' grocery distribution warehouse: an Acer laptop running
+            Windows XP and a dusty desktop with Windows Server 2003. They were not powerful, but for me they were
+            an endless puzzle. I spent a lot of time trying to understand what was happening behind the screen,
+            and that curiosity never really went away.
+        </p>
+        <p>
+            That curiosity eventually became engineering. Today I am studying computer engineering while building
+            projects around software, Linux, observability, automation, and cybersecurity. I am still a student,
+            and I do not try to hide that. What this portfolio is meant to show is how I think, how I learn, and
+            the kind of technical work I want to keep growing into.
+        </p>
+    </div>
 
-        <article class="credential-card">
-            <span class="panel-label">Education</span>
-            <h3>Bachelor's Degree in Computer Engineering</h3>
-            <p>University of Santiago de Compostela, In Progress</p>
-        </article>
+    <div class="about-details">
+        <div class="about-block reveal">
+            <p class="about-block-label">Education</p>
+            <h3>B.S. Computer Engineering</h3>
+            <p>University of Santiago de Compostela. In progress.</p>
+        </div>
 
-        <article class="credential-card">
-            <span class="panel-label">Certifications</span>
-            <ul class="credential-list">
+        <div class="about-block reveal">
+            <p class="about-block-label">Certifications</p>
+            <ul class="detail-list">
                 <li>Fortinet Certified Associate (FCA)</li>
                 <li>Blue Team Junior Analyst (BTJA)</li>
-                <li>Advanced Cybersecurity in Operational Technology Environments</li>
+                <li>Advanced Cybersecurity in OT Environments</li>
             </ul>
-        </article>
+        </div>
 
-        <article class="credential-card">
-            <span class="panel-label">Technical Focus</span>
-            <ul class="credential-list">
+        <div class="about-block reveal">
+            <p class="about-block-label">Technical Focus</p>
+            <ul class="detail-list">
                 <li>Go, Rust, Python, Java, SQL, Bash, C/C++</li>
-                <li>Linux, Docker, Ansible, PostgreSQL, SQLite, Git</li>
-                <li>Prometheus, Grafana, Streamlit, Hugging Face, tfhe-rs</li>
-                <li>nftables, auditd, Lynis, AIDE, Fail2Ban, rkhunter, chkrootkit</li>
+                <li>Linux, Docker, Ansible, PostgreSQL, Git</li>
+                <li>Prometheus, Grafana, Streamlit, tfhe-rs</li>
+                <li>nftables, auditd, Lynis, AIDE, Fail2Ban</li>
             </ul>
-        </article>
+        </div>
 
-        <article class="credential-card">
-            <span class="panel-label">Languages</span>
-            <ul class="credential-list">
-                <li>Spanish - Native</li>
-                <li>Galician - Native</li>
-                <li>English - Upper-intermediate (B2 FCE)</li>
+        <div class="about-block reveal">
+            <p class="about-block-label">Languages</p>
+            <ul class="detail-list">
+                <li>Spanish, native</li>
+                <li>Galician, native</li>
+                <li>English, upper-intermediate (B2 FCE)</li>
             </ul>
-        </article>
+        </div>
     </div>
 </section>
 
 {% if latest_post %}
-<section class="home-section-block journal-section" aria-labelledby="journal-title">
-    <div class="section-heading">
-        <div>
-            <p class="section-eyebrow">Blog</p>
-            <h2 id="journal-title">Essays and notes.</h2>
-        </div>
+<section class="home-section">
+    <div class="section-header reveal">
+        <h2 class="section-title">Latest Post</h2>
         <a href="{{ '/blog/' | relative_url }}" class="section-link">All posts {% include icon.html name="arrow-right" %}</a>
     </div>
 
-    <article class="journal-card">
-        <div class="editorial-meta">
-            <span>{{ latest_post.date | date: "%B %d, %Y" }}</span>
-            <span>Post</span>
-        </div>
+    <div class="latest-post reveal">
+        <p class="latest-post-date">{{ latest_post.date | date: "%B %d, %Y" }}</p>
         <h3><a href="{{ latest_post.url | relative_url }}">{{ latest_post.title }}</a></h3>
         <p>{{ latest_post.content | markdownify | strip_html | truncatewords: 38 }}</p>
-        <a href="{{ latest_post.url | relative_url }}" class="text-link">Read post {% include icon.html name="arrow-right" %}</a>
-    </article>
+    </div>
 </section>
 {% endif %}
 
-<section id="contact" class="home-section-block contact-section" aria-labelledby="contact-title">
-    <div class="section-heading">
-        <div>
-            <p class="section-eyebrow">Contact</p>
-            <h2 id="contact-title">Get in touch.</h2>
-        </div>
+<section id="contact" class="home-section">
+    <div class="section-header reveal">
+        <h2 class="section-title">Contact</h2>
     </div>
 
-    <div class="contact-grid contact-grid-premium">
-        <a href="mailto:{{ site.email }}" class="contact-button">
+    <div class="contact-links reveal">
+        <a href="mailto:{{ site.email }}" class="contact-link">
             {% include icon.html name="envelope" %}
             <span>{{ site.email }}</span>
         </a>
-        <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer" class="contact-button">
+        <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer" class="contact-link">
             {% include icon.html name="github" %}
             <span>github.com/{{ site.github_username }}</span>
         </a>
-        <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer" class="contact-button">
+        <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer" class="contact-link">
             {% include icon.html name="linkedin" %}
             <span>linkedin.com/in/{{ site.linkedin_username }}</span>
         </a>
