@@ -20,44 +20,36 @@ layout: default
             {% if page.last_updated %}Updated {{ page.last_updated | date: "%B %d, %Y" }}<span class="meta-separator">/</span>{% endif %}
             {{ read_time }} min read
         </p>
+
+        <dl class="article-meta-row">
+            {% if page.difficulty %}
+            <div>
+                <dt>Difficulty</dt>
+                <dd>{{ page.difficulty }}</dd>
+            </div>
+            {% endif %}
+            {% if page.last_updated %}
+            <div>
+                <dt>Updated</dt>
+                <dd>{{ page.last_updated | date: "%B %Y" }}</dd>
+            </div>
+            {% endif %}
+            {% if page.topics %}
+            <div>
+                <dt>Topics</dt>
+                <dd>{{ page.topics | join: ", " }}</dd>
+            </div>
+            {% endif %}
+        </dl>
     </header>
 
-    <div class="article-shell">
-        <aside class="article-sidebar">
-            <div class="article-sidebar-card">
-                <p class="sidebar-label">Writeup Data</p>
-                <dl class="sidebar-facts">
-                    {% if page.difficulty %}
-                    <div>
-                        <dt>Difficulty</dt>
-                        <dd>{{ page.difficulty }}</dd>
-                    </div>
-                    {% endif %}
-                    {% if page.last_updated %}
-                    <div>
-                        <dt>Updated</dt>
-                        <dd>{{ page.last_updated | date: "%B %Y" }}</dd>
-                    </div>
-                    {% endif %}
-                    {% if page.topics %}
-                    <div>
-                        <dt>Topics</dt>
-                        <dd>{{ page.topics | join: ", " }}</dd>
-                    </div>
-                    {% endif %}
-                </dl>
-            </div>
-            <div class="article-sidebar-card">
-                <p class="sidebar-label">Contents</p>
-                <nav class="toc" aria-label="Table of contents"></nav>
-            </div>
-        </aside>
+    <details class="article-toc-toggle">
+        <summary>Contents</summary>
+        <nav class="toc" aria-label="Table of contents"></nav>
+    </details>
 
-        <div class="article-main">
-            <div class="guide-content article-content">
-                {{ content }}
-            </div>
-        </div>
+    <div class="guide-content article-content">
+        {{ content }}
     </div>
 
     {% assign featured_writeups = site.writeups | where: "featured", true | sort: "last_updated" | reverse %}

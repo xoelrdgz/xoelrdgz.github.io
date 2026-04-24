@@ -20,53 +20,45 @@ layout: default
             {% if page.technologies %}{{ page.technologies }}<span class="meta-separator">/</span>{% endif %}
             {{ read_time }} min read
         </p>
-    </header>
 
-    <div class="article-shell">
-        <aside class="article-sidebar">
-            <div class="article-sidebar-card">
-                <p class="sidebar-label">Project Data</p>
-                <dl class="sidebar-facts">
-                    {% if page.technologies %}
-                    <div>
-                        <dt>Stack</dt>
-                        <dd>{{ page.technologies }}</dd>
-                    </div>
-                    {% endif %}
-                    {% if page.status %}
-                    <div>
-                        <dt>Status</dt>
-                        <dd>{{ page.status }}</dd>
-                    </div>
-                    {% endif %}
-                    {% if page.date %}
-                    <div>
-                        <dt>Year</dt>
-                        <dd>{{ page.date | date: "%Y" }}</dd>
-                    </div>
-                    {% endif %}
-                </dl>
-            </div>
-            <div class="article-sidebar-card">
-                <p class="sidebar-label">Contents</p>
-                <nav class="toc" aria-label="Table of contents"></nav>
-            </div>
-        </aside>
-
-        <div class="article-main">
-            <div class="project-content article-content">
-                {{ content }}
-            </div>
-
-            {% if page.github_url and page.github_url != "Private Repository" %}
-            <div class="article-cta">
-                <a href="{{ page.github_url }}" target="_blank" rel="noopener noreferrer" class="button-secondary">
-                    {% include icon.html name="github" %} View on GitHub
-                </a>
+        <dl class="article-meta-row">
+            {% if page.technologies %}
+            <div>
+                <dt>Stack</dt>
+                <dd>{{ page.technologies }}</dd>
             </div>
             {% endif %}
-        </div>
+            {% if page.status %}
+            <div>
+                <dt>Status</dt>
+                <dd>{{ page.status }}</dd>
+            </div>
+            {% endif %}
+            {% if page.date %}
+            <div>
+                <dt>Year</dt>
+                <dd>{{ page.date | date: "%Y" }}</dd>
+            </div>
+            {% endif %}
+        </dl>
+    </header>
+
+    <details class="article-toc-toggle">
+        <summary>Contents</summary>
+        <nav class="toc" aria-label="Table of contents"></nav>
+    </details>
+
+    <div class="project-content article-content">
+        {{ content }}
     </div>
+
+    {% if page.github_url and page.github_url != "Private Repository" %}
+    <div class="article-cta">
+        <a href="{{ page.github_url }}" target="_blank" rel="noopener noreferrer" class="button-secondary">
+            {% include icon.html name="github" %} View on GitHub
+        </a>
+    </div>
+    {% endif %}
 
     {% assign projects = site.projects | sort: "date" | reverse %}
     {% assign current_index = nil %}

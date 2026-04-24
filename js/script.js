@@ -196,15 +196,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     const activeLink = toc.querySelector('.toc-link[href="#' + activeId + '"]');
                     if (activeLink) {
                         activeLink.classList.add('active');
-                        // Auto-scroll sidebar to keep active link visible
-                        const sidebar = activeLink.closest('.article-sidebar');
-                        if (sidebar) {
-                            const linkRect = activeLink.getBoundingClientRect();
-                            const sidebarRect = sidebar.getBoundingClientRect();
-                            if (linkRect.top < sidebarRect.top + 20 || linkRect.bottom > sidebarRect.bottom - 20) {
-                                activeLink.scrollIntoView({ block: 'center', behavior: 'smooth' });
-                            }
-                        }
                     }
                 }
             }, { rootMargin: '-80px 0px -60% 0px' });
@@ -259,5 +250,15 @@ document.addEventListener('DOMContentLoaded', () => {
         pre.parentNode.insertBefore(wrapper, pre);
         wrapper.appendChild(header);
         wrapper.appendChild(pre);
+    });
+    // ----------------------------
+    // Table overflow wrappers
+    // ----------------------------
+    document.querySelectorAll('.article-content table').forEach((table) => {
+        if (table.parentElement.classList.contains('table-wrapper')) return;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'table-wrapper';
+        table.parentNode.insertBefore(wrapper, table);
+        wrapper.appendChild(table);
     });
 });
