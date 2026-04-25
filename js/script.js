@@ -27,6 +27,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const navToggle = document.querySelector('.nav-toggle');
     const siteNav = document.querySelector('.site-nav');
     if (navToggle && siteNav) {
+        navToggle.setAttribute('aria-controls', 'site-nav');
+        siteNav.id = 'site-nav';
         navToggle.addEventListener('click', () => {
             const isOpen = siteNav.classList.toggle('open');
             navToggle.setAttribute('aria-expanded', isOpen);
@@ -37,30 +39,50 @@ document.addEventListener('DOMContentLoaded', () => {
                 navToggle.setAttribute('aria-expanded', 'false');
             }
         });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && siteNav.classList.contains('open')) {
+                siteNav.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
+                navToggle.focus();
+            }
+        });
     }
 
     // ----------------------------
-    // Scroll to top
+    // Scroll to top (rAF-throttled)
     // ----------------------------
     const scrollBtn = document.querySelector('.scroll-top');
     if (scrollBtn) {
-        const toggleScrollBtn = () => {
-            scrollBtn.classList.toggle('visible', window.scrollY > 400);
-        };
-        window.addEventListener('scroll', toggleScrollBtn, { passive: true });
+        let scrollTicking = false;
+        window.addEventListener('scroll', () => {
+            if (!scrollTicking) {
+                requestAnimationFrame(() => {
+                    scrollBtn.classList.toggle('visible', window.scrollY > 400);
+                    scrollTicking = false;
+                });
+                scrollTicking = true;
+            }
+        }, { passive: true });
         scrollBtn.addEventListener('click', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 
     // ----------------------------
-    // Reading progress bar
+    // Reading progress bar (JS fallback for browsers without animation-timeline)
     // ----------------------------
     const progressBar = document.querySelector('.reading-progress');
-    if (progressBar) {
+    if (progressBar && !CSS.supports('animation-timeline', 'scroll()')) {
+        let progressTicking = false;
         window.addEventListener('scroll', () => {
-            const h = document.documentElement.scrollHeight - window.innerHeight;
-            progressBar.style.width = h > 0 ? (window.scrollY / h * 100) + '%' : '0%';
+            if (!progressTicking) {
+                requestAnimationFrame(() => {
+                    const h = document.documentElement.scrollHeight - window.innerHeight;
+                    progressBar.style.width = h > 0 ? (window.scrollY / h * 100) + '%' : '0%';
+                    progressTicking = false;
+                });
+                progressTicking = true;
+            }
         }, { passive: true });
     }
 
@@ -116,6 +138,8 @@ document.addEventListener('DOMContentLoaded', () => {
         liveRegion.className = 'sr-only';
         filterItems[0].parentElement.parentElement.appendChild(liveRegion);
 
+        const emptyState = document.querySelector('.filter-empty-state');
+
         const runFilter = (tag) => {
             filterBtns.forEach((b) => b.classList.toggle('active', b.dataset.tag === tag));
             let visible = 0;
@@ -131,13 +155,35 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
             liveRegion.textContent = visible + ' result' + (visible !== 1 ? 's' : '') + ' shown';
+            if (emptyState) {
+                emptyState.classList.toggle('visible', visible === 0);
+            }
         };
-        filterBtns.forEach((btn) => btn.addEventListener('click', () => runFilter(btn.dataset.tag)));
+        filterBtns.forEach((btn) => {
+            if (btn.hasAttribute('data-expand-filters')) return;
+            btn.addEventListener('click', () => runFilter(btn.dataset.tag));
+        });
         document.querySelectorAll('.chip-link[data-filter-tag]').forEach((chip) => {
             chip.addEventListener('click', (e) => {
                 e.preventDefault();
                 runFilter(chip.dataset.filterTag);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Expand/collapse overflow tags
+        document.querySelectorAll('[data-expand-filters]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filters = btn.closest('.tag-filters');
+                if (filters) filters.classList.toggle('expanded');
+            });
+        });
+
+        // Reset filter from empty state
+        document.querySelectorAll('[data-filter-reset]').forEach((link) => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                runFilter('all');
             });
         });
     }

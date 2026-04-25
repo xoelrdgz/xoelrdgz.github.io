@@ -5,9 +5,35 @@ layout: default
 {% assign words = content | number_of_words %}
 {% assign read_time = words | divided_by: 200 | plus: 1 %}
 
+{% assign projects = site.projects | sort: "date" | reverse %}
+{% assign current_index = nil %}
+{% for proj in projects %}
+  {% if proj.url == page.url %}
+    {% assign current_index = forloop.index0 %}
+  {% endif %}
+{% endfor %}
+
 <article class="article-layout">
-    <div class="back-link">
-        <a href="{{ '/projects/' | relative_url }}">{% include icon.html name="arrow-left" %} Projects</a>
+    <div class="article-top-bar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xl);">
+        <div class="back-link" style="margin-bottom: 0;">
+            <a href="{{ '/projects/' | relative_url }}">{% include icon.html name="arrow-left" %} Projects</a>
+        </div>
+        
+        {% if current_index != nil %}
+        <div class="article-prev-next-mini" style="font-size: 0.85rem; font-family: var(--font-mono); display: flex; gap: 1rem;">
+            {% if current_index > 0 %}
+                {% assign prev_index = current_index | minus: 1 %}
+                {% assign prev_project = projects[prev_index] %}
+                <a href="{{ prev_project.url | relative_url }}" class="text-link subtle">← Prev</a>
+            {% endif %}
+            
+            {% assign next_index = current_index | plus: 1 %}
+            {% if next_index < projects.size %}
+                {% assign next_project = projects[next_index] %}
+                <a href="{{ next_project.url | relative_url }}" class="text-link subtle">Next →</a>
+            {% endif %}
+        </div>
+        {% endif %}
     </div>
 
     <header class="page-header article-header">
@@ -41,9 +67,18 @@ layout: default
             </div>
             {% endif %}
         </dl>
+        </dl>
+
+        {% if page.github_url and page.github_url != "Private Repository" %}
+        <div style="margin-top: 1.5rem;">
+            <a href="{{ page.github_url }}" target="_blank" rel="noopener noreferrer" class="button-secondary" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;">
+                {% include icon.html name="github" %} View on GitHub
+            </a>
+        </div>
+        {% endif %}
     </header>
 
-    <details class="article-toc-toggle">
+    <details class="article-toc-toggle" {% if read_time > 15 %}open{% endif %}>
         <summary>Contents</summary>
         <nav class="toc" aria-label="Table of contents"></nav>
     </details>
@@ -52,21 +87,7 @@ layout: default
         {{ content }}
     </div>
 
-    {% if page.github_url and page.github_url != "Private Repository" %}
-    <div class="article-cta">
-        <a href="{{ page.github_url }}" target="_blank" rel="noopener noreferrer" class="button-secondary">
-            {% include icon.html name="github" %} View on GitHub
-        </a>
-    </div>
-    {% endif %}
 
-    {% assign projects = site.projects | sort: "date" | reverse %}
-    {% assign current_index = nil %}
-    {% for proj in projects %}
-    {% if proj.url == page.url %}
-    {% assign current_index = forloop.index0 %}
-    {% endif %}
-    {% endfor %}
 
     {% if current_index != nil %}
     <nav class="article-nav" aria-label="Project navigation">

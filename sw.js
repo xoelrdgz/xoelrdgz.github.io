@@ -1,11 +1,11 @@
-const CACHE_NAME = 'xr-portfolio';
+const CACHE_NAME = 'xr-portfolio-v2';
 const STATIC_ASSETS = [
     '/',
     '/css/style.css',
     '/css/syntax.css',
     '/js/script.js',
     '/assets/fonts/SourceSans3-VariableFont_wght.woff2',
-    '/assets/fonts/Fraunces-VariableFont.woff2',
+    '/assets/fonts/SpaceGrotesk-VariableFont_wght.woff2',
     '/assets/favicon-light.svg'
 ];
 

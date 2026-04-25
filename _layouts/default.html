@@ -39,14 +39,15 @@
     <link rel="dns-prefetch" href="https://gc.zgo.at">
     <link rel="preload" href="{{ '/assets/fonts/SourceSans3-VariableFont_wght.woff2' | relative_url }}" as="font"
         type="font/woff2" crossorigin>
-    <link rel="preload" href="{{ '/assets/fonts/Fraunces-VariableFont.woff2' | relative_url }}" as="font"
+    <link rel="preload" href="{{ '/assets/fonts/SpaceGrotesk-VariableFont_wght.woff2' | relative_url }}" as="font"
         type="font/woff2" crossorigin>
     <link rel="preload" href="{{ '/assets/fonts/JetBrainsMono-VariableFont_wght.woff2' | relative_url }}" as="font"
         type="font/woff2" crossorigin>
 
     <script>
         (function () {
-            var theme = localStorage.getItem('theme') || 'dark';
+            var theme = localStorage.getItem('theme');
+            if (!theme) { theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
@@ -177,8 +178,8 @@
                 <p class="colophon"><em>forte il cuore e il braccio nel colpir</em></p>
             </div>
             <div class="footer-links">
-                <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)">GitHub</a>
+                <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in new tab)">LinkedIn</a>
                 <a href="mailto:{{ site.email }}">Email</a>
             </div>
         </div>
