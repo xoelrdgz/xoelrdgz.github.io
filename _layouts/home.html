@@ -7,15 +7,19 @@ layout: default
 {% assign latest_post = site.posts | first %}
 
 <section class="home-hero">
-    <h1 class="display reveal">Xoel Rodríguez</h1>
-    <p class="hero-subtitle reveal">Computer engineering student focused on <em>cybersecurity</em>.</p>
-    <div class="hero-actions reveal">
-        <a href="#contact" class="button-primary">Get in touch</a>
-        <a href="#selected-work" class="button-secondary">View projects</a>
+    <div class="home-hero-main">
+        <p class="hero-eyebrow reveal">Security Engineering</p>
+        <h1 class="display reveal">Xoel Rodríguez</h1>
+        <p class="hero-subtitle reveal">Computer engineering student focused on <em>cybersecurity</em>, backend systems, and defensive engineering.</p>
+        <div class="hero-actions reveal">
+            <a href="#contact" class="button-primary">Get in touch</a>
+            <a href="{{ '/projects/' | relative_url }}" class="button-secondary">View projects</a>
+        </div>
+        <p class="hero-hint reveal">Start with projects for implementation depth, then writeups for analytical rigor.</p>
     </div>
 </section>
 
-<section id="selected-work" class="home-section">
+<section id="selected-work" class="home-section home-section-lead">
     <div class="section-header reveal">
         <h2 class="section-title">Selected Projects</h2>
         <a href="{{ '/projects/' | relative_url }}" class="section-link">All projects {% include icon.html name="arrow-right" %}</a>
