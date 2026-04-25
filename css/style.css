@@ -824,16 +824,23 @@ hr { border: 0; border-top: 1px solid var(--color-border); margin: var(--space-3
 }
 .code-block-wrapper .highlight { margin: 0; }
 
-/* Breakout elements */
-.article-content .code-block-wrapper,
-.article-content .table-wrapper,
+/* Breakout elements — span full container width */
+.article-content > .highlight,
+.article-content > .code-block-wrapper,
+.article-content > .table-wrapper,
 .article-content > table,
-.article-content > img,
-.article-content blockquote {
+.article-content > blockquote,
+.article-content > p:has(> img:only-child),
+.article-content > img {
   grid-column: 1 / -1;
   width: 100%;
   max-width: var(--max-w);
   justify-self: center;
+}
+/* Fallback for browsers without :has() */
+.article-content > p > img:only-child {
+  max-width: var(--max-w);
+  width: 100%;
 }
 
 /* TOC */
