@@ -54,8 +54,8 @@ title: Projects
     <button class="tag-filter" data-tag="{{ tag_norm }}" type="button">{{ tag }}<span class="tag-filter-count">({{ tag_counts[forloop.index0] }})</span></button>
     {% endif %}
     {% endfor %}
-    <button class="tag-filter tag-filter-more" type="button" data-expand-filters>More ▸</button>
-    <span class="tag-filters-overflow">
+    <button class="tag-filter tag-filter-more" type="button" data-expand-filters data-label-more="More" data-label-less="Less" aria-expanded="false" aria-controls="projects-tag-filters-overflow">More ▸</button>
+    <span class="tag-filters-overflow" id="projects-tag-filters-overflow" aria-hidden="true">
     {% for tag in all_tags %}
     {% assign tag_norm = tag | downcase | replace: ' ', '-' %}
     {% assign is_primary = false %}
@@ -70,7 +70,7 @@ title: Projects
     </span>
 </div>
 
-<p class="filter-empty-state" aria-live="polite">No projects match this filter. <a data-filter-reset>Show all</a></p>
+<p class="filter-empty-state" aria-live="polite">No projects match this filter. <button type="button" class="filter-empty-action" data-filter-reset>Show all</button></p>
 
 <div class="listing-stack">
     {% for project in sorted_projects %}

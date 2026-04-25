@@ -189,7 +189,10 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         filterBtns.forEach((btn) => {
             if (btn.hasAttribute('data-expand-filters')) return;
-            btn.addEventListener('click', () => runFilter(btn.dataset.tag));
+            btn.addEventListener('click', () => {
+                if (btn.classList.contains('active')) return;
+                runFilter(btn.dataset.tag);
+            });
         });
         document.querySelectorAll('.chip-link[data-filter-tag]').forEach((chip) => {
             chip.addEventListener('click', (e) => {
@@ -203,14 +206,25 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('[data-expand-filters]').forEach((btn) => {
             btn.addEventListener('click', () => {
                 const filters = btn.closest('.tag-filters');
-                if (filters) filters.classList.toggle('expanded');
+                if (!filters) return;
+
+                const isExpanded = filters.classList.toggle('expanded');
+                btn.setAttribute('aria-expanded', String(isExpanded));
+                const moreLabel = btn.dataset.labelMore || 'More';
+                const lessLabel = btn.dataset.labelLess || 'Less';
+                btn.textContent = isExpanded ? `${lessLabel} ▾` : `${moreLabel} ▸`;
+
+                const targetId = btn.getAttribute('aria-controls');
+                if (targetId) {
+                    const overflow = document.getElementById(targetId);
+                    if (overflow) overflow.setAttribute('aria-hidden', String(!isExpanded));
+                }
             });
         });
 
         // Reset filter from empty state
-        document.querySelectorAll('[data-filter-reset]').forEach((link) => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
+        document.querySelectorAll('[data-filter-reset]').forEach((control) => {
+            control.addEventListener('click', () => {
                 runFilter('all');
             });
         });
@@ -300,6 +314,30 @@ document.addEventListener('DOMContentLoaded', () => {
     // ----------------------------
     // Code block enhancements
     // ----------------------------
+    const copyCodeToClipboard = async (text) => {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return;
+        }
+
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+
+        const copied = document.execCommand('copy');
+        document.body.removeChild(textarea);
+
+        if (!copied) {
+            throw new Error('Fallback copy failed');
+        }
+    };
+
     document.querySelectorAll('.article-content pre, .blog-content pre, .guide-content pre, .project-content pre').forEach((pre) => {
         if (pre.closest('.code-block-wrapper')) return;
 
@@ -324,16 +362,25 @@ document.addEventListener('DOMContentLoaded', () => {
         copyBtn.className = 'copy-btn';
         copyBtn.type = 'button';
         copyBtn.innerHTML = 'Copy';
-        copyBtn.addEventListener('click', () => {
+        copyBtn.setAttribute('aria-label', 'Copy code block');
+
+        copyBtn.addEventListener('click', async () => {
             const text = code ? code.textContent : pre.textContent;
-            navigator.clipboard.writeText(text).then(() => {
+            try {
+                await copyCodeToClipboard(text);
                 copyBtn.textContent = 'Copied';
                 copyBtn.classList.add('copied');
                 setTimeout(() => {
                     copyBtn.textContent = 'Copy';
                     copyBtn.classList.remove('copied');
                 }, 1500);
-            });
+            } catch (error) {
+                console.error('Copy failed:', error);
+                copyBtn.textContent = 'Copy failed';
+                setTimeout(() => {
+                    copyBtn.textContent = 'Copy';
+                }, 1800);
+            }
         });
 
         header.appendChild(label);
@@ -354,16 +401,4 @@ document.addEventListener('DOMContentLoaded', () => {
         wrapper.appendChild(table);
     });
 
-    // ----------------------------
-    // Tap-to-expand work items (touch devices)
-    // ----------------------------
-    if (window.matchMedia('(hover: none)').matches) {
-        document.querySelectorAll('.work-item').forEach((item) => {
-            item.style.cursor = 'pointer';
-            item.addEventListener('click', (e) => {
-                if (e.target.closest('a')) return;
-                item.classList.toggle('expanded');
-            });
-        });
-    }
 });

@@ -58,8 +58,8 @@ permalink: /writeups/
     <button class="tag-filter" data-tag="{{ topic_norm }}" type="button">{{ topic }}<span class="tag-filter-count">({{ topic_counts[forloop.index0] }})</span></button>
     {% endif %}
     {% endfor %}
-    <button class="tag-filter tag-filter-more" type="button" data-expand-filters>More ▸</button>
-    <span class="tag-filters-overflow">
+    <button class="tag-filter tag-filter-more" type="button" data-expand-filters data-label-more="More" data-label-less="Less" aria-expanded="false" aria-controls="writeups-tag-filters-overflow">More ▸</button>
+    <span class="tag-filters-overflow" id="writeups-tag-filters-overflow" aria-hidden="true">
     {% for topic in all_topics %}
     {% assign topic_norm = topic | downcase | replace: ' ', '-' %}
     {% assign is_primary = false %}
@@ -74,7 +74,7 @@ permalink: /writeups/
     </span>
 </div>
 
-<p class="filter-empty-state" aria-live="polite">No writeups match this filter. <a data-filter-reset>Show all</a></p>
+<p class="filter-empty-state" aria-live="polite">No writeups match this filter. <button type="button" class="filter-empty-action" data-filter-reset>Show all</button></p>
 
 <div class="listing-stack">
     {% for writeup in sorted_writeups %}
