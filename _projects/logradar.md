@@ -1,9 +1,9 @@
 ---
 layout: project
 title: "LogRadar"
-description: "Real-time HTTP threat detection engine with TUI dashboard and millisecond-latency log analysis."
-excerpt: "A high-performance, real-time threat detection system for HTTP access logs featuring a TUI and millisecond-latency analysis."
-technologies: "Go, Bubble Tea, Prometheus, Docker, Regex, maphash"
+description: "High-throughput HTTP threat detection engine with a Bubble Tea TUI, Prometheus metrics, and Docker deployment."
+excerpt: "A Go-based HTTP log threat detector with an interactive TUI, Prometheus metrics, JSON output, and demo throughput around 185k events/s with 12 workers."
+technologies: "Go, Bubble Tea, Prometheus, Docker, Aho-Corasick, Bloom Filters"
 status: "Completed"
 featured: true
 homepage_rank: 2
@@ -19,29 +19,29 @@ date: 2025-12-31
 
 ## Overview
 
-LogRadar is a specialized security tool designed to monitor HTTP access logs in real-time. It acts as a passive detection layer, ingesting log streams from web servers like Nginx or Apache, identifying potential attack patterns, and visualizing threats through a terminal-based interface (TUI).
+LogRadar is a specialized security tool designed to monitor HTTP access logs in real time. It acts as a passive detection layer, ingesting log streams from web servers like Nginx or Apache, identifying potential attack patterns, and visualizing threats through a terminal-based interface (TUI), JSON output, and Prometheus metrics.
 
-The system is engineered for high throughput on commodity hardware, capable of processing over 50,000 log lines per second with sub-millisecond detection latency. It serves as both a forensic analysis tool and a live monitoring dashboard.
+The system is engineered for high throughput on commodity hardware. In demo mode it has reached about 185,000 events per second with 12 workers, while keeping the operational surface small: local threat-intel files, Docker Compose deployment, health endpoints, and Prometheus-based monitoring.
 
 ![Main Dashboard](/assets/logradar/ss1.png)
 
 ## Features
 
-- **High-Performance Analysis Engine**: utilizing a worker pool architecture to parallelize log processing.
+- **High-Performance Analysis Engine**: utilizes a worker pool architecture to parallelize log processing, with a demo throughput smoke test around 185k events/s using 12 workers.
 - **Multi-Layered Detection**:
   - **Signature-Based**: Identifies known attack vectors including SQL Injection, XSS, Path Traversal, and Log4Shell using optimized regular expressions.
   - **Behavioral Analysis**: Detects anomalies such as brute force attempts, high-rate DoS attacks, and User-Agent rotation.
   - **Threat Intelligence**: cross-references IP addresses against known malicious sources using Bloom filters.
 - **Interactive TUI**: A terminal user interface built with the Bubble Tea framework, providing real-time visibility into top attacking IPs, alert streams, and traffic metrics.
 - **Hot Reload Configuration**: Updates detection rules and thresholds without service interruption using atomic swaps.
-- **Observability**: Exposes key Prometheus metrics integrated with a Grafana dashboard.
+- **Observability**: exposes Prometheus metrics, readiness and liveness endpoints, and JSON Lines output for downstream processing.
 - **Deep Inspection**: Parses JSON logs to analyze POST bodies, HTTP headers, and cookies for hidden threats.
 
 ![Analysis View](/assets/logradar/ss3.png)
 
 ## Technical Details
 
-The application is built in Go (1.23+) and follows a Clean Architecture (Hexagonal) pattern to separate core business logic from external interfaces.
+The application is built in Go and follows a Clean Architecture (Hexagonal) pattern to separate core business logic from external interfaces.
 
 ### Architecture
 
