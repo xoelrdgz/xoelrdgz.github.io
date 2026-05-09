@@ -1,106 +1,85 @@
 ---
 layout: project
 title: "Pulsecure"
-description: "Cardiovascular risk prediction on fully encrypted data using homomorphic encryption in Rust."
-excerpt: "A privacy-preserving cardiovascular risk prediction system using Fully Homomorphic Encryption (FHE)."
-technologies: "Rust, tfhe-rs, Python, SQLite, Ratatui, Argon2, AES-256-GCM, Ed25519"
+description: "Privacy-preserving cardiovascular risk platform over encrypted patient features using tfhe-rs and Rust."
+excerpt: "A privacy-preserving cardiovascular screening platform with a Rust/Axum API, React UI, signed ML model, and FHE-compatible inference."
+technologies: "Rust, Axum, React, TypeScript, tfhe-rs, Python, SQLite, Argon2id, AES-256-GCM, Ed25519"
 status: "Completed"
 featured: true
 homepage_rank: 1
-tags: 
+tags:
   - Security
   - Rust
   - Machine Learning
   - Cryptography
-  - TUI
+  - Web
 github_url: "https://github.com/xoelrdgz/pulsecure"
 date: 2026-01-08
 ---
 
-
 ## Overview
 
-Pulsecure enables machine learning inference on encrypted medical data. The system processes patient information without ever seeing it in plaintext, providing mathematical privacy guarantees rather than policy-based ones.
+Pulsecure is a privacy-preserving cardiovascular screening platform. It combines a Rust/Axum API, a React workstation UI, SQLite persistence, and a signed FHE-compatible ML model.
 
-The core idea: a server can compute on data it cannot read. Using Fully Homomorphic Encryption (FHE), patient features are encrypted locally, processed homomorphically, and only the final diagnosis is decrypted by the data owner.
+The server computes on encrypted patient features using tfhe-rs. Clinical outputs are persisted encrypted at rest, and patient references are pseudonymized before storage.
 
-> **WARNING**: This is a proof-of-concept project. The model is trained on publicly available data and optimized for high sensitivity (low false negatives), which results in a tendency toward false positives. It should not be used for actual medical decisions. Always consult a healthcare professional.
+> **Medical disclaimer**: This project is not clinically validated and must not be used for medical decisions.
 
-## Features
+## Current Capabilities
 
-- **Homomorphic Inference**: Patient data encrypted with tfhe-rs, processed blindly using a quantized logistic regression model.
-- **Cryptographic Key Protection**: Keys encrypted at rest using Argon2id (KDF) and AES-256-GCM (envelope encryption).
-- **Model Integrity**: Ed25519 signatures verify model authenticity before loading. Anti-rollback protection prevents replay attacks.
-- **Differential Privacy**: Aggregate statistics protected with calibrated Laplace noise. Atomic epsilon budget tracking prevents privacy leakage.
-- **Interactive TUI**: Terminal interface built with Ratatui for patient data entry, inference progress, and result visualization.
-- **Air-Gapped Deployment**: Docker container runs with `network_mode: none`. No network access, no data exfiltration vector.
+- Local web app served by the Rust binary
+- Single Docker Compose deployment path
+- One active ML contract: 15-feature model
+- Signed model loading with Ed25519 verification
+- Encrypted SQLite storage for clinical results
+- API endpoints for health, model metadata, screenings, and audit history
 
-## Technical Details
+## Model
 
-The application follows Hexagonal Architecture (Ports and Adapters) to ensure testability and separation of concerns.
+The bundled model uses 15 NHANES-derived features:
 
-### Architecture
+```text
+age, sex, race, bmi, waist, sbp, hypertension, total_chol, hdl, hba1c, serum_glucose, diabetes, egfr, urine_albumin, ever_smoker
+```
 
-| Layer | Responsibility |
-|-------|----------------|
-| **Domain** | Core types: Patient, Diagnosis, Crypto. No external dependencies. |
-| **Ports** | Trait definitions: FheEngine, Storage, DifferentialPrivacy. |
-| **Adapters** | Implementations: tfhe-rs, SQLite, OpenDP. |
-| **Application** | Use cases: InferenceService, AnalyticsService. |
-| **TUI** | Terminal interface with Ratatui. |
+Validation metrics for the bundled quantized artifact:
 
-### FHE Pipeline
+| Metric | Value |
+|--------|-------|
+| Calibrated ROC-AUC | 0.9185 |
+| Quantized ROC-AUC | 0.9186 |
+| Recall at threshold | 95.56% |
+| Precision at threshold | 13.58% |
+| Clinical threshold | 0.0728 |
 
-The Python training pipeline exports a quantized model:
+## Security Design
 
-1. **Data**: NHANES cardiovascular dataset with SMOTE balancing
-2. **Model**: Logistic Regression with Elastic Net regularization
-3. **Calibration**: Isotonic Regression for accurate probabilities
-4. **Quantization**: 12-bit fixed-point for FHE compatibility (scale factor 4096)
-5. **Export**: JSON parameters + Rust constants for tfhe-rs
+| Area | Implementation |
+|------|----------------|
+| FHE | tfhe-rs encrypted feature computation |
+| Key protection | Argon2id + AES-256-GCM |
+| Model integrity | Ed25519-signed manifest and hash binding |
+| Storage | SQLite with encrypted clinical result payloads |
+| Audit | PHI-safe screening audit events |
+| Web hardening | Local binding, security headers, input validation |
 
-At inference time:
+## Deployment
 
-1. Features normalized and quantized to integers
-2. Encrypted with tfhe-rs client key
-3. Homomorphic linear combination computed on ciphertexts
-4. Sigmoid approximated via lookup table (programmable bootstrapping)
-5. Result decrypted locally
+The deployment was reduced to one path:
 
-### Security Model
+```bash
+make run
+```
 
-| Component | Algorithm |
-|-----------|-----------|
-| FHE Scheme | TFHE (tfhe-rs) |
-| Key Encryption | Argon2id + AES-256-GCM |
-| Model Signing | Ed25519 |
-| Key Fingerprint | SHA-256 (truncated) |
-| DP Mechanism | Laplace |
+Equivalent explicit commands:
 
-Memory security: all key material implements `Zeroize` and `ZeroizeOnDrop`. Debug traits are overridden to prevent accidental leakage. Log sanitization filters PII patterns (UUIDs, emails, SSNs, PEM blocks).
+```bash
+make secret
+docker compose up --build pulsecure
+```
 
-## Challenges and Solutions
-
-### Thread-Local Server Key Management
-
-tfhe-rs uses a thread-local global for the server key. In a concurrent environment, keys could "leak" between computations.
-
-**Solution**: Implemented an RAII guard (`ServerKeyGuard`) that sets the key before computation and clears it on drop, ensuring per-computation scoping.
-
-### Quantization Fidelity
-
-FHE requires integer arithmetic. Converting float model weights to fixed-point risks precision loss affecting clinical accuracy.
-
-**Solution**: Used 12-bit precision (scale factor 4096) with 64-bit accumulators to prevent overflow. Validation showed AUC difference < 0.001 compared to the float model.
-
-### Model Training and Calibration
-
-Building an ML model for medical predictions from scratch required careful dataset selection and threshold tuning. The NHANES dataset is large but imbalanced.
-
-**Solution**: Applied SMOTE oversampling for class balance. Used isotonic calibration to ensure probability outputs are meaningful. Optimized the decision threshold for high recall (97.6%) at the cost of precision, which is acceptable for a screening tool where follow-up testing is standard.
+The container publishes `127.0.0.1:8080`, mounts runtime data into `app-data`, runs with `no-new-privileges`, and keeps the filesystem read-only except for the data volume and `/tmp`.
 
 ## Lessons Learned
 
-FHE is computationally expensive. Key generation takes 2-5 seconds, and a single inference can take 1-5 seconds. This forced careful design of the TUI to handle async operations without blocking the interface.
-
-The project also demonstrated the value of strict separation between cryptographic primitives and business logic. The Hexagonal Architecture made it straightforward to test inference logic with mock FHE engines before integrating the heavy tfhe-rs library.
+FHE forces tight engineering tradeoffs: fixed-point quantization, explicit feature contracts, and careful concurrency around server-key state. The final architecture is deliberately focused: one model, one interface, one deployment path. That makes the system easier to evaluate and much closer to something a reviewer can actually run.
