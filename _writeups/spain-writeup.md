@@ -1,12 +1,14 @@
 ---
 layout: writeup
 title: "Spain Writeup - Dockerlabs"
+description: "Binary exploitation, insecure deserialization, and reverse engineering on a hard Dockerlabs box."
 topics:
   - Security
   - CTF
   - Linux
 difficulty: intermediate
-featured: false
+featured: true
+homepage_rank: 3
 last_updated: 2025-12-27
 ---
 

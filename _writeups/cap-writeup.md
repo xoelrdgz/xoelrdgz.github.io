@@ -1,6 +1,7 @@
 ---
 layout: writeup
 title: "Cap Writeup - HTB"
+description: "IDOR to plaintext credentials, Linux capability privesc. Easy HTB box."
 topics:
   - Security
   - CTF

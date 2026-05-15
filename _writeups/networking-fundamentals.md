@@ -1,6 +1,7 @@
 ---
 layout: writeup
 title: "Networking Fundamentals: Core Concepts"
+description: "OSI model, TCP/IP stack, subnetting, routing, and DNS fundamentals."
 topics:
   - Networking
 difficulty: beginner

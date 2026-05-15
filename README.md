@@ -2,18 +2,18 @@
 
 **Computer Engineering Student · Cybersecurity**
 
-Building secure systems. Breaking insecure ones.
+Projects, writeups, and technical work in progress.
 
 ## About
 
 This repository contains the source code for my personal website at [xoelrdgz.github.io](https://xoelrdgz.github.io).
 
-I work at the intersection of software development and cybersecurity. My approach is grounded in the belief that to build resilient systems, you must understand how they fail. To defend effectively, you must think like an adversary.
+I am a computer engineering student building a portfolio around cybersecurity, backend systems, Linux, and technical research. The goal of this site is to document real work in progress: projects, writeups, and essays that reflect how I learn and where I am heading.
 
 ## Contents
 
-- **Projects**: Security tools, system implementations, and research
-- **Writeups**: Malware analysis, CTF walkthroughs, and offensive security case studies
+- **Projects**: Systems, tooling, automation, and security-oriented builds
+- **Writeups**: Malware analysis, CTF walkthroughs, and technical notes
 - **Blog**: Essays on technology and society
 
 ## Tech Stack
@@ -28,5 +28,4 @@ This site is built with Jekyll and hosted on GitHub Pages.
 
 ## License
 
-[MIT License](LICENSE)
-
+[GPL-3.0 License](LICENSE)

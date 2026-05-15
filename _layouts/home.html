@@ -2,314 +2,138 @@
 layout: default
 ---
 
-<section class="hero">
-    <div class="hero-content">
-        <h1>Xoel Rodríguez</h1>
-        <p class="hero-subtitle">Computer Engineering · Cybersecurity</p>
-        <p class="hero-description">
-            Building secure systems. Breaking insecure ones.
-        </p>
-        <div class="hero-links">
-            <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer"
-                class="hero-link" aria-label="GitHub Profile">
-                {% include icon.html name="github" %} GitHub
-            </a>
-            <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer"
-                class="hero-link" aria-label="LinkedIn Profile">
-                {% include icon.html name="linkedin" %} LinkedIn
-            </a>
-            <a href="mailto:{{ site.email }}" class="hero-link" aria-label="Send email">
-                {% include icon.html name="envelope" %} Email
-            </a>
+{% assign homepage_projects = site.projects | where_exp: "project", "project.homepage_rank != nil" | sort: "homepage_rank" %}
+{% assign homepage_writeups = site.writeups | where_exp: "writeup", "writeup.homepage_rank != nil" | sort: "homepage_rank" %}
+{% assign latest_post = site.posts | first %}
 
+<section class="home-hero">
+    <div class="home-hero-main">
+        <p class="hero-eyebrow reveal">Security Engineering</p>
+        <h1 class="display reveal">Xoel Rodríguez</h1>
+        <p class="hero-subtitle reveal">Computer engineering student specializing in <em>offensive</em> and <em>defensive</em> security.</p>
+        <div class="hero-actions reveal">
+            <a href="#contact" class="button-primary">Contact me</a>
+            <a href="{{ '/projects/' | relative_url }}" class="button-secondary">Review projects</a>
         </div>
     </div>
 </section>
 
-{% assign latest_project = site.projects | sort: "date" | reverse | first %}
-{% if latest_project %}
-<div class="current-project">
-    <span class="current-project-label">Currently working on</span>
-    <a href="{{ latest_project.url }}" class="current-project-link">
-        {{ latest_project.title }} {% include icon.html name="arrow-right" %}
-    </a>
-</div>
-{% endif %}
+<section id="selected-work" class="home-section home-section-lead">
+    <div class="section-header reveal">
+        <h2 class="section-title">Selected Projects</h2>
+        <a href="{{ '/projects/' | relative_url }}" class="section-link">Projects {% include icon.html name="arrow-right" %}</a>
+    </div>
 
-<nav class="home-nav" role="tablist" aria-label="Section navigation">
-    <button class="home-nav-item active" data-target="about" type="button" role="tab" aria-controls="about"
-        aria-selected="true">
-        About
-    </button>
-    <button class="home-nav-item" data-target="projects" type="button" role="tab" aria-controls="projects"
-        aria-selected="false">
-        Projects
-    </button>
-    <button class="home-nav-item" data-target="writeups" type="button" role="tab" aria-controls="writeups"
-        aria-selected="false">
-        Writeups
-    </button>
-    <button class="home-nav-item" data-target="blog" type="button" role="tab" aria-controls="blog"
-        aria-selected="false">
-        Blog
-    </button>
-    <button class="home-nav-item" data-target="contact" type="button" role="tab" aria-controls="contact"
-        aria-selected="false">
-        Contact
-    </button>
-</nav>
+    <ul class="work-list stagger-container">
+        {% for project in homepage_projects %}
+        <li class="work-item reveal">
+            <div class="work-item-top">
+                <a href="{{ project.url | relative_url }}" class="work-item-title" style="view-transition-name: vt-{{ project.slug }}">{{ project.title }}</a>
+                <span class="work-item-meta">{{ project.technologies | truncatewords: 4 }}</span>
+            </div>
+            <p class="work-item-desc"><span>{{ project.description | default: project.excerpt | strip_html | truncatewords: 20 }}</span></p>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
 
-<section id="about" class="home-section active" aria-labelledby="about-heading">
-    <h2 id="about-heading" class="sr-only">About Me</h2>
-    <div class="about-content">
-        <div class="about-intro">
-            <p>
-                It started with an old Acer laptop running Windows XP and a dust covered desktop with Windows Server
-                2003 at my parents' grocery distribution warehouse. They weren't fast, and they certainly weren't
-                powerful, but for me, it was an infinite puzzle. I spent my childhood trying to understand how it all
-                worked. That old hardware sparked a curiosity that never went away: I needed to know what was happening
-                behind the screen.
-            </p>
-            <p>
-                That drive led me to the University of Santiago de Compostela, where I've turned that tinkering into an
-                engineering discipline. Today, I operate at the intersection of software development and cybersecurity.
-                I realized early on that these aren't separate fields; to build resilient architecture, you have to
-                think like an adversary. To exploit a vulnerability, you have to understand the design decisions that
-                created it.
-            </p>
-            <p>
-                My work is grounded in a belief that technology carries weight. Beyond the technical challenge of code,
-                I am driven by the broader implications of the systems we build, advocating for privacy, open knowledge,
-                and the responsibility that comes with digital engineering. Because at the end of the day, everything we
-                create shapes the world we live in.
-            </p>
+<section class="home-section">
+    <div class="section-header reveal">
+        <h2 class="section-title">Selected Writeups</h2>
+        <a href="{{ '/writeups/' | relative_url }}" class="section-link">Writeups {% include icon.html name="arrow-right" %}</a>
+    </div>
+
+    <ul class="work-list stagger-container">
+        {% for writeup in homepage_writeups %}
+        <li class="work-item reveal">
+            <div class="work-item-top">
+                <a href="{{ writeup.url | relative_url }}" class="work-item-title" style="view-transition-name: vt-{{ writeup.slug }}">{{ writeup.title }}</a>
+                <span class="work-item-meta">{% if writeup.difficulty %}{{ writeup.difficulty }}{% endif %}</span>
+            </div>
+            <p class="work-item-desc"><span>{{ writeup.description | default: writeup.content | markdownify | strip_html | truncatewords: 20 }}</span></p>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+
+<section id="about" class="home-section">
+    <div class="section-header reveal">
+        <h2 class="section-title">About</h2>
+    </div>
+
+    <div class="about-prose reveal">
+        <p>
+            It started with old machines at my parents' grocery distribution warehouse: an Acer laptop running
+            Windows XP and a dusty desktop with Windows Server 2003. They were not powerful, but for me they were
+            an endless puzzle. I spent a lot of time trying to understand what was happening behind the screen,
+            and that curiosity never really went away.
+        </p>
+        <p>
+            That interest eventually evolved into a degree. Today I am studying computer engineering while building
+            projects around software and cybersecurity. I am still a student, and I do not try to hide that. What
+            this portfolio is meant to show is how I think, how I learn, and the kind of technical work I want to
+            keep growing into.
+        </p>
+    </div>
+
+    <div class="about-details">
+        <div class="about-block reveal">
+            <p class="about-block-label">Education</p>
+            <h3>B.S. Computer Engineering</h3>
+            <p>University of Santiago de Compostela. In progress.</p>
         </div>
 
-        <div class="about-block">
-            <h3>Education</h3>
-            <p><strong>Bachelor's Degree in Computer Engineering</strong></p>
-            <p>University of Santiago de Compostela, 2022 - Present</p>
-        </div>
-
-        <div class="about-block">
-            <h3>Certifications</h3>
-            <ul class="certifications-list">
-                <li>
-                    <span class="cert-name">Fortinet Certified Associate (FCA)</span>
-                    <span class="cert-issuer">Fortinet</span>
-                </li>
-                <li>
-                    <span class="cert-name">Blue Team Junior Analyst (BTJA)</span>
-                    <span class="cert-issuer">Security Blue Team</span>
-                </li>
-                <li>
-                    <span class="cert-name">Advanced Cybersecurity in Operational Technology Environments</span>
-                    <span class="cert-issuer">MainJobs / Aprendea</span>
-                </li>
-
+        <div class="about-block reveal">
+            <p class="about-block-label">Certifications</p>
+            <ul class="detail-list">
+                <li>Fortinet Certified Associate (FCA)</li>
+                <li>Blue Team Junior Analyst (BTJA)</li>
+                <li>Advanced Cybersecurity in OT Environments</li>
             </ul>
         </div>
 
-        <div class="skills-grid">
-            <div class="skill-category">
-                <h4>Languages</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">Java</span>
-                    <span class="skill-tag">Rust</span>
-                    <span class="skill-tag">Go</span>
-                    <span class="skill-tag">C/C++</span>
-                    <span class="skill-tag">Bash/Shell</span>
-                    <span class="skill-tag">SQL</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h4>Offensive</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">Network Reconnaissance</span>
-                    <span class="skill-tag">Web App Security</span>
-                    <span class="skill-tag">Malware Dev & Evasion</span>
-                    <span class="skill-tag">Privilege Escalation</span>
-                    <span class="skill-tag">C2 Architecture</span>
-                    <span class="skill-tag">Vulnerability Assessment</span>
-                    <span class="skill-tag">OSINT Investigations</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h4>Defensive</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">System Hardening (CIS)</span>
-                    <span class="skill-tag">Security Automation (IaC)</span>
-                    <span class="skill-tag">Compliance Auditing</span>
-                    <span class="skill-tag">Intrusion Detection</span>
-                    <span class="skill-tag">Log Analysis</span>
-                    <span class="skill-tag">Firewall Management</span>
-                    <span class="skill-tag">Access Control (MAC/DAC)</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h4>Infrastructure</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">Linux Administration</span>
-                    <span class="skill-tag">Containerization</span>
-                    <span class="skill-tag">Version Control (Git)</span>
-                    <span class="skill-tag">Virtualization</span>
-                    <span class="skill-tag">TCP/IP Networking</span>
-                </div>
-            </div>
+        <div class="about-block reveal">
+            <p class="about-block-label">Technical Focus</p>
+            <ul class="detail-list">
+                <li>Go, Rust, Python, Java, SQL, Bash, C/C++</li>
+                <li>Linux, Docker, Ansible, PostgreSQL, Git</li>
+                <li>Prometheus, Grafana, Streamlit, tfhe-rs</li>
+                <li>nftables, auditd, Lynis, AIDE, Fail2Ban</li>
+            </ul>
         </div>
     </div>
 </section>
 
-<section id="projects" class="home-section" aria-labelledby="projects-heading">
-    <div class="section-header">
-        <h2 id="projects-heading" class="section-title">Projects</h2>
-        <p class="section-subtitle">Selected work from recent years</p>
+{% if latest_post %}
+<section class="home-section">
+    <div class="section-header reveal">
+        <h2 class="section-title">Latest Post</h2>
+        <a href="{{ '/blog/' | relative_url }}" class="section-link">Blog {% include icon.html name="arrow-right" %}</a>
     </div>
 
-    <div class="projects-grid">
-        {% assign featured_projects = site.projects | where: "featured", true | sort: "date" | reverse %}
-        {% assign other_projects = site.projects | where_exp: "p", "p.featured != true" | sort: "date" | reverse %}
-        {% assign sorted_projects = featured_projects | concat: other_projects %}
-        {% for project in sorted_projects limit:3 %}
-        <article class="project-card">
-            <div class="project-card-header">
-                <span class="project-badge">PROJECT</span>
-                {% if project.featured %}<span class="featured-badge">{% include icon.html name="star" %}
-                    Featured</span>{% endif %}
-            </div>
-            <h3 class="project-title">
-                <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
-            </h3>
-            <p class="project-tech">{{ project.technologies }}</p>
-            <p class="project-excerpt">{{ project.excerpt | truncatewords: 15 }}</p>
-            <div class="project-tags">
-                {% for tag in project.tags limit: 3 %}
-                <a href="{{ '/projects/' | relative_url }}#{{ tag | downcase | replace: ' ', '-' }}" class="tag">{{ tag
-                    }}</a>
-                {% endfor %}
-            </div>
-            <div class="project-footer">
-                <a href="{{ project.url | relative_url }}" class="card-link primary">View Details</a>
-                {% if project.github_url == "Private Repository" %}
-                <span class="card-link disabled">{% include icon.html name="lock" %} Private</span>
-                {% else %}
-                <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="card-link">
-                    {% include icon.html name="github" %} Code
-                </a>
-                {% endif %}
-            </div>
-        </article>
-        {% endfor %}
-    </div>
-
-    <div class="view-more">
-        <a href="{{ '/projects/' | relative_url }}" class="view-more-link">
-            View all projects {% include icon.html name="arrow-right" %}
-        </a>
+    <div class="latest-post reveal">
+        <p class="latest-post-date">{{ latest_post.date | date: "%B %d, %Y" }}</p>
+        <h3><a href="{{ latest_post.url | relative_url }}">{{ latest_post.title }}</a></h3>
+        <p>{{ latest_post.description | default: latest_post.content | markdownify | strip_html | truncatewords: 38 }}</p>
     </div>
 </section>
+{% endif %}
 
-<section id="writeups" class="home-section" aria-labelledby="writeups-heading">
-    <div class="section-header">
-        <h2 id="writeups-heading" class="section-title">Writeups</h2>
-        <p class="section-subtitle">CTFs, malware analysis, and offensive security case studies</p>
+<section id="contact" class="home-section">
+    <div class="section-header reveal">
+        <h2 class="section-title">Contact</h2>
     </div>
 
-    <div class="guides-list">
-        {% assign featured_writeups = site.writeups | where: "featured", true | sort: "last_updated" | reverse %}
-        {% assign other_writeups = site.writeups | where_exp: "w", "w.featured != true" | sort: "last_updated" | reverse %}
-        {% assign sorted_writeups = featured_writeups | concat: other_writeups %}
-        {% for writeup in sorted_writeups limit:3 %}
-        <article class="guide-card">
-            <div class="guide-content">
-                <div class="guide-header-meta">
-                    {% if writeup.difficulty %}
-                    <span class="difficulty-badge {{ writeup.difficulty }}">{{ writeup.difficulty }}</span>
-                    {% endif %}
-                    {% if writeup.featured %}<span class="featured-badge">{% include icon.html name="star" %}
-                        Featured</span>{% endif %}
-                </div>
-                <h3 class="guide-title">
-                    <a href="{{ writeup.url | relative_url }}">{{ writeup.title }}</a>
-                </h3>
-                <p class="guide-excerpt">{{ writeup.excerpt | truncatewords: 15 }}</p>
-                <div class="guide-topics">
-                    {% for topic in writeup.topics %}
-                    <a href="{{ '/writeups/' | relative_url }}#{{ topic | downcase | replace: ' ', '-' }}"
-                        class="topic-link">{{ topic }}</a>
-                    {% unless forloop.last %}<span class="topic-sep">/</span>{% endunless %}
-                    {% endfor %}
-                </div>
-                <a href="{{ writeup.url | relative_url }}" class="guide-link">Read Writeup {% include icon.html
-                    name="arrow-right" %}</a>
-            </div>
-        </article>
-        {% endfor %}
-    </div>
-
-    <div class="view-more">
-        <a href="{{ '/writeups/' | relative_url }}" class="view-more-link">
-            View all writeups {% include icon.html name="arrow-right" %}
-        </a>
-    </div>
-</section>
-
-<section id="blog" class="home-section" aria-labelledby="blog-heading">
-    <div class="section-header">
-        <h2 id="blog-heading" class="section-title">Blog</h2>
-        <p class="section-subtitle">Thoughts on technology and society</p>
-    </div>
-
-    <div class="blog-list">
-        {% for post in site.posts limit:3 %}
-        {% assign words = post.content | number_of_words %}
-        {% assign read_time = words | divided_by: 200 | plus: 1 %}
-        <article class="blog-card">
-            <div class="blog-date">
-                <span class="blog-month">{{ post.date | date: "%b" }}</span>
-                <span class="blog-day">{{ post.date | date: "%d" }}</span>
-            </div>
-            <div class="blog-content">
-                <h3 class="blog-title">
-                    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-                </h3>
-                <p class="blog-excerpt">{{ post.content | markdownify | strip_html | truncatewords: 15 }}</p>
-                <div class="blog-footer">
-                    <span class="blog-read-time">{{ read_time }} min read</span>
-                    <a href="{{ post.url | relative_url }}" class="blog-link">Read Article {% include icon.html
-                        name="arrow-right" %}</a>
-                </div>
-            </div>
-        </article>
-        {% endfor %}
-    </div>
-
-    <div class="view-more">
-        <a href="{{ '/blog/' | relative_url }}" class="view-more-link">
-            View all articles {% include icon.html name="arrow-right" %}
-        </a>
-    </div>
-</section>
-
-<section id="contact" class="home-section" aria-labelledby="contact-heading">
-    <div class="section-header">
-        <h2 id="contact-heading" class="section-title">Contact</h2>
-        <p class="section-subtitle">Open to opportunities and collaboration</p>
-    </div>
-
-    <div class="contact-grid">
-        <a href="mailto:{{ site.email }}" class="contact-button">
+    <div class="contact-links reveal">
+        <a href="mailto:{{ site.email }}" class="contact-link">
             {% include icon.html name="envelope" %}
             <span>{{ site.email }}</span>
         </a>
-        <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer"
-            class="contact-button">
+        <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer" class="contact-link">
             {% include icon.html name="github" %}
             <span>github.com/{{ site.github_username }}</span>
         </a>
-        <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer"
-            class="contact-button">
+        <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer" class="contact-link">
             {% include icon.html name="linkedin" %}
             <span>linkedin.com/in/{{ site.linkedin_username }}</span>
         </a>

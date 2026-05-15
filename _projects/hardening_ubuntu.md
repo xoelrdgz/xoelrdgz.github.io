@@ -1,11 +1,13 @@
 ---
 layout: project
 title: "Ubuntu Server CIS Hardening"
+description: "Automated CIS Benchmark hardening with 30+ controls, Lynis auditing, and nftables firewall. Score: 62 → 84."
 excerpt: "A practical Ubuntu 24.04 hardening project with Bash scripts, an idempotent Ansible role, Lynis reporting, audit tooling, and nftables configuration."
 technologies: "Bash, Ansible, Lynis, auditd, AppArmor, AIDE, nftables, Fail2Ban, PAM"
 status: "Completed"
 featured: true
-tags:
+homepage_rank: 3
+tags: 
   - Security
   - Defensive
   - Linux

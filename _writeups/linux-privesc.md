@@ -1,6 +1,7 @@
 ---
 layout: writeup
 title: "Linux Privilege Escalation: Advanced Techniques"
+description: "Kernel exploits, SUID abuse, cron jobs, capabilities, and path hijacking techniques."
 topics:
   - Security
   - Offensive

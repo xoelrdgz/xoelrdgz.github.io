@@ -1,51 +1,54 @@
 ---
 layout: post
 title: "AI and the Illusion of Neutrality"
+description: "AI systems reflect their funders, data, labor arrangements, and state interests. Neutrality is a very useful fiction."
 date: 2025-12-27
 ---
 
 ## The Myth of the Objective Machine
 
-There is a persistent idea that AI is neutral. Objective. Free from the messiness of human prejudice. The implicit promise is that algorithms, unlike people, just crunch numbers and spit out the mathematically optimal answer. I find this deeply misleading, and a little dangerous. Every AI system is the product of human choices: what data goes in, what gets optimized for, what content gets flagged or removed, and whose money is paying for all of it. The question of who controls these systems is the same question as what they will become.
+People still talk about AI as if it arrives from nowhere, clean and detached from the social world around it. That fantasy survives because it is convenient. If a model is treated as neutral, the interests embedded in it can fade into the background. Then decisions made by firms, investors, contractors, and states start looking like properties of the machine itself.
 
-## The Geopolitics of AI Development
+From the first dataset onward, the system is already political. Someone decides what counts as useful data, what kinds of answers get rewarded, what topics trigger refusals, whose labor labels the training material, whose money underwrites the compute bill, and which markets matter enough to shape product behavior. That is governance by other means.
 
-Training large language models has quietly become a matter of national strategy. In the United States, companies like OpenAI, Google, and Meta have driven development, while their relationships with government have grown steadily less formal. When a major AI company's owner has a seat at the table with the incoming administration, the boundary between private enterprise and state apparatus starts to look like a technicality.
+## Geopolitics Is in the Stack
 
-France positioned Mistral partly as a sovereignty play, making explicit what most prefer to leave implicit: building your own model means not having to trust someone else's. China's approach with DeepSeek is even blunter about state alignment. What this fragmentation along national lines actually reveals is that there is no neutral AI. There never was. Every model reflects the priorities, red lines, and funding interests of whoever built it.
+The national dimension has become impossible to ignore. In the United States, OpenAI, Google, Anthropic, Meta, xAI, Microsoft, Amazon, and Nvidia sit inside a dense relationship with state power, defense interests, cloud infrastructure, and regulatory lobbying. In July 2025, [CNBC reported](https://www.cnbc.com/2025/07/14/anthropic-google-openai-xai-granted-up-to-200-million-from-dod.html) that the U.S. Department of Defense had granted contract awards of up to $200 million to Anthropic, Google, OpenAI, and xAI for AI work. In Europe, Mistral has been discussed openly in terms of sovereignty, which at least has the virtue of honesty. China makes the alignment between frontier AI and state priorities even harder to miss.
 
-## Bias as Feature
+That is why the familiar talk about "global AI" often feels evasive. Models are built in specific blocs, financed by specific institutions, and shaped by specific red lines. The companies involved may market themselves as innovation engines first and political actors second. Their products still carry the assumptions of the order that produced them.
 
-When a language model trains on internet text, it absorbs the biases encoded in that text. This is not a malfunction. The biases are structural, reflecting existing concentrations of power and historical inequalities. When human moderators apply content policies during training, their values get baked into the model's behavior. When topics get flagged as off-limits, the model learns to sidestep or distort those discussions in ways that serve someone's interests, even if that isn't the stated intention.
+## Bias Is Structural
 
-This happens at several levels at once. Training data skews toward dominant perspectives. Optimization objectives favor commercial viability. Reinforcement learning from human feedback encodes the preferences of annotators, many of them workers in Kenya or the Philippines hired through outsourcing firms, doing repetitive, often disturbing work for low wages. And safety measures end up protecting the powerful at least as often as they protect users. Cumulatively, these systems actively shape what gets said online: amplifying some voices, muffling others, normalizing assumptions that go unexamined precisely because they feel so natural.
+The standard public debate about bias often gets reduced to visible mistakes, a sexist output here, a racist output there, a chatbot saying something embarrassing enough to make headlines. Those incidents matter. They are symptoms of a deeper structure.
 
-## The Red Lines Question
+Models train on text, images, and behavioral traces generated inside unequal societies. They absorb the priorities and prejudices present in that material. Then another layer gets added through filtering, reinforcement learning, safety tuning, and product constraints. A workforce of underpaid annotators, often based in places like Kenya or the Philippines, ends up doing emotionally punishing moderation and evaluation work that wealthier firms prefer to keep distant from view. Their labor shapes the final system while the profits and strategic advantage accumulate elsewhere.
 
-Every AI system has things it won't touch. Topics it won't engage, positions it won't take. These restrictions are usually framed as safety measures, and some of them genuinely are. Nobody seriously objects to an AI refusing to help synthesize nerve agents. The problem is that the line between safety and censorship is blurry, and the people drawing it aren't accountable to you.
+So when a model consistently frames economic questions within narrow assumptions, softens criticism of concentrated power, or treats some ideological positions as common sense and others as extreme, the behavior fits the structure that produced it. A technology built inside existing hierarchies gets sold as though it stood outside them.
 
-When a chatbot declines to discuss certain political events, you're entitled to ask whether that's protection or suppression. When it consistently frames economic questions in a particular register, that's not neutrality, that's a choice someone made. The frustrating part is the opacity. Users don't receive a disclosure telling them which topics the system avoids or which perspectives it won't represent. They just get the outputs, shaped by constraints they can't see and had no part in setting.
+## Every Model Has Red Lines
 
-## The Environmental Cost of Redundancy
+All serious AI systems have boundaries. Some are entirely defensible. A chatbot helping users manufacture nerve agents would be a social failure dressed up as capability. The problem begins when companies present all restrictions under the same bland heading of safety, as if that settled every relevant question.
 
-There's an environmental dimension to all this that doesn't get nearly enough attention. Training a GPT-4-scale model requires electricity equivalent to roughly a thousand homes' annual usage and produces thousands of metric tons of carbon. That cost gets paid again every time a company or government decides they need their own model for competitive or strategic reasons.
+In practice, models refuse, soften, redirect, or reshape sensitive topics according to policy choices made behind closed doors. Users usually discover the boundaries indirectly through awkward evasions, selective silence, or suspiciously consistent framing. A tool that claims to be a neutral assistant while hiding its political and commercial constraints is asking for trust on credit.
 
-The result is tens of competing systems trained in parallel, each with a massive footprint. Data centers for AI consume enormous amounts of electricity, much of it still coal or gas, and they need substantial water for cooling. One estimate puts global AI water consumption on track to reach 6.6 billion cubic meters by 2027. The obvious question, whether shared infrastructure would be more rational than every actor duplicating the same compute at massive environmental cost, rarely enters the conversation. The current trajectory just treats those costs as someone else's problem.
+## The Environmental Bill Keeps Growing
 
-## Concentration and Dependency
+There is also a material cost that gets pushed out of frame because it complicates the triumphant story. Frontier training and deployment consume vast amounts of electricity, chips, land, and water. The [IEA's 2025 Energy and AI report](https://www.iea.org/reports/energy-and-ai/executive-summary) estimated that data centers used about 415 TWh in 2024, around 1.5 percent of global electricity consumption, and projected demand to more than double by 2030. That footprint is already large enough to matter, especially in local grids and water-stressed regions.
 
-The resource requirements for frontier AI effectively function as a market barrier, concentrating capability in a handful of actors. Only the largest companies and the wealthiest states can afford to train at the frontier; everyone else becomes a user of systems they don't control and can't audit.
+The redundancy makes it worse. Competing companies and states keep training overlapping systems because control over the model, the platform, and the downstream rents matters more to them than environmental rationality. Shared infrastructure would reduce duplication in some cases. It'd also reduce strategic control, so it remains a weak political option even when it makes material sense.
 
-Countries without domestic AI capability depend on foreign systems that may embed values or interests misaligned with their own populations. Smaller companies depend on providers who might be direct competitors, or who operate under political pressures they don't share. Individual users interact with systems whose biases they have no real way to identify. Open-source models offer some counterweight here, though even running them at scale requires significant infrastructure. The playing field is not level, and the actors with the most compute have the most influence over what gets built, what it values, and who it ultimately serves. This is not a new pattern. It is what usually happens when critical infrastructure concentrates.
+## Concentration Is the Business Model
 
-## Toward Accountability
+Frontier AI is expensive enough that it naturally concentrates. Compute, elite talent, proprietary datasets, cloud contracts, and access to advanced chips all function as barriers to entry. The result is a small set of firms and states shaping tools that millions of people will rely on from a position of minimal influence.
 
-Getting past the myth of neutral AI means treating these systems as what they actually are: artifacts of human decisions and power structures. That starts with demanding real transparency about training data, optimization objectives, and content policies. Users deserve to understand what assumptions are embedded in the tools they rely on.
+This has a class dimension as well as a geopolitical one. Wealthy institutions can build or buy advanced systems and set the terms of use. Smaller firms rent access. Universities and public services depend on vendors beyond full audit. Workers interact with AI in hiring, evaluation, customer service, and content moderation through systems chosen above their heads. Once again the people living under the system have less visibility into it than the people monetizing it.
 
-The standard next step is governance: regulation, oversight, accountability mechanisms. I am genuinely skeptical of how much traction that gets in practice. The companies developing frontier models have substantial resources to shape regulation, and they are already using them. The technical complexity involved makes meaningful oversight hard even for regulators who are trying. Jurisdiction-shopping is easy when international coordination is weak. And the people who understand these systems well enough to oversee them effectively often work for the companies being overseen.
+Open models matter here because they widen the field, though even they require serious infrastructure to train and deploy at scale. They are a counterweight, a partial opening. The broader pattern remains concentration, and concentration produces institutions with interests.
 
-I don't have a clean answer. These problems are considerably easier to name than to fix. What I'm fairly confident about is that the current trajectory concentrates power in ways that should worry anyone who cares about accountability, regardless of where they sit politically. A small number of companies and governments are making decisions that will shape the information environment for decades, with limited public input and limited oversight. Whether that's changeable, and how, I honestly don't know.
+## Accountability Has to Mean More Than PR
 
-## What Remains
+If we stop pretending neutrality exists, the next question is fairly obvious. Who gets to govern these systems, and in whose interest? Transparency about datasets, tuning goals, labor practices, energy use, and refusal policies would help. So would regulation with teeth. The dominant firms are already shaping the rules around themselves through lobbying, partnership, and technical gatekeeping.
 
-The choices being made right now will matter. Accepting the current distribution of power by default is itself a choice. Engaging is hard and might not work. It's still the only real alternative to letting these decisions be made entirely by the people who already have the most power over AI development.
+This is why the issue should be treated as one of power, branding aside. AI is becoming infrastructure for communication, work, administration, and knowledge production. Leaving that infrastructure to a small alliance of corporations and states while repeating that the outputs are neutral is a dangerous way to sleepwalk into dependency.
+
+The choices being made now will last. When the public has little meaningful leverage over the institutions building these systems, the systems reflect the priorities of those institutions. There is little mystery in that. The mystery is why anyone still expects otherwise.

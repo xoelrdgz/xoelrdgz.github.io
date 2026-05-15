@@ -1,59 +1,52 @@
 ---
 layout: post
 title: "Data as Leverage"
+description: "How data collection turns ordinary life into leverage for employers, platforms, brokers, and the state."
 date: 2025-09-12
 ---
 
-## The Hidden Cost of the Data Economy
+## Data Is a Way to Lean on People
 
-Every day, billions of people generate enormous amounts of data without thinking twice. A search query, a message, a purchase, location logged almost by accident when an app opens. It all accumulates. And that digital trail, analyzed at industrial scale, has become one of the most valuable resources in the modern economy. Most people have only a vague idea of what gets collected, what it's used for, and what it actually means that a handful of companies know this much about this many people.
+Most people know, in a vague and tired way, that their data is being collected. The scale is harder to feel. A map app logs location, a supermarket app records shopping habits, a smartwatch tracks sleep and heart rate, an ad broker buys pieces from the lot and resells them into another system. By the time those streams meet, the result is far more intimate than the polite phrase "personalized services" suggests.
 
-## The Scale of Collection
+The clearest recent cases are almost too plain. In 2024 and 2025, the [FTC went after data brokers](https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-finalizes-order-banning-mobilewalla-selling-sensitive-location-data) for selling or mishandling sensitive location data tied to clinics, places of worship, labor union offices, military sites, and political gatherings. That is the real shape of the market. It watches populations closely enough to predict, sort, and steer them, then finds buyers with money or authority.
 
-What gets collected today goes far beyond basic demographics. We're talking about something close to a complete mirror of a person's life: who they talk to and how often, where they go throughout the day, what they buy, what they read, how long they spend on any given thing. Heart rate. Sleep patterns. Voice. In some cases, gait.
+## Data Means Power
 
-Individually, most of this feels harmless. Aggregated, it tells an extraordinarily detailed story. Systems exist today that can infer someone's mood, political leanings, or financial situation before that person has consciously articulated any of those things. It's a portrait that sometimes knows the individual better than the individual knows themselves.
+The asymmetry is the first thing worth naming. On one side there are firms with large engineering teams, warehouses of historical data, and models tuned for years against human behavior. On the other side there is the individual user, clicking through banners designed to exhaust them and "consenting" to policies that would take half an evening to read properly.
 
-## The Power Asymmetry
+That relationship is unequal in a very old way. The firm gets knowledge, the user gets opacity. The firm learns routines, likely income, habits, fears, risk profile, the moments when a person is easiest to influence. The person being profiled gets a settings page, a privacy notice, and maybe a button hidden behind three menus. Call that what it is: leverage.
 
-The relationship between people and the companies collecting their data is structurally lopsided. On one side: teams of data scientists, massive infrastructure, models refined over years. On the other: a cookie banner and a privacy policy that runs to forty pages and that nobody reads.
+The power reaches far past advertising. Data can shape eligibility for loans, insurance, housing, hiring, and policing. It can identify a worker likely to organize, a customer likely to overpay, a neighborhood worth squeezing, a user vulnerable to political manipulation. The official language stays neutral and technical. The material effect is simple: people with money and infrastructure see further into the lives of people with less of both.
 
-This asymmetry matters because data is leverage. Whoever holds it can predict preferences with disconcerting accuracy, craft messages designed to influence purchasing decisions or political opinions, and in some contexts make automated decisions about access to credit, employment, or services. When one party knows the other this well, the capacity for manipulation exists even when it isn't being exercised deliberately. That alone changes the dynamic.
+## Surveillance Changes Behavior
 
-## Beyond Individual Harm
+Privacy debates often shrink the issue to the breach, the leak, the stolen password. Those harms are real. Continuous monitoring changes how people live long before a database spills onto the internet.
 
-It's tempting to frame this as a problem of individual incidents: the breach that exposes personal records, the identity theft. The risks are systemic. Understanding how populations respond to certain kinds of messages makes it possible to run sophisticated influence campaigns that corrode public debate. No conspiracy required. Optimization is enough.
+When people know they are being watched, they adjust. Workers slow down in some ways and overperform in others. Citizens self-censor. Teenagers learn early that platforms remember everything. Communities with a history of being targeted by police or immigration systems feel this more sharply because hostile uses of collected data are already part of their political memory.
 
-There's another effect that gets less attention. Surveillance changes behavior. When people know or suspect they're being watched, they self-censor. That flattens the diversity of opinion and reduces the willingness to experiment or dissent. At a collective level, that's not trivial. And the compounding advantages that flow to whoever controls these data streams create winner-take-all dynamics that entrench the same actors year after year.
+This is where the old "privacy is for the guilty" line falls apart. It treats privacy as a private stash of secrets, while privacy is closer to the space a person needs for ordinary life away from constant inspection. People hide parts of themselves because context matters. What you tell a doctor, a friend, a lover, a union rep, or a lawyer belongs in that relationship. Employers, insurers, landlords, platforms, and the state keep trying to collapse those boundaries because collapsed boundaries are profitable and useful.
 
-## The "Nothing to Hide" Fallacy
+The slogan also assumes power stays where it is. History says otherwise. Data collected under one political climate can become a weapon in another, and usually against the same people who were already easiest to target. Records built for convenience, optimization, fraud prevention, or public order have a way of becoming tools of repression once the balance shifts. People who feel safe with exposure are often speaking from a position the system has treated gently so far. That safety can disappear fast.
 
-"I have nothing to hide" is probably the most common argument in this space, and the easiest to take apart. Privacy doesn't work like a secret you're keeping. It works like context. The same information can be completely appropriate in one setting and genuinely harmful in another. What you share with a doctor, a close friend, or a partner is not information that should be automatically accessible to an employer or an insurer.
+## Regulation Helps, Then Hits the Wall
 
-There's something else the argument misses. Data that seems harmless today can become dangerous under different political or social conditions. History offers plenty of examples. Privacy protects people from shifts in power that haven't happened yet. Giving it up because the present feels stable is a bet that the future will always look the same.
+[GDPR](https://eur-lex.europa.eu/eli/reg/2016/679) and the [CCPA](https://oag.ca.gov/privacy/ccpa) did some real good. They created rights, forced disclosures, and in a few cases drew blood. Tech companies complained for a reason. The limits are easy to see.
 
-## Regulation and Its Limits
+Enforcement agencies are routinely outmatched by the firms they are supposed to supervise. Consent frameworks still rely on fatigue and dark patterns. Large companies can absorb fines, stall cases, restructure operations, or simply treat compliance as a cost of doing business. By the time regulators move, the harmful practice has often become normal enough that millions are already trapped inside it.
 
-Europe's GDPR and California's CCPA are genuine steps forward. They've created real rights and imposed fines that have, in certain cases, actually stung. That deserves acknowledgment. But regulation has clear structural limits.
+The market rewards the extraction it claims to discipline. Companies built on surveillance keep extracting because the money is there. A few privacy-respecting services survive, mostly in niches. The dominant firms keep their scale because profitability carries more weight in boardrooms than any abstract commitment to autonomy.
 
-Enforcement agencies typically operate with resources nowhere near the scale of the problem they're overseeing. The consent model we have, with its endless banners and multi-page policies, doesn't produce real consent. It produces fatigue and reflexive clicking. Companies with global operations have room to structure themselves in ways that reduce regulatory exposure. And the most telling problem is timing: by the time a regulator manages to act on a specific practice, that practice has usually been entrenched for years.
+## Technical Defenses Matter, Within Limits
 
-## Technical Approaches
+There are technical ways to reduce the damage. End-to-end encryption blocks providers from reading message content. Data minimization cuts down the amount of information available to abuse later. Differential privacy and related techniques can support aggregate analysis while reducing direct exposure for individuals. These tools matter most when they are built into systems from the start, before a scandal forces a decorative patch.
 
-Technology created a large part of this problem and can help contain it, though nobody should mistake that for a complete solution. Techniques like differential privacy and homomorphic encryption make it possible to draw useful conclusions from datasets without exposing individual information. Data minimization, collecting only what's strictly necessary, reduces the attack surface. End-to-end encryption, which platforms like Signal have been doing for years, means that even the service provider can't access the content of communications.
+Tools alone leave the underlying question in place. A company can encrypt one layer of a service while harvesting metadata everywhere else. A government can praise privacy while pushing mandatory identification through another channel. Technical measures open space for resistance. The conflict remains over who gets to collect, keep, and profit from the traces of ordinary life.
 
-These approaches expand what's technically possible. Decentralized systems that keep data under user control point toward a different model entirely. None of them solve the problem on their own, but they shift what's achievable and, over time, what gets considered acceptable.
+## What Kind of Order This Produces
 
-## Individual and Collective Action
+The direction of travel is hard to miss. More sectors want data, more actors can process it, and the institutions that claim a right to collect it keep broadening their justifications. Convenience, safety, personalization, fraud prevention, productivity. The vocabulary changes with the industry. The structure stays familiar. Information flows upward. Control follows it.
 
-The problem is structural, and the response has to be too. Individual actions still matter. Reducing your digital footprint, using encrypted messaging, choosing tools with better privacy practices. The catch is that these options require a level of technical knowledge and a willingness to trade convenience that puts them out of reach for most people.
+This is why I see surveillance as a class issue before anything else. It is a struggle over whether people get to move through the world as people, or as assets constantly translated for somebody else's balance sheet. Firms that dominate the data economy build durable advantages out of continuous observation, and those advantages help reproduce class power because the people being observed rarely get any say over the terms.
 
-Some argue the market will eventually reward companies that handle user data responsibly. I'm skeptical of that. The economic incentives behind surveillance remain powerful, and companies built on data extraction aren't going to change their model voluntarily. The ones that prioritize privacy tend to stay in niches, without the resources that accumulate on the side financed by behavioral advertising. Regulatory pressure has achieved more than market forces, and even that has moved slowly and unevenly.
-
-## Where This Leaves Us
-
-Data protection is, at its core, a question about what kind of society we want to live in. There's a real choice between a world where algorithmic prediction gradually erodes human autonomy and one where technology is designed around personal dignity. That's a political and cultural argument, not just a legal one.
-
-Changing the trajectory isn't easy. The incentives sustaining the surveillance system are robust, and the people who benefit from it have considerable resources to defend it. Those working for privacy are outfunded and outgunned. Regulatory capture is a genuine risk.
-
-The trajectory isn't fixed, though. The GDPR, for all its limitations, demonstrated that regulation can impose real costs on those who ignore it. End-to-end encryption has spread far enough that certain forms of surveillance are now genuinely harder to carry out. Public awareness has grown. These are modest advances against significant headwinds, but they suggest that sustained pressure can shift things. The question is whether that pressure can be maintained.
+There is a way out, and it sounds less tidy than the usual privacy advice. Encryption became mainstream because people built and defended it. Regulators have forced changes before. Workers have pushed back against monitoring, and that fight is growing as bossware spreads into ordinary office life. [The Guardian reported in September 2025](https://www.theguardian.com/world/2025/sep/14/uk-firms-bossware-monitor-workers-activity) that a third of UK firms were using tools to monitor worker activity, including email, browsing, and screens. That is where the argument has to go: collective pressure, legal limits with teeth, procurement rules, union demands, and design choices that make extraction harder. Careful personal habits help at the edges. Organized power changes the cost of doing business.

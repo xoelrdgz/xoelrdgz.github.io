@@ -1,12 +1,14 @@
 ---
 layout: writeup
 title: "DoubleFlow Writeup - Dockerlabs"
+description: "Two buffer overflow exploits and hash cracking on a hard Dockerlabs machine."
 topics:
   - Security
   - CTF
   - Linux
 difficulty: advanced
 featured: true
+homepage_rank: 2
 last_updated: 2026-01-01
 ---
 

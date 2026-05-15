@@ -5,63 +5,102 @@ layout: default
 {% assign words = content | number_of_words %}
 {% assign read_time = words | divided_by: 200 | plus: 1 %}
 
-<article>
-    <div class="back-link">
-        <a href="{{ '/writeups/' | relative_url }}">{% include icon.html name="arrow-left" %} Back to
-            writeups</a>
+{% assign featured_writeups = site.writeups | where: "featured", true | sort: "last_updated" | reverse %}
+{% assign other_writeups = site.writeups | where_exp: "w", "w.featured != true" | sort: "last_updated" | reverse %}
+{% assign writeups = featured_writeups | concat: other_writeups %}
+{% assign current_index = nil %}
+{% for w in writeups %}
+  {% if w.url == page.url %}
+    {% assign current_index = forloop.index0 %}
+  {% endif %}
+{% endfor %}
+
+<article class="article-layout">
+    <div class="article-top-bar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xl);">
+        <div class="back-link" style="margin-bottom: 0;">
+            <a href="{{ '/writeups/' | relative_url }}">{% include icon.html name="arrow-left" %} Writeups</a>
+        </div>
+        
+        {% if current_index != nil %}
+        <div class="article-prev-next-mini" style="font-size: 0.85rem; font-family: var(--font-mono); display: flex; gap: 1rem;">
+            {% if current_index > 0 %}
+                {% assign prev_index = current_index | minus: 1 %}
+                {% assign prev_writeup = writeups[prev_index] %}
+                <a href="{{ prev_writeup.url | relative_url }}" class="text-link subtle">← Prev</a>
+            {% endif %}
+            
+            {% assign next_index = current_index | plus: 1 %}
+            {% if next_index < writeups.size %}
+                {% assign next_writeup = writeups[next_index] %}
+                <a href="{{ next_writeup.url | relative_url }}" class="text-link subtle">Next →</a>
+            {% endif %}
+        </div>
+        {% endif %}
     </div>
 
-    <header class="page-header">
+    <header class="page-header article-header">
+        <p class="section-eyebrow">Writeup</p>
         <div class="page-header-meta">
-            {% if page.difficulty %}
-            <span class="difficulty-badge {{ page.difficulty }}">{{ page.difficulty }}</span>
-            {% endif %}
-            {% if page.featured %}<span class="featured-badge">{% include icon.html name="star" %}
-                Featured</span>{% endif %}
+            {% if page.difficulty %}<span class="meta-chip">{{ page.difficulty }}</span>{% endif %}
         </div>
-        <h1>{{ page.title }}</h1>
+        <h1 style="view-transition-name: vt-{{ page.slug }}">{{ page.title }}</h1>
         <p class="meta">
-            {% if page.last_updated %}Last updated: {{ page.last_updated | date: "%B %d, %Y" }} · {% endif %}{{
-            read_time }} min read
+            {% if page.last_updated %}Updated {{ page.last_updated | date: "%B %d, %Y" }}<span class="meta-separator">/</span>{% endif %}
+            {{ read_time }} min read
         </p>
+
+        <dl class="article-meta-row">
+            {% if page.difficulty %}
+            <div>
+                <dt>Difficulty</dt>
+                <dd>{{ page.difficulty }}</dd>
+            </div>
+            {% endif %}
+            {% if page.last_updated %}
+            <div>
+                <dt>Updated</dt>
+                <dd>{{ page.last_updated | date: "%B %Y" }}</dd>
+            </div>
+            {% endif %}
+            {% if page.topics %}
+            <div>
+                <dt>Topics</dt>
+                <dd>{{ page.topics | join: ", " }}</dd>
+            </div>
+            {% endif %}
+        </dl>
     </header>
 
-    <nav class="toc" aria-label="Table of contents">
-        <p class="toc-title">Contents</p>
-    </nav>
+    <details class="article-toc-toggle" {% if read_time > 15 %}open{% endif %}>
+        <summary>Contents</summary>
+        <nav class="toc" aria-label="Table of contents"></nav>
+    </details>
 
-    <div class="guide-content">
+    <div class="guide-content article-content">
         {{ content }}
     </div>
 
-    {% assign featured_writeups = site.writeups | where: "featured", true | sort: "last_updated" | reverse %}
-    {% assign non_featured_writeups = site.writeups | where_exp: "w", "w.featured != true" | sort: "last_updated" | reverse %}
-    {% assign writeups = featured_writeups | concat: non_featured_writeups %}
-    {% assign current_index = nil %}
-    {% for w in writeups %}
-    {% if w.url == page.url %}
-    {% assign current_index = forloop.index0 %}
-    {% endif %}
-    {% endfor %}
 
-    {% if current_index %}
+
+    {% if current_index != nil %}
     <nav class="article-nav" aria-label="Writeup navigation">
         {% if current_index > 0 %}
         {% assign prev_index = current_index | minus: 1 %}
         {% assign prev_writeup = writeups[prev_index] %}
         <a href="{{ prev_writeup.url | relative_url }}" class="article-nav-link prev">
-            <span class="article-nav-label">← Previous</span>
+            <span class="article-nav-label">Previous</span>
             <span class="article-nav-title">{{ prev_writeup.title }}</span>
         </a>
         {% endif %}
 
         {% assign next_index = current_index | plus: 1 %}
-        {% if next_index < writeups.size %} {% assign next_writeup=writeups[next_index] %} <a
-            href="{{ next_writeup.url | relative_url }}" class="article-nav-link next">
-            <span class="article-nav-label">Next →</span>
+        {% if next_index < writeups.size %}
+        {% assign next_writeup = writeups[next_index] %}
+        <a href="{{ next_writeup.url | relative_url }}" class="article-nav-link next">
+            <span class="article-nav-label">Next</span>
             <span class="article-nav-title">{{ next_writeup.title }}</span>
-            </a>
-            {% endif %}
+        </a>
+        {% endif %}
     </nav>
     {% endif %}
 </article>

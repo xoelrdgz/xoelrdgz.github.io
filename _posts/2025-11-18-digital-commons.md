@@ -1,63 +1,56 @@
 ---
 layout: post
 title: "Knowledge Scarcity Is a Choice"
+description: "Open-source infrastructure, digital public goods, and alternatives to platform monopolies."
 date: 2025-11-18
 ---
 
-## The Paradox of Digital Knowledge
+## Scarcity After Copying Became Cheap
 
-Human progress has always depended on shared knowledge. Every breakthrough in science, every cultural shift, every technology that changed daily life was built on what someone else had already figured out. So there is something genuinely strange about the moment we are in. The cost of sharing information is now effectively zero. Sending a research paper to a million people costs the same as sending it to one. And yet access to knowledge has grown more restricted, more fragmented, more conditional. Paywalls, proprietary licenses, DRM: we have rebuilt scarcity in a medium where it no longer exists naturally.
+The cost of copying knowledge has collapsed. A paper, a song, a piece of software, a textbook, a scanned archive, all of it can move across the world for almost nothing. In technical terms this opened the door to abundance. In political terms, owners rebuilt scarcity on top of systems that had outgrown it. Paywalls hardened, copyright terms stretched, DRM spread, and whole sectors learned how to charge rent on access.
 
-## The Economics of Information
+That choice tells you a lot about the society we live in. When abundance appears, the people who own distribution channels start looking for a meter to put on it. Information is especially revealing because the old excuse about material limits collapses quickly. If I give you an apple, I lose the apple. If I share a paper or a program, I still have it. The remaining barriers are legal, institutional, and commercial. Somebody built them because somebody gets paid.
 
-Thomas Jefferson got at something important here. When you share a flame, your candle does not go out. When you share an idea, you still have it. Traditional economics is built around the reality of scarcity: if I give you an apple, I am left without one. That logic works fine for apples. It breaks down entirely for information.
+## Free Software Made the Problem Obvious
 
-Digital technology has pushed this to its logical extreme. Copying a book, a dataset, or a piece of software costs almost nothing. The infrastructure to give every person on Earth access to humanity's accumulated knowledge already exists. We have simply chosen not to use it that way. Instead, we have layered elaborate mechanisms on top of it: subscription tiers, access fees, artificial restrictions that reimpose the economics of physical objects onto something that has no physical constraints.
+The free software movement was often mocked as idealistic, and its central insight was practical from the beginning. Dependence on software closed to inspection, modification, and sharing means living under someone else's terms. Richard Stallman's printer story has been repeated so often that people forget how concrete it was. A tool broke. The user was blocked from fixing it because control sat elsewhere.
 
-## The Case for Free Software
+Anyone who has worked long enough with both open and closed systems knows how material that difference feels. With proprietary software, you wait. You file a ticket, hope the vendor agrees the issue matters, and accept whatever timeline suits them. With free software, there is at least a route, sometimes through your own hands and often through a community, to understanding the failure and changing it. Linux, Apache, PostgreSQL, Firefox, and a great deal of internet infrastructure prove this every day. Openness is a way of distributing power more broadly.
 
-Richard Stallman launched the free software movement in the 1980s out of a concrete frustration: he could not fix a printer because the source code was unavailable. The four freedoms the movement codified, running software for any purpose, studying and modifying it, redistributing it, sharing modified versions, were responses to a specific power imbalance. Users had tools they depended on but could not fully understand or control.
+## Academic Publishing Is a Scandal We Learned to Call Normal
 
-I have worked with both proprietary and open systems long enough to feel this asymmetry directly. When software you depend on behaves in unexpected ways and you have no access to the source, you are stuck. You file a support ticket and wait. With free software, you or someone in the community can look, and often fix it. The difference is not theoretical. As software mediates more and more of daily life, from communications to finance to healthcare, the question of who controls it becomes harder to treat as an abstraction. Linux, Apache, Firefox: these are evidence, not just arguments.
+Academic publishing may be the clearest case of organized enclosure in plain sight. Researchers, often funded by public money, produce the work. Peer reviewers and editors contribute large amounts of unpaid or barely paid labor. Then the finished articles are sold back to universities at prices that make perfect sense only inside a rentier business model.
 
-## Academic Publishing and the Knowledge Barrier
+The consequences are entirely predictable. Researchers at wealthy institutions can read what they need. Everyone else gets delays, patchy access, or a dead end at the paywall. Independent scholars, students outside elite universities, and researchers in poorer countries lose first. The firms collecting the profits portray themselves as custodians of quality while relying on intellectual labor they barely fund. It is a fine business if your goal is to sit between knowledge and the people who need it.
 
-Academic publishing might be the clearest case of how a system can persist long after the logic that built it has dissolved. Researchers, usually funded by public money, produce findings. They submit them to journals, often doing the editorial and peer review work themselves, unpaid. The journals publish the articles and then charge universities, frequently the same institutions that funded the research, for access. A single article can cost more than thirty dollars. Annual institutional subscriptions regularly run into millions.
+Preprint servers such as [arXiv](https://arxiv.org/) and [bioRxiv](https://www.biorxiv.org/) have shown another way is possible. Funders have started pushing open access mandates more aggressively too. Those gains matter. The wider structure remains ugly. Elsevier and its peers arrived at huge profit margins through a system where publicly supported knowledge becomes privately tolled access. Public interest looks noble in a policy memo. Margin protection wins the meeting.
 
-The consequences are not evenly distributed. Researchers at well-funded institutions can access whatever they need. Those at smaller universities, in developing countries, or working independently often cannot reach basic literature in their own fields. Publishers have positioned themselves as essential intermediaries between authors who want to be read and readers who want to learn, while doing relatively little of the intellectual work. Preprint servers like arXiv have started to crack this open, but they are the exception. The default is still restriction, and that default has real costs.
+## Copyright Drifted Far From Its Original Bargain
 
-## Cultural Works and the Public Domain
+Copyright was once sold as a limited bargain. Society would grant creators a temporary monopoly, then the work would pass into the public domain where others could build on it. Over time the "temporary" part kept expanding under pressure from concentrated industries that wanted longer control over existing catalogues.
 
-The original logic of copyright was a trade-off: a limited monopoly in exchange for eventual public access. In the United States, the initial term was fourteen years, renewable once. That ceiling has been raised so many times that it now extends to seventy years past the author's death, longer for corporate works. Each extension has been driven by concentrated interests seeking to hold onto existing assets. There is no evidence that longer terms produce more or better creative work; the research on this is fairly consistent.
+The result is a cultural landscape where reuse becomes riskier, archives become harder to open, and older works remain fenced off long after any plausible incentive argument has expired. Disney drew heavily on public domain material when it was climbing. Shakespeare borrowed plots. Hip-hop grew through sampling and transformation. Creation has always fed on available cultural matter. When you shrink the commons, you shrink that space too, especially for artists and institutions with shallow legal budgets.
 
-What has been lost is harder to measure. Disney built much of its early catalog on public domain stories: Cinderella, Snow White, Pinocchio. Shakespeare adapted plots from earlier writers. Hip-hop developed partly through sampling. Creation feeds on what already exists. When the available material is locked down, the space for new work contracts. The public domain has been essentially frozen since the 1970s, and that is not a small thing.
+This matters because the burden falls unevenly. Large rights holders can litigate, license, and warehouse material. Smaller creators, educators, local archives, and public institutions get the friction. They are the ones told to navigate a legal maze if they want to preserve, remix, or teach from works that have often disappeared from commercial availability.
 
-## Digital Libraries and Preservation
+## Preservation Keeps Running Into the Business Model
 
-The Internet Archive is one of the stranger institutions of our era: a nonprofit in San Francisco that has taken seriously the job of preserving the web, lending digital books, and archiving broadcast media, operating under near-constant legal pressure for doing so. That a project as evidently valuable as this spends so much energy fending off lawsuits reflects something broken in how we have decided to structure knowledge access.
+The [Internet Archive](https://archive.org/) is useful partly because it treats preservation as a public obligation, a civic duty more than a niche commercial opportunity. That should make it uncontroversial. The actual legal environment says otherwise. In September 2024, the Second Circuit upheld a ruling against the Archive's controlled digital lending program, and [AP later reported](https://apnews.com/article/e26a88496202b396015c555dca429b9b) that the Archive ended that legal fight and accepted a permanent injunction. The message to libraries was blunt: physical ownership gives you shrinking power once access moves through digital licensing.
 
-Wikipedia, meanwhile, has become one of the most-visited sites in the world through volunteer labor and open licensing, proving that a different model is viable at scale. Yet vast amounts of knowledge remain beyond what Wikipedia can reach: proprietary databases, out-of-print books whose rights holders cannot be found, academic papers locked behind journal paywalls. Orphan works are a particularly bleak category. These are materials no one is actively selling, whose rights holders are unknown or unreachable, sitting in legal limbo while they deteriorate or remain inaccessible. The law has not caught up with the problem.
+The same pattern appears elsewhere. [Wikipedia](https://en.wikipedia.org/), built through volunteer labor and open licensing, became one of the most used reference works on Earth while charging a subscription fee of zero. Orphan works sit in limbo because the rights holder can be impossible to identify and the law offers little room to make those materials safely available. Vast quantities of out-of-print culture remain effectively locked away even after commercial sale has vanished. The technical problem is often trivial. The ownership structure is what blocks access.
 
-## The Practical Benefits of Openness
+## Openness Works in Practice
 
-The ethical case for open knowledge gets made often enough. The practical case deserves equal attention. Open systems attract scrutiny, and scrutiny tends to catch problems. The security community has debated "security through obscurity" for decades, and the consensus is clear: more reviewers find more bugs. Open standards also allow diverse implementations, which creates resilience. The internet runs on open protocols that anyone can implement, and that openness is why innovation on top of it has been so explosive.
+The case for openness is ethical, and for me that'd already be enough. It is practical as well. Open standards let different systems interoperate. Open code attracts scrutiny and repair. Open archives make preservation less fragile. Open licensing allows knowledge to compound across shared ground.
 
-Proprietary platforms do rise, sometimes dramatically. They also fall, and when they do, they take user data and accumulated content with them. Open knowledge creates dynamics where contributions compound: someone builds on your work, someone builds on theirs, and the whole ecosystem grows. Restriction short-circuits that compounding.
+Closed systems can be profitable for a while. They can even look efficient. Then a company folds, abandons a product line, changes terms, or decides a region has stopped producing enough revenue, and years of accumulated content become inaccessible because users had rented the tools and the files all along. Openness spreads risk and spreads capacity. It gives society multiple points of repair.
 
-## A Path Forward
+## What Is Actually Being Defended
 
-The honest version of this is: change is possible but the obstacles are real. Copyright extension keeps passing because the industries that benefit from it are organized, funded, and focused, while the public interest in a healthy domain is diffuse and hard to mobilize around. Academic publishers have profit margins that rival the most successful technology companies. They did not build those margins by accident, and they will not surrender them because someone makes a principled argument.
+The technical ability to give humanity far broader access to knowledge already exists. This is present infrastructure, sitting right in front of us. What stands in the way is a set of institutions that make money from restricted access and a legal framework shaped heavily by those same interests.
 
-For software, contributing to open source projects matters at the margin, though many engineers have little say over what tools their employers choose. Open source projects often struggle to fund basic maintenance while proprietary alternatives attract significant investment. The pattern is familiar. Linux and Firefox are genuine successes, and a lot of critical infrastructure is still closed.
+This is why appeals to patient gradualism feel thin. Individual choices help at the margins. Contributing to open source, using open formats, supporting archives, publishing preprints, pushing for public access mandates, all of that matters. The larger contest is over power. Who gets to own the channels through which knowledge moves, and who gets to decide whether access is a right, a public good, or just another revenue stream.
 
-In academic publishing, mandates from funders have moved the needle. When agencies like the NIH require open access as a condition of funding, journals adapt because they have to. That is a mechanism that works. On copyright reform, the picture is less encouraging. Legislative efforts have mostly failed, fair use is a defense that requires money to assert, and the public domain remains stuck.
+We already know open models work because we use them every day. Large parts of the internet run on them. Science circulates faster where preprints and public repositories exist. Wikipedia outperformed a lot of expensive, closed systems by trusting cooperation more than enclosure. The obstacle is profitability for people with lobbyists, lawyers, and long-standing control over institutions.
 
-I do not write this expecting structural change to follow from individual choices alone. It requires sustained pressure at the political level, which is genuinely hard to organize around issues that feel abstract to most people until they personally hit a paywall at the wrong moment.
-
-## Conclusion
-
-The technical capacity to give everyone access to humanity's accumulated knowledge is not a future possibility. It exists now. The marginal cost is negligible. What stands between that capacity and actual access is a set of political and economic choices, made by identifiable actors serving identifiable interests.
-
-The trajectory over the past few decades has been toward more restriction. Copyright terms have lengthened, academic publishing has consolidated, and DRM has become standard. The open movements have had real wins, but they have not reversed the overall direction. A student in a developing country still cannot access the same materials as one at a wealthy institution, and I see no mechanism that will close that gap soon.
-
-What I keep coming back to is that this is contingent. Nothing about the current arrangement is written into the nature of things. Open source software runs a substantial portion of the internet. Preprints have changed how findings circulate in physics, economics, and biology. Wikipedia, funded by donations and built on volunteer labor, is one of the most-used reference sources in the world. These exist, they work, and they demonstrate that openness is not naive. The question is whether the conditions that enable them can be extended, and that is a political question as much as a technical one.
+Knowledge scarcity is a choice. The people making it are easy to identify.

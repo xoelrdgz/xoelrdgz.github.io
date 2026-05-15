@@ -1,15 +1,18 @@
 ---
 layout: project
 title: "Pulsecure"
-excerpt: "A local proof of concept for privacy-preserving cardiovascular screening using Rust, tfhe-rs, a signed ML model, and a React web interface."
-technologies: "Rust, Axum, tfhe-rs, React, Vite, SQLite, Python, Ed25519"
+description: "Privacy-preserving cardiovascular risk platform over encrypted patient features using tfhe-rs and Rust."
+excerpt: "A privacy-preserving cardiovascular screening platform with a Rust/Axum API, React UI, signed ML model, and FHE-compatible inference."
+technologies: "Rust, Axum, React, TypeScript, tfhe-rs, Python, SQLite, Argon2id, AES-256-GCM, Ed25519"
 status: "Completed"
 featured: true
+homepage_rank: 1
 tags:
   - Security
   - Rust
   - Machine Learning
   - Cryptography
+  - Web
 github_url: "https://github.com/xoelrdgz/pulsecure"
 date: 2026-01-08
 ---

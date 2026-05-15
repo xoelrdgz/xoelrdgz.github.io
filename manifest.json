@@ -1,11 +1,11 @@
 {
-  "name": "Xoel Rodriguez",
+  "name": "Xoel Rodríguez",
   "short_name": "XR",
-  "description": "Computer Engineering student portfolio - Projects, Guides & Blog",
+  "description": "Cybersecurity portfolio - projects, writeups, and blog",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f0f0f",
-  "theme_color": "#c9a227",
+  "background_color": "#111215",
+  "theme_color": "#d5b77a",
   "icons": [
     {
       "src": "/assets/favicon-light.svg",

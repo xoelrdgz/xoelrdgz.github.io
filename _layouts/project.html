@@ -5,69 +5,109 @@ layout: default
 {% assign words = content | number_of_words %}
 {% assign read_time = words | divided_by: 200 | plus: 1 %}
 
-<article>
-    <div class="back-link">
-        <a href="{{ '/projects/' | relative_url }}">{% include icon.html name="arrow-left" %} Back to
-            projects</a>
+{% assign projects = site.projects | sort: "date" | reverse %}
+{% assign current_index = nil %}
+{% for proj in projects %}
+  {% if proj.url == page.url %}
+    {% assign current_index = forloop.index0 %}
+  {% endif %}
+{% endfor %}
+
+<article class="article-layout">
+    <div class="article-top-bar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xl);">
+        <div class="back-link" style="margin-bottom: 0;">
+            <a href="{{ '/projects/' | relative_url }}">{% include icon.html name="arrow-left" %} Projects</a>
+        </div>
+        
+        {% if current_index != nil %}
+        <div class="article-prev-next-mini" style="font-size: 0.85rem; font-family: var(--font-mono); display: flex; gap: 1rem;">
+            {% if current_index > 0 %}
+                {% assign prev_index = current_index | minus: 1 %}
+                {% assign prev_project = projects[prev_index] %}
+                <a href="{{ prev_project.url | relative_url }}" class="text-link subtle">← Prev</a>
+            {% endif %}
+            
+            {% assign next_index = current_index | plus: 1 %}
+            {% if next_index < projects.size %}
+                {% assign next_project = projects[next_index] %}
+                <a href="{{ next_project.url | relative_url }}" class="text-link subtle">Next →</a>
+            {% endif %}
+        </div>
+        {% endif %}
     </div>
 
-    <header class="page-header">
+    <header class="page-header article-header">
+        <p class="section-eyebrow">Project</p>
         <div class="page-header-meta">
-            {% if page.status == "In Development" %}<span class="difficulty-badge intermediate">{{ page.status
-                }}</span>{% endif %}
-            {% if page.status == "Completed" %}<span class="difficulty-badge beginner">{{ page.status }}</span>{% endif
-            %}
-            {% if page.featured %}<span class="featured-badge">{% include icon.html name="star" %}
-                Featured</span>{% endif %}
+            {% if page.status %}<span class="meta-chip">{{ page.status }}</span>{% endif %}
         </div>
-        <h1>{{ page.title }}</h1>
+        <h1 style="view-transition-name: vt-{{ page.slug }}">{{ page.title }}</h1>
         <p class="meta">
-            {% if page.technologies %}{{ page.technologies }} · {% endif %}{{ read_time }} min read
+            {% if page.technologies %}{{ page.technologies }}<span class="meta-separator">/</span>{% endif %}
+            {{ read_time }} min read
         </p>
+
+        <dl class="article-meta-row">
+            {% if page.technologies %}
+            <div>
+                <dt>Stack</dt>
+                <dd>{{ page.technologies }}</dd>
+            </div>
+            {% endif %}
+            {% if page.status %}
+            <div>
+                <dt>Status</dt>
+                <dd>{{ page.status }}</dd>
+            </div>
+            {% endif %}
+            {% if page.date %}
+            <div>
+                <dt>Year</dt>
+                <dd>{{ page.date | date: "%Y" }}</dd>
+            </div>
+            {% endif %}
+        </dl>
+        </dl>
+
+        {% if page.github_url and page.github_url != "Private Repository" %}
+        <div style="margin-top: 1.5rem;">
+            <a href="{{ page.github_url }}" target="_blank" rel="noopener noreferrer" class="button-secondary" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;">
+                {% include icon.html name="github" %} View on GitHub
+            </a>
+        </div>
+        {% endif %}
     </header>
 
-    <nav class="toc" aria-label="Table of contents">
-        <p class="toc-title">Contents</p>
-    </nav>
+    <details class="article-toc-toggle" {% if read_time > 15 %}open{% endif %}>
+        <summary>Contents</summary>
+        <nav class="toc" aria-label="Table of contents"></nav>
+    </details>
 
-    <div class="project-content">
+    <div class="project-content article-content">
         {{ content }}
     </div>
 
-    {% if page.github_url and page.github_url != "Private Repository" %}
-    <div class="view-more" style="margin-top: var(--space-3xl);">
-        <a href="{{ page.github_url }}" target="_blank" rel="noopener noreferrer" class="view-more-link">
-            {% include icon.html name="github" %} View on GitHub
-        </a>
-    </div>
-    {% endif %}
 
-    {% assign projects = site.projects | sort: "date" | reverse %}
-    {% assign current_index = nil %}
-    {% for proj in projects %}
-    {% if proj.url == page.url %}
-    {% assign current_index = forloop.index0 %}
-    {% endif %}
-    {% endfor %}
 
-    {% if current_index %}
+    {% if current_index != nil %}
     <nav class="article-nav" aria-label="Project navigation">
         {% if current_index > 0 %}
         {% assign prev_index = current_index | minus: 1 %}
         {% assign prev_project = projects[prev_index] %}
         <a href="{{ prev_project.url | relative_url }}" class="article-nav-link prev">
-            <span class="article-nav-label">← Previous</span>
+            <span class="article-nav-label">Previous</span>
             <span class="article-nav-title">{{ prev_project.title }}</span>
         </a>
         {% endif %}
 
         {% assign next_index = current_index | plus: 1 %}
-        {% if next_index < projects.size %} {% assign next_project=projects[next_index] %} <a
-            href="{{ next_project.url | relative_url }}" class="article-nav-link next">
-            <span class="article-nav-label">Next →</span>
+        {% if next_index < projects.size %}
+        {% assign next_project = projects[next_index] %}
+        <a href="{{ next_project.url | relative_url }}" class="article-nav-link next">
+            <span class="article-nav-label">Next</span>
             <span class="article-nav-title">{{ next_project.title }}</span>
-            </a>
-            {% endif %}
+        </a>
+        {% endif %}
     </nav>
     {% endif %}
 </article>

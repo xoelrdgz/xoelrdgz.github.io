@@ -1,6 +1,7 @@
 ---
 layout: writeup
 title: "OSINT Reconnaissance: Information Gathering Techniques"
+description: "Passive and active recon using public sources, DNS, metadata, and social engineering."
 topics:
   - Security
   - Offensive
