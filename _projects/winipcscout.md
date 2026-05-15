@@ -1,9 +1,9 @@
 ---
 layout: project
 title: "WinIPCScout"
-excerpt: "A local Windows named-pipe IPC triage CLI for authorized assessments, with token, service, signer, access, scoring, JSON, and Markdown reporting."
+excerpt: "A local Windows named-pipe IPC triage CLI for authorized assessments, with token, service, signer, access, scoring and reporting."
 technologies: "C++, CMake, Windows API, MSVC, nlohmann/json, PowerShell"
-status: "Completed"
+status: "In Progress"
 featured: true
 homepage_rank: 2
 tags:
