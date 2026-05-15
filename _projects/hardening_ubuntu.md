@@ -6,7 +6,7 @@ excerpt: "A practical Ubuntu 24.04 hardening project with Bash scripts, an idemp
 technologies: "Bash, Ansible, Lynis, auditd, AppArmor, AIDE, nftables, Fail2Ban, PAM"
 status: "Completed"
 featured: true
-homepage_rank: 3
+homepage_rank: 4
 tags: 
   - Security
   - Defensive

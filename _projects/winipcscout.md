@@ -5,6 +5,7 @@ excerpt: "A local Windows named-pipe IPC triage CLI for authorized assessments, 
 technologies: "C++, CMake, Windows API, MSVC, nlohmann/json, PowerShell"
 status: "Completed"
 featured: true
+homepage_rank: 2
 tags:
   - Security
   - Offensive
