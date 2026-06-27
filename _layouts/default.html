@@ -11,7 +11,7 @@
     <meta name="author" content="{{ site.title }}">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
-    <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+    <meta property="og:type" content="website">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
     <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
     <meta property="og:description"
@@ -37,12 +37,12 @@
 
     <link rel="preconnect" href="https://xoelrdgz.goatcounter.com" crossorigin>
     <link rel="dns-prefetch" href="https://gc.zgo.at">
-    <link rel="preload" href="{{ '/assets/fonts/SourceSans3-VariableFont_wght.woff2' | relative_url }}" as="font"
+    <link rel="preload" href="{{ '/assets/fonts/AtkinsonHyperlegibleNext-wght.ttf' | relative_url }}" as="font"
+        type="font/ttf" crossorigin>
+    <link rel="preload" href="{{ '/assets/fonts/MartianGrotesk-wdth-wght.woff2' | relative_url }}" as="font"
         type="font/woff2" crossorigin>
-    <link rel="preload" href="{{ '/assets/fonts/SpaceGrotesk-VariableFont_wght.woff2' | relative_url }}" as="font"
-        type="font/woff2" crossorigin>
-    <link rel="preload" href="{{ '/assets/fonts/JetBrainsMono-VariableFont_wght.woff2' | relative_url }}" as="font"
-        type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ '/assets/fonts/AtkinsonHyperlegibleMono-wght.ttf' | relative_url }}" as="font"
+        type="font/ttf" crossorigin>
 
     <script>
         (function () {
@@ -55,31 +55,7 @@
     <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/css/syntax.css' | relative_url }}">
 
-    {% if page.layout == 'post' %}
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "headline": "{{ page.title | escape }}",
-        "datePublished": "{{ page.date | date_to_xmlschema }}",
-        "dateModified": "{{ page.date | date_to_xmlschema }}",
-        "author": {
-            "@type": "Person",
-            "name": "{{ site.title }}",
-            "url": "{{ site.url }}"
-        },
-        "publisher": {
-            "@type": "Person",
-            "name": "{{ site.title }}"
-        },
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": "{{ page.url | absolute_url }}"
-        },
-        "description": "{{ page.excerpt | strip_html | truncate: 160 | escape }}"
-    }
-    </script>
-    {% elsif page.layout == 'writeup' %}
+    {% if page.layout == 'writeup' %}
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -154,8 +130,6 @@
                     class="nav-link{% if page.url contains '/writeups' or page.layout == 'writeup' %} active{% endif %}">Writeups</a>
                 <a href="{{ '/#about' | relative_url }}"
                     class="nav-link{% if page.url == '/' %} active{% endif %}">About</a>
-                <a href="{{ '/blog/' | relative_url }}"
-                    class="nav-link{% if page.url contains '/blog' or page.layout == 'post' %} active{% endif %}">Blog</a>
             </nav>
 
             <button class="theme-toggle" type="button" aria-label="Toggle theme">

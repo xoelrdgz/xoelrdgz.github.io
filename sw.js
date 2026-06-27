@@ -1,11 +1,12 @@
-const CACHE_NAME = 'xr-portfolio-v2';
+const CACHE_NAME = 'xr-portfolio-v4';
 const STATIC_ASSETS = [
     '/',
     '/css/style.css',
     '/css/syntax.css',
     '/js/script.js',
-    '/assets/fonts/SourceSans3-VariableFont_wght.woff2',
-    '/assets/fonts/SpaceGrotesk-VariableFont_wght.woff2',
+    '/assets/fonts/AtkinsonHyperlegibleNext-wght.ttf',
+    '/assets/fonts/MartianGrotesk-wdth-wght.woff2',
+    '/assets/fonts/AtkinsonHyperlegibleMono-wght.ttf',
     '/assets/favicon-light.svg'
 ];
 
@@ -49,6 +50,7 @@ self.addEventListener('fetch', event => {
                     url.pathname.endsWith('.css') ||
                     url.pathname.endsWith('.js') ||
                     url.pathname.endsWith('.woff2') ||
+                    url.pathname.endsWith('.ttf') ||
                     url.pathname.endsWith('.svg')
                 )) {
                     const clone = response.clone();

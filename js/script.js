@@ -126,34 +126,6 @@ document.addEventListener('DOMContentLoaded', () => {
         sections.forEach((s) => sectionObs.observe(s));
     }
 
-    // Highlight active home section for subtle section-number accent
-    const homeSections = document.querySelectorAll('.home-section');
-    if (homeSections.length) {
-        const setActiveSection = (activeSection) => {
-            homeSections.forEach((section) => {
-                section.classList.toggle('is-active', section === activeSection);
-            });
-        };
-
-        setActiveSection(homeSections[0]);
-
-        const homeSectionObs = new IntersectionObserver((entries) => {
-            let best = null;
-            let bestRatio = 0;
-
-            entries.forEach((entry) => {
-                if (entry.isIntersecting && entry.intersectionRatio >= bestRatio) {
-                    best = entry.target;
-                    bestRatio = entry.intersectionRatio;
-                }
-            });
-
-            if (best) setActiveSection(best);
-        }, { threshold: [0.2, 0.45, 0.7], rootMargin: '-30% 0px -45% 0px' });
-
-        homeSections.forEach((section) => homeSectionObs.observe(section));
-    }
-
     // ----------------------------
     // Tag filtering (projects/writeups)
     // ----------------------------
@@ -338,7 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    document.querySelectorAll('.article-content pre, .blog-content pre, .guide-content pre, .project-content pre').forEach((pre) => {
+    document.querySelectorAll('.article-content pre, .guide-content pre, .project-content pre').forEach((pre) => {
         if (pre.closest('.code-block-wrapper')) return;
 
         const code = pre.querySelector('code');

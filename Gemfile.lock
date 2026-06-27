@@ -308,7 +308,6 @@ PLATFORMS
 
 DEPENDENCIES
   github-pages
-  jekyll-feed (~> 0.12)
   webrick (~> 1.7)
 
 BUNDLED WITH

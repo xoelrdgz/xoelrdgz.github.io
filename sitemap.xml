@@ -16,16 +16,6 @@ sitemap: false
   {% endunless %}
   {% endfor %}
 
-  {% comment %} Posts {% endcomment %}
-  {% for post in site.posts %}
-  {% unless post.sitemap == false %}
-  <url>
-    <loc>{{ post.url | absolute_url | xml_escape }}</loc>
-    <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
-  </url>
-  {% endunless %}
-  {% endfor %}
-
   {% comment %} Guides {% endcomment %}
   {% for guide in site.guides %}
   {% unless guide.sitemap == false %}

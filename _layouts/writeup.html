@@ -22,7 +22,7 @@ layout: default
         </div>
         
         {% if current_index != nil %}
-        <div class="article-prev-next-mini" style="font-size: 0.85rem; font-family: var(--font-mono); display: flex; gap: 1rem;">
+        <div class="article-prev-next-mini" style="font-size: 0.85rem; display: flex; gap: 1rem;">
             {% if current_index > 0 %}
                 {% assign prev_index = current_index | minus: 1 %}
                 {% assign prev_writeup = writeups[prev_index] %}
