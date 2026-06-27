@@ -19,67 +19,42 @@ date: 2026-01-08
 
 ## Overview
 
-Pulsecure is a privacy-preserving cardiovascular screening platform. It combines a Rust/Axum API, a React workstation UI, SQLite persistence, and a signed FHE-compatible ML model.
+Pulsecure explores a hard question in applied security: how can a system run useful ML inference over sensitive health features while keeping privacy, model integrity, and auditability visible in the design?
 
-The server computes on encrypted patient features using tfhe-rs. Clinical outputs are persisted encrypted at rest, and patient references are pseudonymized before storage.
+The project is a local web proof of concept. A Rust/Axum API serves a React/Vite interface, stores local screening history in SQLite, loads a signed 15-feature cardiovascular model, and runs the encrypted inference workflow through `tfhe-rs`.
 
-> **Medical disclaimer**: This project is not clinically validated and must not be used for medical decisions.
+It is not a medical product and should not be used for clinical decisions. The value of the project is engineering: clear boundaries, explicit contracts, and a working privacy-preserving pipeline.
 
-## Current Capabilities
+## What It Demonstrates
 
-- Local web app served by the Rust binary
-- Single Docker Compose deployment path
-- One active ML contract: 15-feature model
-- Signed model loading with Ed25519 verification
-- Encrypted SQLite storage for clinical results
-- API endpoints for health, model metadata, screenings, and audit history
+- A Rust web service with a small, auditable API surface.
+- Encrypted inference using `tfhe-rs`.
+- Signed model artifacts with a strict feature contract.
+- SQLite persistence for local history and audit events.
+- Security-conscious defaults such as sanitized logging and web security headers.
+- A Python training/export path for regenerating model artifacts.
 
-## Model
+## Technical Shape
 
-The bundled model uses 15 NHANES-derived features:
+The code is organized around a ports-and-adapters style architecture:
 
-```text
-age, sex, race, bmi, waist, sbp, hypertension, total_chol, hdl, hba1c, serum_glucose, diabetes, egfr, urine_albumin, ever_smoker
-```
+| Layer | Responsibility |
+| --- | --- |
+| `web` | React/Vite user interface |
+| `src/web` | HTTP API, static serving, validation, headers |
+| `src/application` | Inference orchestration and diagnosis history |
+| `src/domain` | Patient features, diagnosis records, key material |
+| `src/adapters` | TFHE, SQLite, privacy helpers, log sanitization |
+| `python` | Model training, evaluation, and export |
 
-Validation metrics for the bundled quantized artifact:
+The active model contract uses 15 NHANES-derived features. The bundled artifact reports calibrated ROC-AUC 0.9185 and quantized ROC-AUC 0.9186, with a threshold tuned for high screening recall. That design intentionally accepts false positives, which is appropriate for a research screening workflow but not for autonomous diagnosis.
 
-| Metric | Value |
-|--------|-------|
-| Calibrated ROC-AUC | 0.9185 |
-| Quantized ROC-AUC | 0.9186 |
-| Recall at threshold | 95.56% |
-| Precision at threshold | 13.58% |
-| Clinical threshold | 0.0728 |
+## Why It Matters
 
-## Security Design
+Pulsecure is a good example of turning a security concept into an end-to-end system. It is not just a cryptography demo and not just an ML notebook: it connects a model contract, encrypted computation, API validation, local persistence, web UX, and operational safeguards into one working prototype.
 
-| Area | Implementation |
-|------|----------------|
-| FHE | tfhe-rs encrypted feature computation |
-| Key protection | Argon2id + AES-256-GCM |
-| Model integrity | Ed25519-signed manifest and hash binding |
-| Storage | SQLite with encrypted clinical result payloads |
-| Audit | PHI-safe screening audit events |
-| Web hardening | Local binding, security headers, input validation |
-
-## Deployment
-
-The deployment was reduced to one path:
-
-```bash
-make run
-```
-
-Equivalent explicit commands:
-
-```bash
-make secret
-docker compose up --build pulsecure
-```
-
-The container publishes `127.0.0.1:8080`, mounts runtime data into `app-data`, runs with `no-new-privileges`, and keeps the filesystem read-only except for the data volume and `/tmp`.
+The project also shows restraint. It does not claim production healthcare compliance or clinical validation. Instead, it focuses on the practical engineering pieces that would matter before any real deployment conversation could happen.
 
 ## Lessons Learned
 
-FHE forces tight engineering tradeoffs: fixed-point quantization, explicit feature contracts, and careful concurrency around server-key state. The final architecture is deliberately focused: one model, one interface, one deployment path. That makes the system easier to evaluate and much closer to something a reviewer can actually run.
+FHE changes the shape of a normal ML application. Computation is slower, concurrency needs to be controlled, and model format decisions have direct runtime impact. Keeping the model contract explicit and separating the web, application, domain, and adapter layers made the system easier to test and reason about.

@@ -1,11 +1,10 @@
 ---
 layout: project
 title: "Emotion Analyzer"
-description: "Interactive web app for detecting emotions and sentiment in text using transformer models."
-excerpt: "A Streamlit application for analyzing emotions and sentiment in text using pre-trained transformer models."
-technologies: "Python, Streamlit, Hugging Face Transformers, Plotly"
+excerpt: "A Streamlit NLP app that turns pretrained transformer outputs into readable sentiment and emotion analysis with charts, thresholds, and session history."
+technologies: "Python, Streamlit, Hugging Face Transformers, PyTorch, Plotly"
 status: "Completed"
-tags: 
+tags:
   - Development
   - Python
   - Machine Learning
@@ -13,55 +12,38 @@ github_url: "https://github.com/xoelrdgz/emotion_analyzer"
 date: 2025-05-01
 ---
 
-
 ## Overview
 
-Emotion Analyzer is an interactive web application that helps users understand the emotional content of text. By leveraging state-of-the-art NLP models, it provides both emotion detection and sentiment analysis in an accessible interface.
+Emotion Analyzer is a small Streamlit application for exploring sentiment and emotion signals in text. It wraps pretrained Hugging Face models in a user-facing workflow with text input, `.txt` upload, confidence thresholds, Plotly visualizations, and per-session analysis history.
 
-## Features
+The project is intentionally focused: it is not a production moderation system or a mental-health tool. It is a practical ML interface that shows how to move from raw transformer outputs to something a user can interpret.
 
-- Dual analysis: Simultaneous emotion and sentiment detection
-- Interactive UI: Clean, user-friendly interface built with Streamlit
-- Customizable detection: Adjustable threshold for emotion sensitivity
-- Analysis history: Track and compare recent text analyses
-- Visual results: Interactive bar and radar charts via Plotly
-- File support: Upload and analyze text files (.txt)
+## Capabilities
 
-The goal of Emotion Analyzer is to make it easy to explore the emotional tone of text. By using Hugging Face transformer models, it can detect multiple emotions and give a quick sentiment overview in just a few clicks.
+- Multi-label emotion detection using `SamLowe/roberta-base_go_emotions`.
+- Sentiment scoring using `nlptown/bert-base-multilingual-uncased-sentiment`.
+- Local model caching after the first download.
+- Input validation with length limits.
+- Adjustable emotion confidence threshold.
+- Bar and radar charts for visual review.
+- Session history for comparing recent analyses.
 
-## Technical Details
+## Technical Shape
 
-The application is built around an `EmotionAnalyzer` class that loads two transformer models:
+The project separates the model layer from the UI:
 
-- A multi-label emotion classifier (detecting joy, sadness, anger, etc.)
-- A sentiment analysis model (positive, negative, neutral)
+| Area | Responsibility |
+| --- | --- |
+| `emotion_analyzer.py` | Model loading, validation, inference, sentiment normalization |
+| `streamlit_app.py` | UI flow, examples, charts, upload handling, session history |
+| `static/style.css` | Streamlit styling |
 
-Models are cached locally to improve performance after initial load. The architecture follows a clean separation between:
+The application uses PyTorch device detection, so it can run on CPU or use CUDA when available. Models are cached locally to avoid repeated downloads and reduce startup cost after the first run.
 
-- Backend Model handling, text processing, and result normalization
-- Frontend Streamlit interface with interactive controls and Plotly visualizations
+## Why It Matters
 
-## Challenges and Solutions
-
-Working with large transformer models presented significant challenges, especially on limited hardware. To improve performance:
-
-- Implemented local model caching to reduce loading times
-- Added reasonable text length limits to prevent memory issues
-- Optimized model inference for better response times
-
-Making complex NLP results intuitive was another challenge. The solution involved:
-
-- Normalizing outputs into clear emotion categories
-- Designing adaptive visualizations that adjust to detected emotions
-- Creating simple threshold controls for end-user customization
+This project demonstrates the product work around ML: not just calling a model, but shaping the results into clear UI states, readable labels, visual confidence scores, and useful guardrails. That is the part that often determines whether an ML prototype feels usable or confusing.
 
 ## Lessons Learned
 
-This project provided valuable hands-on experience with:
-
-- Implementing transformer models in practical applications
-- Resource management for ML-powered web applications
-- Error handling for better user experience
-- Balancing technical capabilities with accessibility
-
-Streamlit proved to be an excellent tool for rapid prototyping ML applications, while the visualization work highlighted how important good UI/UX is for making AI tools accessible to wider audiences.
+The biggest challenge was balancing model complexity with a lightweight user experience. Transformer models are powerful but heavy, so caching, input limits, and simple error handling were important to keep the app predictable.
