@@ -19,8 +19,7 @@ permalink: /writeups/
 {% assign sorted_writeups = featured_writeups | concat: other_writeups %}
 
 <section class="listing-hero">
-    <p class="section-eyebrow">Writeups</p>
-    <h1>Writeups, reverse engineering, and technical analysis.</h1>
+    <h1>Security writeups and analysis.</h1>
     <p class="listing-intro">
         Notes and walkthroughs focused on CTFs, reverse engineering, malware analysis and security.
     </p>
@@ -88,21 +87,23 @@ permalink: /writeups/
     {% endif %}
     {% endfor %}
     <article class="listing-card" data-tags="{{ topics_normalized }}">
-        <div class="listing-card-meta">
-            {% if writeup.last_updated %}<span>{{ writeup.last_updated | date: "%B %Y" }}</span>{% endif %}
-            {% if writeup.difficulty %}<span>{{ writeup.difficulty }}</span>{% endif %}
-        </div>
-        <div class="listing-card-main">
-            <h2><a href="{{ writeup.url | relative_url }}" style="view-transition-name: vt-{{ writeup.slug }}">{{ writeup.title }}</a></h2>
-            <p class="listing-excerpt">{{ writeup.description | default: writeup.excerpt | default: writeup.content | markdownify | strip_html | truncatewords: 34 }}</p>
-        </div>
+        <a href="{{ writeup.url | relative_url }}" class="listing-card-link">
+            <div class="listing-card-meta">
+                {% if writeup.last_updated %}<span>{{ writeup.last_updated | date: "%B %Y" }}</span>{% endif %}
+                {% if writeup.difficulty %}<span>{{ writeup.difficulty }}</span>{% endif %}
+            </div>
+            <div class="listing-card-main">
+                <h2><span style="view-transition-name: vt-{{ writeup.slug }}">{{ writeup.title }}</span></h2>
+                <p class="listing-excerpt">{{ writeup.description | default: writeup.excerpt | default: writeup.content | markdownify | strip_html | truncatewords: 34 }}</p>
+            </div>
+            <span class="listing-card-cta">Read writeup {% include icon.html name="arrow-right" %}</span>
+        </a>
         <div class="listing-card-footer">
             <div class="editorial-tags">
                 {% for topic in writeup.topics %}
                 <a href="#{{ topic | downcase | replace: ' ', '-' }}" class="chip chip-link" data-filter-tag="{{ topic | downcase | replace: ' ', '-' }}">{{ topic }}</a>
                 {% endfor %}
             </div>
-            <a href="{{ writeup.url | relative_url }}" class="text-link">Read writeup {% include icon.html name="arrow-right" %}</a>
         </div>
     </article>
     {% endfor %}

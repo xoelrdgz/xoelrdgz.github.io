@@ -39,10 +39,6 @@ layout: default
     </div>
 
     <header class="page-header article-header">
-        <p class="section-eyebrow">Writeup</p>
-        <div class="page-header-meta">
-            {% if page.difficulty %}<span class="meta-chip">{{ page.difficulty }}</span>{% endif %}
-        </div>
         <h1 style="view-transition-name: vt-{{ page.slug }}">{{ page.title }}</h1>
         <p class="meta">
             {% if page.last_updated %}Updated {{ page.last_updated | date: "%B %d, %Y" }}<span class="meta-separator">/</span>{% endif %}

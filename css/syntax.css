@@ -199,3 +199,102 @@
 [data-theme="light"] .highlight .gd { color: oklch(0.50 0.10 25); }
 [data-theme="light"] .highlight .gi { color: oklch(0.42 0.08 145); }
 [data-theme="light"] .highlight .gu { color: oklch(0.55 0.005 30); }
+
+/* Current article palette overrides */
+:root {
+  --syntax-base: color-mix(in oklch, var(--color-text) 88%, var(--color-text-2) 12%);
+  --syntax-muted: var(--color-text-3);
+  --syntax-accent: var(--article-accent, var(--color-accent));
+  --syntax-type: color-mix(in oklch, var(--color-accent) 72%, var(--color-text) 28%);
+  --syntax-string: oklch(0.78 0.07 145);
+  --syntax-regex: oklch(0.78 0.08 28);
+  --syntax-error: oklch(0.76 0.13 25);
+  --syntax-punct: color-mix(in oklch, var(--color-text-2) 82%, var(--color-text) 18%);
+}
+
+[data-theme="light"] {
+  --syntax-base: color-mix(in oklch, var(--color-text) 90%, var(--color-text-2) 10%);
+  --syntax-muted: color-mix(in oklch, var(--color-text-2) 86%, var(--color-text) 14%);
+  --syntax-accent: var(--article-accent, color-mix(in oklch, var(--color-accent) 42%, var(--color-text) 58%));
+  --syntax-type: color-mix(in oklch, var(--color-accent) 46%, var(--color-text) 54%);
+  --syntax-string: oklch(0.38 0.095 145);
+  --syntax-regex: oklch(0.42 0.10 28);
+  --syntax-error: oklch(0.44 0.14 25);
+  --syntax-punct: color-mix(in oklch, var(--color-text-2) 82%, var(--color-text) 18%);
+}
+
+.highlight {
+  background-color: transparent;
+  color: var(--syntax-base);
+}
+
+.highlight .c,
+.highlight .ch,
+.highlight .cm,
+.highlight .c1,
+.highlight .cs,
+.highlight .cpf,
+.highlight .sd,
+.highlight .gu { color: var(--syntax-muted); }
+
+.highlight .cp,
+.highlight .k,
+.highlight .kd,
+.highlight .kn,
+.highlight .kp,
+.highlight .kr,
+.highlight .si,
+.highlight .nd,
+.highlight .nf,
+.highlight .nt,
+.highlight .fm { color: var(--syntax-accent); }
+
+.highlight .kc,
+.highlight .kt,
+.highlight .l,
+.highlight .m,
+.highlight .mb,
+.highlight .mf,
+.highlight .mh,
+.highlight .mi,
+.highlight .mo,
+.highlight .il,
+.highlight .se,
+.highlight .ss,
+.highlight .na,
+.highlight .nc,
+.highlight .no,
+.highlight .ne { color: var(--syntax-type); }
+
+.highlight .s,
+.highlight .s1,
+.highlight .s2,
+.highlight .sa,
+.highlight .sb,
+.highlight .sc,
+.highlight .sh,
+.highlight .sx,
+.highlight .dl,
+.highlight .ld,
+.highlight .gi { color: var(--syntax-string); }
+
+.highlight .sr,
+.highlight .gd,
+.highlight .err { color: var(--syntax-error); }
+
+.highlight .n,
+.highlight .ni,
+.highlight .nl,
+.highlight .nn,
+.highlight .nb,
+.highlight .nv,
+.highlight .vc,
+.highlight .vg,
+.highlight .vi,
+.highlight .vm,
+.highlight .w { color: var(--syntax-base); }
+
+.highlight .o,
+.highlight .ow,
+.highlight .p,
+.highlight .bp { color: var(--syntax-punct); }

@@ -30,13 +30,15 @@
     <link rel="icon" href="{{ '/assets/favicon-light.svg' | relative_url }}" type="image/svg+xml">
     <link rel="alternate icon" href="{{ '/assets/og-image.png' | relative_url }}" type="image/png">
     <link rel="manifest" href="{{ '/manifest.json' | relative_url }}">
-    <meta name="theme-color" content="#191715" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1d1a18" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f0f2f4" media="(prefers-color-scheme: light)">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <link rel="preconnect" href="https://xoelrdgz.goatcounter.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="dns-prefetch" href="https://gc.zgo.at">
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
     <link rel="preload" href="{{ '/assets/fonts/AtkinsonHyperlegibleNext-wght.ttf' | relative_url }}" as="font"
         type="font/ttf" crossorigin>
     <link rel="preload" href="{{ '/assets/fonts/MartianGrotesk-wdth-wght.woff2' | relative_url }}" as="font"
@@ -129,7 +131,7 @@
                 <a href="{{ '/writeups/' | relative_url }}"
                     class="nav-link{% if page.url contains '/writeups' or page.layout == 'writeup' %} active{% endif %}">Writeups</a>
                 <a href="{{ '/#about' | relative_url }}"
-                    class="nav-link{% if page.url == '/' %} active{% endif %}">About</a>
+                    class="nav-link">About</a>
             </nav>
 
             <button class="theme-toggle" type="button" aria-label="Toggle theme">

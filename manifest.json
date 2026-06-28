@@ -4,8 +4,8 @@
   "description": "Cybersecurity portfolio - projects and writeups",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#111215",
-  "theme_color": "#d5b77a",
+  "background_color": "#1d1a18",
+  "theme_color": "#1d1a18",
   "icons": [
     {
       "src": "/assets/favicon-light.svg",

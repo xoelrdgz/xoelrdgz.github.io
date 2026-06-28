@@ -1,0 +1,10 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [
+      "vendor/**",
+      "**/vendor/**"
+    ],
+    "ignoreValues": []
+  }
+}

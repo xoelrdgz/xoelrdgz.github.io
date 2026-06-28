@@ -37,10 +37,6 @@ layout: default
     </div>
 
     <header class="page-header article-header">
-        <p class="section-eyebrow">Project</p>
-        <div class="page-header-meta">
-            {% if page.status %}<span class="meta-chip">{{ page.status }}</span>{% endif %}
-        </div>
         <h1 style="view-transition-name: vt-{{ page.slug }}">{{ page.title }}</h1>
         <p class="meta">
             {{ read_time }} min read
@@ -65,7 +61,6 @@ layout: default
                 <dd>{{ page.date | date: "%Y" }}</dd>
             </div>
             {% endif %}
-        </dl>
         </dl>
 
         {% if page.github_url and page.github_url != "Private Repository" %}

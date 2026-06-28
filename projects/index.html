@@ -15,8 +15,7 @@ title: Projects
 {% assign sorted_projects = site.projects | sort: "date" | reverse %}
 
 <section class="listing-hero">
-    <p class="section-eyebrow">Projects</p>
-    <h1>Projects in software and security.</h1>
+    <h1>Software and security projects.</h1>
     <p class="listing-intro">
         A selected body of work across backend development, Linux and cybersecurity.
     </p>
@@ -84,17 +83,20 @@ title: Projects
     {% endif %}
     {% endfor %}
     <article class="listing-card" data-tags="{{ tags_normalized }}">
-        <div class="listing-card-meta">
-            <span>{{ project.date | date: "%Y" }}</span>
-            <span>{{ project.status }}</span>
-        </div>
-        <div class="listing-card-main">
-            <div>
-                <h2><a href="{{ project.url | relative_url }}" style="view-transition-name: vt-{{ project.slug }}">{{ project.title }}</a></h2>
-                <p class="listing-tech">{{ project.technologies }}</p>
+        <a href="{{ project.url | relative_url }}" class="listing-card-link">
+            <div class="listing-card-meta">
+                <span>{{ project.date | date: "%Y" }}</span>
+                <span>{{ project.status }}</span>
             </div>
-            <p class="listing-excerpt">{{ project.description | default: project.excerpt }}</p>
-        </div>
+            <div class="listing-card-main">
+                <div>
+                    <h2><span style="view-transition-name: vt-{{ project.slug }}">{{ project.title }}</span></h2>
+                    <p class="listing-tech">{{ project.technologies }}</p>
+                </div>
+                <p class="listing-excerpt">{{ project.description | default: project.excerpt }}</p>
+            </div>
+            <span class="listing-card-cta">View project {% include icon.html name="arrow-right" %}</span>
+        </a>
         <div class="listing-card-footer">
             <div class="editorial-tags">
                 {% for tag in project.tags %}
@@ -102,7 +104,6 @@ title: Projects
                 {% endfor %}
             </div>
             <div class="editorial-actions">
-                <a href="{{ project.url | relative_url }}" class="text-link">View project {% include icon.html name="arrow-right" %}</a>
                 {% if project.github_url == "Private Repository" %}
                 <span class="text-link subtle">Private</span>
                 {% else %}

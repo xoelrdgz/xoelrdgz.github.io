@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const apply = () => {
                 document.documentElement.setAttribute('data-theme', next);
                 localStorage.setItem('theme', next);
+                document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: next } }));
             };
             if (document.startViewTransition) {
                 document.startViewTransition(apply);
@@ -106,24 +107,32 @@ document.addEventListener('DOMContentLoaded', () => {
     // Active section indicator
     // ----------------------------
     const sections = document.querySelectorAll('.home-section[id]');
-    const navLinks = document.querySelectorAll('.site-nav .nav-link');
+    const navLinks = document.querySelectorAll('.site-nav .nav-link[href*="#"]');
     if (sections.length && navLinks.length) {
-        const sectionObs = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    const id = entry.target.id;
-                    navLinks.forEach((link) => {
-                        const href = link.getAttribute('href');
-                        if (href && href.includes('#' + id)) {
-                            link.classList.add('scrolled');
-                        } else {
-                            link.classList.remove('scrolled');
-                        }
-                    });
+        let navTicking = false;
+        const updateSectionNav = () => {
+            const readingLine = Math.min(window.innerHeight * 0.35, 360);
+            let activeId = '';
+            sections.forEach((section) => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= readingLine && rect.bottom > readingLine) {
+                    activeId = section.id;
                 }
             });
-        }, { threshold: 0.3, rootMargin: '-20% 0px -60% 0px' });
-        sections.forEach((s) => sectionObs.observe(s));
+            navLinks.forEach((link) => {
+                const href = link.getAttribute('href') || '';
+                link.classList.toggle('active', Boolean(activeId) && href.includes('#' + activeId));
+            });
+            navTicking = false;
+        };
+        const requestSectionNavUpdate = () => {
+            if (navTicking) return;
+            navTicking = true;
+            requestAnimationFrame(updateSectionNav);
+        };
+        updateSectionNav();
+        window.addEventListener('scroll', requestSectionNavUpdate, { passive: true });
+        window.addEventListener('resize', requestSectionNavUpdate);
     }
 
     // ----------------------------
@@ -310,6 +319,177 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    const loadScriptOnce = (id, src) => new Promise((resolve, reject) => {
+        const existing = document.getElementById(id);
+        if (existing) {
+            if (existing.dataset.loaded === 'true') {
+                resolve(existing);
+                return;
+            }
+            existing.addEventListener('load', () => resolve(existing), { once: true });
+            existing.addEventListener('error', () => reject(new Error('Failed to load ' + src)), { once: true });
+            return;
+        }
+
+        const script = document.createElement('script');
+        script.id = id;
+        script.src = src;
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        script.addEventListener('load', () => {
+            script.dataset.loaded = 'true';
+            resolve(script);
+        }, { once: true });
+        script.addEventListener('error', () => reject(new Error('Failed to load ' + src)), { once: true });
+        document.head.appendChild(script);
+    });
+
+    const prepareMermaidBlocks = () => {
+        if (!articleContent) return [];
+
+        return Array.from(articleContent.querySelectorAll('pre > code.language-mermaid')).map((code) => {
+            const pre = code.parentElement;
+            if (!pre || pre.closest('.mermaid-block')) return null;
+
+            const source = code.textContent.trim();
+            const outer = pre.closest('.language-mermaid.highlighter-rouge') || pre;
+            const block = document.createElement('figure');
+            block.className = 'mermaid-block';
+
+            const diagram = document.createElement('div');
+            diagram.className = 'mermaid mermaid-diagram';
+            diagram.dataset.mermaidSource = source;
+            diagram.textContent = source;
+            diagram.setAttribute('role', 'img');
+            diagram.setAttribute('aria-label', 'Mermaid diagram');
+
+            const caption = document.createElement('figcaption');
+            caption.className = 'sr-only';
+            caption.textContent = 'Mermaid diagram';
+
+            block.appendChild(diagram);
+            block.appendChild(caption);
+            outer.replaceWith(block);
+            return diagram;
+        }).filter(Boolean);
+    };
+
+    const getMermaidThemeVariables = () => {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        if (isLight) {
+            return {
+                background: 'transparent',
+                primaryColor: '#e5e0dc',
+                primaryTextColor: '#14151b',
+                primaryBorderColor: '#723921',
+                lineColor: '#723921',
+                secondaryColor: '#f0f2f4',
+                tertiaryColor: '#dfe2e6',
+                clusterBkg: '#e7e9ec',
+                clusterBorder: '#723921',
+                edgeLabelBackground: '#f0f2f4',
+                nodeBorder: '#723921',
+                mainBkg: '#e5e0dc',
+                textColor: '#14151b',
+                fontFamily: 'Atkinson Hyperlegible Next, system-ui, sans-serif'
+            };
+        }
+
+        return {
+            background: 'transparent',
+            primaryColor: '#2f2a26',
+            primaryTextColor: '#efede8',
+            primaryBorderColor: '#d7a063',
+            lineColor: '#d7a063',
+            secondaryColor: '#1d1a18',
+            tertiaryColor: '#37312c',
+            clusterBkg: '#28231f',
+            clusterBorder: '#d7a063',
+            edgeLabelBackground: '#1d1a18',
+            nodeBorder: '#d7a063',
+            mainBkg: '#2f2a26',
+            textColor: '#efede8',
+            fontFamily: 'Atkinson Hyperlegible Next, system-ui, sans-serif'
+        };
+    };
+
+    const renderMermaidDiagrams = async () => {
+        if (!articleContent) return;
+        const diagrams = Array.from(articleContent.querySelectorAll('.mermaid-diagram'));
+        if (!diagrams.length) return;
+
+        try {
+            await loadScriptOnce('mermaid-runtime', 'https://cdn.jsdelivr.net/npm/mermaid@10.9.3/dist/mermaid.min.js');
+            if (!window.mermaid) throw new Error('Mermaid runtime unavailable');
+
+            window.mermaid.initialize({
+                startOnLoad: false,
+                securityLevel: 'strict',
+                theme: 'base',
+                themeVariables: getMermaidThemeVariables(),
+                flowchart: {
+                    htmlLabels: false,
+                    curve: 'basis'
+                },
+                sequence: {
+                    mirrorActors: false
+                }
+            });
+
+            diagrams.forEach((diagram) => {
+                diagram.removeAttribute('data-processed');
+                diagram.classList.remove('mermaid-error');
+                diagram.textContent = diagram.dataset.mermaidSource || diagram.textContent;
+            });
+            await window.mermaid.run({ nodes: diagrams });
+        } catch (error) {
+            console.error('Mermaid render failed:', error);
+            diagrams.forEach((diagram) => {
+                diagram.classList.add('mermaid-error');
+                diagram.textContent = 'Mermaid render failed: ' + error.message;
+            });
+        }
+    };
+
+    const renderMath = async () => {
+        if (!articleContent) return;
+
+        const text = articleContent.textContent;
+        const hasMath = /(^|[^\\])(\$\$[\s\S]+?\$\$|\$[^$\n]+\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\))/.test(text);
+        if (!hasMath) return;
+
+        window.MathJax = window.MathJax || {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+            },
+            svg: {
+                fontCache: 'global'
+            },
+            startup: {
+                typeset: false
+            }
+        };
+
+        try {
+            await loadScriptOnce('mathjax-runtime', 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js');
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                await window.MathJax.typesetPromise([articleContent]);
+            }
+        } catch (error) {
+            console.error('MathJax render failed:', error);
+        }
+    };
+
+    prepareMermaidBlocks();
+    renderMermaidDiagrams();
+    renderMath();
+    document.addEventListener('themechange', renderMermaidDiagrams);
+
     document.querySelectorAll('.article-content pre, .guide-content pre, .project-content pre').forEach((pre) => {
         if (pre.closest('.code-block-wrapper')) return;
 
@@ -325,10 +505,15 @@ document.addEventListener('DOMContentLoaded', () => {
             const cls = Array.from(code.classList).find((c) => c.startsWith('language-'));
             if (cls) lang = cls.replace('language-', '');
         }
+        if (!lang) {
+            const languageParent = pre.closest('[class*="language-"]');
+            const cls = languageParent && Array.from(languageParent.classList).find((c) => c.startsWith('language-'));
+            if (cls) lang = cls.replace('language-', '');
+        }
 
         const label = document.createElement('span');
         label.className = 'code-lang-label';
-        label.textContent = lang || '';
+        label.textContent = lang || 'code';
 
         const copyBtn = document.createElement('button');
         copyBtn.className = 'copy-btn';
