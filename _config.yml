@@ -31,6 +31,9 @@ exclude:
   - vendor/gems/
   - vendor/ruby/
   - templates/
+  - scripts/
+  - PRODUCT.md
+  - DESIGN.md
 
 sass:
   style: compressed

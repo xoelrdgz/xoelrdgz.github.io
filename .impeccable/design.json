@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-15T19:18:38Z",
+  "title": "Design System: Xoel Rodríguez",
+  "extensions": {
+    "colorMeta": {
+      "dark-background": { "role": "neutral", "displayName": "Warm Graphite", "canonical": "oklch(0.22 0.006 48)", "tonalRamp": ["oklch(0.15 0.004 48)", "oklch(0.22 0.006 48)", "oklch(0.30 0.007 48)", "oklch(0.42 0.008 48)", "oklch(0.56 0.008 48)", "oklch(0.70 0.007 48)", "oklch(0.84 0.005 48)", "oklch(0.95 0.003 48)"] },
+      "dark-surface": { "role": "neutral", "displayName": "Raised Graphite", "canonical": "oklch(0.28 0.007 48)", "tonalRamp": ["oklch(0.15 0.004 48)", "oklch(0.22 0.006 48)", "oklch(0.28 0.007 48)", "oklch(0.42 0.008 48)", "oklch(0.56 0.008 48)", "oklch(0.70 0.007 48)", "oklch(0.84 0.005 48)", "oklch(0.95 0.003 48)"] },
+      "dark-text": { "role": "neutral", "displayName": "Bone Signal", "canonical": "oklch(0.94 0.006 70)", "tonalRamp": ["oklch(0.15 0.004 70)", "oklch(0.26 0.006 70)", "oklch(0.38 0.007 70)", "oklch(0.50 0.008 70)", "oklch(0.62 0.008 70)", "oklch(0.74 0.007 70)", "oklch(0.86 0.006 70)", "oklch(0.94 0.006 70)"] },
+      "dark-secondary": { "role": "neutral", "displayName": "Quiet Stone", "canonical": "oklch(0.78 0.01 62)", "tonalRamp": ["oklch(0.15 0.004 62)", "oklch(0.26 0.006 62)", "oklch(0.38 0.008 62)", "oklch(0.50 0.01 62)", "oklch(0.62 0.01 62)", "oklch(0.70 0.01 62)", "oklch(0.78 0.01 62)", "oklch(0.94 0.004 62)"] },
+      "dark-border": { "role": "neutral", "displayName": "Structural Rule", "canonical": "oklch(0.42 0.008 55)", "tonalRamp": ["oklch(0.15 0.004 55)", "oklch(0.24 0.006 55)", "oklch(0.33 0.007 55)", "oklch(0.42 0.008 55)", "oklch(0.54 0.008 55)", "oklch(0.68 0.007 55)", "oklch(0.82 0.005 55)", "oklch(0.95 0.003 55)"] },
+      "dark-accent": { "role": "primary", "displayName": "Copper Marker", "canonical": "oklch(0.78 0.09 55)", "tonalRamp": ["oklch(0.18 0.03 55)", "oklch(0.28 0.05 55)", "oklch(0.38 0.07 55)", "oklch(0.50 0.09 55)", "oklch(0.62 0.10 55)", "oklch(0.72 0.10 55)", "oklch(0.82 0.08 55)", "oklch(0.94 0.03 55)"] },
+      "light-background": { "role": "neutral", "displayName": "Cool Field", "canonical": "oklch(0.96 0.003 260)", "tonalRamp": ["oklch(0.15 0.004 260)", "oklch(0.28 0.006 260)", "oklch(0.42 0.007 260)", "oklch(0.56 0.007 260)", "oklch(0.70 0.006 260)", "oklch(0.82 0.005 260)", "oklch(0.90 0.004 260)", "oklch(0.96 0.003 260)"] },
+      "light-text": { "role": "neutral", "displayName": "Carbon Ink", "canonical": "oklch(0.16 0.008 270)", "tonalRamp": ["oklch(0.16 0.008 270)", "oklch(0.28 0.01 270)", "oklch(0.40 0.012 270)", "oklch(0.52 0.012 270)", "oklch(0.64 0.01 270)", "oklch(0.76 0.008 270)", "oklch(0.88 0.005 270)", "oklch(0.96 0.003 270)"] },
+      "light-accent": { "role": "primary", "displayName": "Burnt Copper", "canonical": "oklch(0.52 0.12 38)", "tonalRamp": ["oklch(0.18 0.04 38)", "oklch(0.28 0.07 38)", "oklch(0.40 0.10 38)", "oklch(0.52 0.12 38)", "oklch(0.64 0.11 38)", "oklch(0.74 0.09 38)", "oklch(0.84 0.06 38)", "oklch(0.94 0.025 38)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Architectural Display", "purpose": "Identity, page titles, and section hierarchy." },
+      "body": { "displayName": "Hyperlegible Reading", "purpose": "Long-form prose and explanatory UI copy." },
+      "label": { "displayName": "Technical Annotation", "purpose": "Code, tags, and compact metadata only." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.25, 1, 0.5, 1)", "purpose": "Direct state transitions." },
+      { "name": "ease-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Deliberate reveal and underline motion." }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "768px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single high-emphasis action.",
+      "html": "<button class=\"ds-button-primary\">Contact me</button>",
+      "css": ".ds-button-primary { border: 1px solid var(--color-accent); border-radius: 3px; padding: .65rem 1rem; background: var(--color-accent); color: var(--color-bg); font: 620 1rem var(--font-body); transition: transform var(--dur) var(--ease); } .ds-button-primary:hover { transform: translateY(-1px); } .ds-button-primary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A quiet bordered alternative action.",
+      "html": "<button class=\"ds-button-secondary\">Review projects</button>",
+      "css": ".ds-button-secondary { border: 1px solid var(--color-border); border-radius: 3px; padding: .65rem 1rem; background: transparent; color: var(--color-text); font: 560 1rem var(--font-body); } .ds-button-secondary:hover { border-color: var(--color-accent); color: var(--color-accent); } .ds-button-secondary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Compact technical filtering and metadata.",
+      "html": "<button class=\"ds-chip\">Security</button>",
+      "css": ".ds-chip { min-height: 2rem; border: 1px solid var(--color-border); border-radius: 3px; padding: .35rem .65rem; background: transparent; color: var(--color-text-3); font: 500 .75rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; } .ds-chip:hover, .ds-chip:focus-visible { border-color: var(--color-accent); color: var(--color-accent); }"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "description": "A quiet 44-pixel navigation target with accent state.",
+      "html": "<a class=\"ds-nav-link\" href=\"#\">Projects</a>",
+      "css": ".ds-nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem .85rem; color: var(--color-text-3); font: 400 .88rem var(--font-body); } .ds-nav-link:hover, .ds-nav-link:focus-visible { color: var(--color-text); } .ds-nav-link[aria-current=\"page\"] { color: var(--color-accent); }"
+    },
+    {
+      "name": "Ruled Work Item",
+      "kind": "custom",
+      "description": "A border-separated portfolio entry that reveals detail on interaction.",
+      "html": "<a class=\"ds-work-item\" href=\"#\"><strong>Pulsecure</strong><span>Rust / Axum / React</span></a>",
+      "css": ".ds-work-item { display: flex; justify-content: space-between; gap: 2.5rem; padding: 1.5rem 1rem; border-top: 1px solid var(--color-border); border-radius: 2px; color: var(--color-text); font-family: var(--font-display); } .ds-work-item span { color: var(--color-text-2); font: 400 .88rem var(--font-body); } .ds-work-item:hover, .ds-work-item:focus-visible { background: var(--color-surface); color: var(--color-accent); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Systems Field Manual",
+    "overview": "The interface should feel like a carefully edited engineering document: direct, legible, and built around evidence. Personality comes from exact spacing, ruled structure, and a rare copper signal—not generic cybersecurity decoration.",
+    "keyCharacteristics": ["High-contrast typography with clear role separation.", "Flat, ruled surfaces instead of decorative elevation.", "One restrained accent with a functional purpose.", "Dense technical content with generous reading rhythm.", "Light and dark themes that share structure, not simple inversion."],
+    "rules": [
+      { "name": "The Copper Signal Rule", "body": "Accent marks hierarchy or state; it never fills space merely to decorate it.", "section": "colors" },
+      { "name": "The Three-Voice Rule", "body": "Martian frames, Atkinson Next explains, and Atkinson Mono annotates. Never exchange their roles for novelty.", "section": "typography" },
+      { "name": "The Ruled Surface Rule", "body": "If spacing and a one-pixel rule can express hierarchy, adding a floating container is prohibited.", "section": "elevation" }
+    ],
+    "dos": ["Do let real technical content and exact metadata carry credibility.", "Do preserve Martian Grotesk, Atkinson Hyperlegible Next, and Atkinson Hyperlegible Mono in their assigned roles.", "Do use solid color, hairline rules, and generous negative space.", "Do keep every generated social image deterministic and tied to Jekyll front matter."],
+    "donts": ["Don't introduce AI slop: generic developer-portfolio tropes, gratuitous gradients or glow, fake terminal decoration, interchangeable card grids, visual noise, or effects that communicate nothing.", "Don't add cyberpunk neon, circuit-board patterns, shields, locks, glassmorphism, or generic security iconography.", "Don't replace the established fonts with approximations inside generated assets.", "Don't create a second manual path for social images or keep obsolete fallback artwork."]
+  }
+}

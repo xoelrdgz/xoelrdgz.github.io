@@ -2,33 +2,58 @@
 <html lang="en">
 
 <head>
+    {% assign meta_title = page.title | default: site.title %}
+    {% assign meta_description = page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 %}
+    {% assign og_type = "website" %}
+    {% assign og_image_path = "/assets/og/home.png" %}
+    {% if page.url == "/" %}
+        {% assign meta_title = site.title %}
+    {% elsif page.collection == "projects" %}
+        {% assign og_image_path = "/assets/og/projects/" | append: page.slug | append: ".png" %}
+    {% elsif page.collection == "writeups" %}
+        {% assign og_type = "article" %}
+        {% assign og_image_path = "/assets/og/writeups/" | append: page.slug | append: ".png" %}
+    {% elsif page.url == "/projects/" %}
+        {% assign og_image_path = "/assets/og/projects.png" %}
+    {% elsif page.url == "/writeups/" %}
+        {% assign og_image_path = "/assets/og/writeups.png" %}
+    {% endif %}
+    {% assign og_image_alt = meta_title | append: ' — ' | append: site.title %}
+    {% if page.url == "/" %}
+        {% assign og_image_alt = site.title | append: ' — Cybersecurity portfolio' %}
+    {% endif %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="view-transition" content="same-origin">
     <title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-    <meta name="description"
-        content="{% if page.excerpt %}{{ page.excerpt | strip_html | truncate: 160 }}{% else %}{{ site.description | strip_html | truncate: 160 }}{% endif %}">
+    <meta name="description" content="{{ meta_description | escape }}">
     <meta name="author" content="{{ site.title }}">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="{{ og_type }}">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
-    <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
-    <meta property="og:description"
-        content="{% if page.excerpt %}{{ page.excerpt | strip_html | truncate: 160 }}{% else %}{{ site.description | strip_html | truncate: 160 }}{% endif %}">
+    <meta property="og:title" content="{{ meta_title | escape }}">
+    <meta property="og:description" content="{{ meta_description | escape }}">
     <meta property="og:site_name" content="{{ site.title }}">
-    <meta property="og:image" content="{{ '/assets/og-image.png' | absolute_url }}">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="{{ og_image_path | absolute_url }}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ og_image_alt | escape }}">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="{{ '/assets/og-image.png' | absolute_url }}">
-    <meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
-    <meta name="twitter:description"
-        content="{% if page.excerpt %}{{ page.excerpt | strip_html | truncate: 160 }}{% else %}{{ site.description | strip_html | truncate: 160 }}{% endif %}">
+    <meta name="twitter:image" content="{{ og_image_path | absolute_url }}">
+    <meta name="twitter:image:alt" content="{{ og_image_alt | escape }}">
+    <meta name="twitter:title" content="{{ meta_title | escape }}">
+    <meta name="twitter:description" content="{{ meta_description | escape }}">
 
     <link rel="canonical" href="{{ page.url | absolute_url }}">
 
-    <link rel="icon" href="{{ '/assets/favicon-light.svg' | relative_url }}" type="image/svg+xml">
-    <link rel="alternate icon" href="{{ '/assets/og-image.png' | relative_url }}" type="image/png">
+    <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="16x16 32x32">
+    <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+    <link rel="icon" href="{{ '/assets/favicon-32.png' | relative_url }}" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}" sizes="180x180">
     <link rel="manifest" href="{{ '/manifest.json' | relative_url }}">
     <meta name="theme-color" content="#1d1a18" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f0f2f4" media="(prefers-color-scheme: light)">
@@ -162,7 +187,10 @@
     </footer>
 
     <script src="{{ '/js/script.js' | relative_url }}" defer></script>
-    <script>console.log('%c> root@xoel ~ $%c Curiosity is a good sign.', 'color: #b8956a; font-family: monospace; font-weight: bold', 'color: inherit');</script>
+    <script>
+        const consoleAccent = getComputedStyle(document.documentElement).getPropertyValue('--color-accent');
+        console.log('%c> root@xoel ~ $%c Curiosity is a good sign.', `color: ${consoleAccent}; font-family: monospace; font-weight: bold`, 'color: inherit');
+    </script>
 </body>
 
 </html>

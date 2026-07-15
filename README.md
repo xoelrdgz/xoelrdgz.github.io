@@ -19,6 +19,15 @@ I am a computer engineering student building a portfolio around cybersecurity, b
 
 This site is built with Jekyll and hosted on GitHub Pages.
 
+Social preview images and app icons are generated from the site's front matter and local font files:
+
+```bash
+ruby scripts/generate_social_images.rb
+```
+
+The command requires `rsvg-convert` from `librsvg2-bin`. The GitHub Pages workflow installs it and regenerates every image before each deployment.
+After the workflow is merged for the first time, select **GitHub Actions** under **Settings → Pages → Build and deployment → Source**.
+
 ## Contact
 
 - Email: [xoel2r@gmail.com](mailto:xoel2r@gmail.com)

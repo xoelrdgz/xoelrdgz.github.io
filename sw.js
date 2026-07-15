@@ -1,4 +1,4 @@
-const CACHE_NAME = 'xr-portfolio-v5';
+const CACHE_NAME = 'xr-portfolio-v6';
 const STATIC_ASSETS = [
     '/',
     '/css/style.css',
@@ -7,7 +7,10 @@ const STATIC_ASSETS = [
     '/assets/fonts/AtkinsonHyperlegibleNext-wght.ttf',
     '/assets/fonts/MartianGrotesk-wdth-wght.woff2',
     '/assets/fonts/AtkinsonHyperlegibleMono-wght.ttf',
-    '/assets/favicon-light.svg'
+    '/favicon.ico',
+    '/assets/favicon.svg',
+    '/assets/favicon-32.png',
+    '/assets/icon-192.png'
 ];
 
 self.addEventListener('install', event => {
