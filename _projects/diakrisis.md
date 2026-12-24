@@ -36,6 +36,8 @@ It is strictly an analysis workbench: it does not generate exploits, payloads, s
 - **Tribunal TUI (`diakrisis tui`):** Keyboard-driven `ratatui` + `tachyonfx` terminal workbench with a Signal-vs-Noise scales bar, filterable docket, 4-tab exhibit autopsy (`Verdict`, `Hexdump Heatmap`, `Machine`, `Testimony`), and one-key HTML dossier export.
 - **Self-contained HTML Forensic Dossier (`--format html`):** Single offline HTML file with zero external CDNs, interactive byte-influence hexdump linked to controlled registers, ELF mitigation matrix, disassembly/backtrace viewer, and copyable replay/GDB commands.
 
+![Diakrisis Tribunal TUI live walkthrough](/assets/diakrisis/diakrisis-tui.gif)
+
 ![Diakrisis Tribunal TUI — Verdict View](/assets/diakrisis/tui-verdict.png)
 
 ![Diakrisis Tribunal TUI — Hexdump Byte-Influence Heatmap](/assets/diakrisis/tui-hexdump.png)
