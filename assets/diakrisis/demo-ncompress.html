@@ -1,0 +1,1970 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Diakrisis — dk-e6994078746c40479afd2debde6b88c0</title><style>
+:root {
+  --bg: #0d0f12;
+  --surface: #14171c;
+  --panel: #1a1e25;
+  --inset: #101318;
+  --border: #2a2f3a;
+  --bronze-line: rgba(201, 162, 77, 0.28);
+  --ivory: #ece6da;
+  --parchment: #a9a295;
+  --muted: #767067;
+  --bronze: #c9a24d;
+  --bronze-soft: rgba(201, 162, 77, 0.16);
+  --crimson: #c94a44;
+  --crimson-soft: rgba(201, 74, 68, 0.18);
+  --ochre: #d49b38;
+  --ochre-soft: rgba(212, 155, 56, 0.16);
+  --verdigris: #5f9e7f;
+  --verdigris-soft: rgba(95, 158, 127, 0.16);
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ease: 180ms ease-out;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  padding: 0 24px 48px;
+}
+
+::selection {
+  background: rgba(201, 162, 77, 0.32);
+  color: var(--ivory);
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 2px;
+}
+
+code, pre, .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+/* Masthead */
+.masthead {
+  max-width: 1480px;
+  margin: 0 auto 20px;
+  padding: 24px 0 16px;
+  border-bottom: 1px solid var(--bronze-line);
+}
+
+.masthead-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.emblem {
+  color: var(--bronze);
+  flex-shrink: 0;
+}
+
+.brand-text { min-width: 0; }
+
+.wordmark {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  color: var(--ivory);
+}
+
+.campaign-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 6px;
+  color: var(--parchment);
+  font-size: 12px;
+}
+
+.meta-chip code {
+  color: var(--ivory);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 11.5px;
+  word-break: break-all;
+}
+
+.meta-hash code {
+  max-width: 320px;
+  display: inline-block;
+  vertical-align: bottom;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.seal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.seal-intact {
+  color: var(--verdigris);
+  background: var(--verdigris-soft);
+  border-color: rgba(95, 158, 127, 0.42);
+}
+
+.seal-compromised {
+  color: var(--crimson);
+  background: var(--crimson-soft);
+  border-color: rgba(201, 74, 68, 0.48);
+}
+
+.scales-balance {
+  margin-top: 16px;
+}
+
+.scales-bar {
+  display: flex;
+  width: 100%;
+  height: 5px;
+  background: var(--panel);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.bar-seg {
+  display: block;
+  height: 100%;
+  transition: width var(--ease);
+}
+
+.seg-high { background: var(--crimson); }
+.seg-medium { background: var(--ochre); }
+.seg-low { background: var(--verdigris); }
+.seg-empty { background: var(--border); }
+
+.scales-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--parchment);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-item strong {
+  color: var(--ivory);
+  font-variant-numeric: tabular-nums;
+}
+
+.swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+.integrity-record {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--parchment);
+}
+
+.integrity-record summary {
+  cursor: pointer;
+  color: var(--parchment);
+  user-select: none;
+  width: fit-content;
+}
+
+.integrity-record summary:hover { color: var(--ivory); }
+
+.integrity-line {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  word-break: break-all;
+}
+
+.integrity-line code {
+  font-size: 11px;
+  color: var(--parchment);
+}
+
+/* Workbench Grid */
+.workbench {
+  max-width: 1480px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .workbench {
+    grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
+  }
+  .docket {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+  }
+}
+
+/* Docket Panel */
+.docket {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.docket-controls {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  background: var(--inset);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--muted);
+  transition: border-color var(--ease);
+}
+
+.search-wrap:focus-within {
+  border-color: var(--bronze);
+  color: var(--bronze);
+}
+
+.search-wrap input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  padding: 7px 0;
+  outline: none;
+}
+
+.search-wrap input::placeholder { color: var(--muted); }
+
+.rank-filters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.filter-btn {
+  appearance: none;
+  background: var(--inset);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--parchment);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  padding: 5px 6px;
+  cursor: pointer;
+  transition: background var(--ease), color var(--ease), border-color var(--ease);
+}
+
+.filter-btn:hover {
+  color: var(--ivory);
+  border-color: var(--bronze-line);
+}
+
+.filter-btn.is-active {
+  background: var(--bronze-soft);
+  color: var(--ivory);
+  border-color: var(--bronze);
+}
+
+.docket-scroll {
+  overflow: auto;
+  flex: 1;
+  min-height: 160px;
+}
+
+.docket-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.docket-table th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  color: var(--parchment);
+  font-weight: 500;
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  z-index: 1;
+}
+
+.docket-table th.num,
+.docket-table td.num { text-align: right; }
+
+.docket-row {
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--ease);
+}
+
+.docket-row:hover { background: var(--panel); }
+
+.docket-row.is-selected {
+  background: var(--bronze-soft);
+  box-shadow: inset 0 1px 0 var(--bronze-line), inset 0 -1px 0 var(--bronze-line);
+}
+
+.docket-row td {
+  padding: 8px 10px;
+  vertical-align: middle;
+}
+
+.docket-row td code {
+  font-size: 11px;
+  color: var(--ivory);
+}
+
+.prim-code {
+  display: inline-block;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+  color: var(--parchment);
+}
+
+.rank-cell {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+}
+
+.rank-high { color: var(--crimson); }
+.rank-medium { color: var(--ochre); }
+.rank-low { color: var(--verdigris); }
+
+.docket-empty {
+  padding: 20px 14px;
+  text-align: center;
+  color: var(--parchment);
+  font-size: 12.5px;
+  margin: 0;
+}
+
+.docket-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--inset);
+  font-size: 11px;
+  color: var(--parchment);
+}
+
+.kbd-hint kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 4px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--ivory);
+  background: var(--surface);
+}
+
+.toggle-all-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--parchment);
+  font-size: 11px;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: border-color var(--ease), color var(--ease);
+}
+
+.toggle-all-btn:hover,
+.toggle-all-btn[aria-pressed="true"] {
+  border-color: var(--bronze);
+  color: var(--ivory);
+}
+
+/* Autopsy Panel */
+.autopsy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.exhibit {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: opacity var(--ease);
+}
+
+/* When JS is active, show only the selected exhibit unless Show all is enabled */
+body.js-ready:not(.show-all) .exhibit {
+  display: none;
+}
+
+body.js-ready:not(.show-all) .exhibit.is-active {
+  display: block;
+}
+
+.verdict-band {
+  padding: 20px 22px 0;
+}
+
+.verdict-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.verdict-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ivory);
+}
+
+.verdict-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.finding-id {
+  font-size: 11.5px;
+  color: var(--parchment);
+  background: var(--inset);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+.rank-badge {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+}
+
+.rank-badge.rank-high { background: var(--crimson-soft); border-color: rgba(201, 74, 68, 0.45); }
+.rank-badge.rank-medium { background: var(--ochre-soft); border-color: rgba(212, 155, 56, 0.45); }
+.rank-badge.rank-low { background: var(--verdigris-soft); border-color: rgba(95, 158, 127, 0.45); }
+
+.score-badge {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bronze);
+  padding: 2px 8px;
+  border: 1px solid var(--bronze-line);
+  border-radius: 3px;
+}
+
+.verdict-summary {
+  margin: 10px 0 0;
+  color: var(--parchment);
+  font-size: 13.5px;
+}
+
+.verdict-metrics {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.metric-block { display: flex; flex-direction: column; gap: 6px; }
+
+.metric-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12px;
+  color: var(--parchment);
+}
+
+.metric-label strong, .metric-label code {
+  color: var(--ivory);
+  font-size: 11.5px;
+}
+
+.meter {
+  height: 6px;
+  background: var(--inset);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.meter-thin { height: 5px; }
+
+.meter-fill {
+  display: block;
+  height: 100%;
+  transition: width var(--ease);
+}
+
+.meter-gold { background: var(--bronze); }
+.meter-high { background: var(--crimson); }
+.meter-medium { background: var(--ochre); }
+.meter-low { background: var(--verdigris); }
+
+.breakdown-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px 20px;
+}
+
+.breakdown-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 150px) minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.breakdown-key {
+  color: var(--parchment);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.breakdown-val {
+  text-align: right;
+  color: var(--ivory);
+}
+
+.notes-list {
+  margin: 14px 0 0;
+  padding: 0 0 0 18px;
+  color: var(--parchment);
+  font-size: 12.5px;
+}
+
+.notes-list li { margin: 3px 0; }
+
+/* Band sections inside exhibit (hairline separated, zero nested cards) */
+.band-section {
+  padding: 18px 22px;
+  border-top: 1px solid var(--border);
+}
+
+.verdict-band .band-section {
+  margin: 18px -22px 0;
+}
+
+.band-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.band-title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ivory);
+  letter-spacing: 0.02em;
+}
+
+.band-head .band-title { margin-bottom: 0; }
+
+.band-meta {
+  font-size: 11.5px;
+  color: var(--parchment);
+}
+
+.band-caption {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  color: var(--parchment);
+  word-break: break-word;
+}
+
+.sub-block { margin-top: 14px; }
+.sub-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--parchment);
+  letter-spacing: 0.03em;
+  cursor: default;
+}
+details > summary.sub-title { cursor: pointer; width: fit-content; }
+details > summary.sub-title:hover { color: var(--ivory); }
+
+.muted-note {
+  margin: 0;
+  color: var(--parchment);
+  font-size: 12.5px;
+}
+
+/* Mitigation Matrix */
+.mitigation-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.mit-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  background: var(--inset);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+.mit-name {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--parchment);
+}
+
+.mit-state {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mit-on { border-color: rgba(95, 158, 127, 0.42); }
+.mit-on .mit-state { color: var(--verdigris); }
+.mit-off { border-color: rgba(201, 74, 68, 0.45); }
+.mit-off .mit-state { color: var(--crimson); }
+.mit-warn { border-color: rgba(212, 155, 56, 0.45); }
+.mit-warn .mit-state { color: var(--ochre); }
+.mit-neutral .mit-state { color: var(--ivory); }
+
+/* Controlled Field Chips */
+.chip-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.ctrl-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  background: var(--inset);
+  border: 1px solid var(--crimson);
+  border-radius: 3px;
+  color: var(--ivory);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background var(--ease), border-color var(--ease);
+}
+
+.ctrl-chip.is-ip {
+  border-color: var(--bronze);
+  background: rgba(201, 74, 68, 0.14);
+}
+
+.ctrl-chip:hover,
+.ctrl-chip.is-active {
+  background: var(--crimson-soft);
+}
+
+.ctrl-chip.is-ip:hover,
+.ctrl-chip.is-ip.is-active {
+  background: rgba(201, 162, 77, 0.22);
+}
+
+.chip-sep { color: var(--muted); }
+.chip-off {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--parchment);
+}
+
+/* Interactive Hexdump */
+.hexdump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  font-size: 11.5px;
+}
+
+.hexdump-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--parchment);
+}
+
+.sw-inf { background: rgba(201, 162, 77, 0.55); border: 1px solid var(--bronze); }
+.sw-ctrl { background: rgba(201, 74, 68, 0.55); border: 1px solid var(--crimson); }
+.sw-ip { background: rgba(201, 74, 68, 0.7); border: 1px solid var(--bronze); }
+
+.hexdump-status {
+  color: var(--ivory);
+  font-size: 11px;
+}
+
+.hexdump-host {
+  overflow-x: auto;
+  background: var(--inset);
+  border: 1px solid var(--border);
+  border-radius: 0 0 3px 3px;
+  padding: 8px 10px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.hex-row {
+  display: grid;
+  grid-template-columns: 62px auto 14px auto;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  line-height: 1.55;
+  white-space: nowrap;
+  width: fit-content;
+}
+
+.hex-off { color: var(--muted); user-select: none; }
+.hex-bytes, .hex-ascii { display: flex; }
+
+.hb {
+  display: inline-block;
+  width: 21px;
+  text-align: center;
+  border-radius: 2px;
+  color: var(--parchment);
+  cursor: crosshair;
+  transition: background var(--ease), color var(--ease);
+}
+
+.hb.gap { margin-right: 8px; }
+
+.ha {
+  display: inline-block;
+  width: 9px;
+  text-align: center;
+  border-radius: 1px;
+  color: var(--parchment);
+  cursor: crosshair;
+}
+
+.hb.b-inf, .ha.b-inf {
+  background: rgba(201, 162, 77, 0.22);
+  color: var(--ivory);
+}
+
+.hb.b-ctrl, .ha.b-ctrl {
+  background: rgba(201, 74, 68, 0.30);
+  color: var(--ivory);
+}
+
+.hb.b-ctrl-ip, .ha.b-ctrl-ip {
+  background: rgba(201, 74, 68, 0.42);
+  color: var(--ivory);
+  box-shadow: inset 0 0 0 1px rgba(201, 162, 77, 0.65);
+}
+
+.hb.b-both, .ha.b-both {
+  background: rgba(201, 74, 68, 0.38);
+  color: var(--ivory);
+  box-shadow: inset 0 0 0 1px var(--bronze);
+}
+
+.hb.is-hl, .ha.is-hl {
+  background: var(--bronze) !important;
+  color: #0d0f12 !important;
+  font-weight: 700;
+}
+
+/* Register Grid */
+.reg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 6px;
+}
+
+.reg-cell {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 8px;
+  background: var(--inset);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 11.5px;
+  transition: border-color var(--ease), background var(--ease);
+}
+
+.reg-name {
+  font-family: var(--font-mono);
+  color: var(--parchment);
+  text-transform: uppercase;
+  font-size: 10.5px;
+}
+
+.reg-val {
+  color: var(--ivory);
+  font-size: 11.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reg-cell.is-ctrl {
+  border-color: var(--crimson);
+  background: var(--crimson-soft);
+}
+
+.reg-cell.is-ip {
+  border-color: var(--bronze);
+  background: rgba(201, 74, 68, 0.22);
+}
+
+.reg-cell.is-hl {
+  border-color: var(--bronze);
+  background: var(--bronze-soft);
+}
+
+/* Code blocks & structured diagnostics */
+.code-block {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--inset);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--ivory);
+  font-size: 11.5px;
+  line-height: 1.5;
+  overflow-x: auto;
+  max-height: 280px;
+}
+
+.diag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px 16px;
+  padding: 10px 12px;
+  background: var(--inset);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.diag-wide { grid-column: 1 / -1; }
+.diag-k {
+  display: block;
+  font-size: 10.5px;
+  color: var(--parchment);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.diag-grid code { color: var(--ivory); font-size: 11.5px; word-break: break-word; }
+
+/* Key-value metadata ledger */
+.kv-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.kv-list li {
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--parchment);
+  word-break: break-word;
+}
+
+.kv-list li code {
+  color: var(--ivory);
+  font-size: 11.5px;
+}
+
+/* Commands & copy buttons */
+.cmd-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cmd-row {
+  background: var(--inset);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.cmd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.cmd-label { font-size: 11.5px; color: var(--parchment); }
+
+.cmd-code {
+  margin: 0;
+  padding: 8px 10px;
+  overflow-x: auto;
+  font-size: 11.5px;
+  color: var(--ivory);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.copy-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--parchment);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  padding: 2px 8px;
+  cursor: pointer;
+  transition: color var(--ease), border-color var(--ease), background var(--ease);
+}
+
+.copy-btn:hover { color: var(--ivory); border-color: var(--bronze); }
+.copy-btn.is-copied { color: var(--verdigris); border-color: var(--verdigris); }
+.copy-btn.is-failed { color: var(--crimson); border-color: var(--crimson); }
+
+/* Artifacts & Evidence lists */
+.artifact-list, .evidence-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.artifact-list li, .evidence-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--border);
+  font-size: 11.5px;
+}
+
+.art-name { color: var(--ivory); font-weight: 500; min-width: 120px; }
+.art-hash { flex: 1; min-width: 180px; color: var(--parchment); word-break: break-all; }
+
+.evidence-list li code {
+  color: var(--parchment);
+  font-size: 11px;
+  word-break: break-word;
+}
+
+.health-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--border);
+}
+
+.health-ok { color: var(--verdigris); background: var(--verdigris-soft); border-color: rgba(95, 158, 127, 0.4); }
+.health-degraded { color: var(--ochre); background: var(--ochre-soft); border-color: rgba(212, 155, 56, 0.45); }
+.health-invalid { color: var(--crimson); background: var(--crimson-soft); border-color: rgba(201, 74, 68, 0.45); }
+
+/* Bottom Ledgers */
+section {
+  max-width: 1480px;
+  margin: 28px auto 0;
+}
+
+section > h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ivory);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--bronze-line);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.ledger-table th {
+  text-align: left;
+  padding: 9px 12px;
+  background: var(--panel);
+  color: var(--parchment);
+  font-weight: 500;
+  border-bottom: 1px solid var(--border);
+}
+
+.ledger-table th.num, .ledger-table td.num { text-align: right; }
+
+.ledger-row {
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background var(--ease);
+}
+
+.ledger-row:last-child { border-bottom: 0; }
+.ledger-row:hover { background: var(--panel); }
+
+.ledger-row td {
+  padding: 8px 12px;
+  vertical-align: top;
+  color: var(--ivory);
+}
+
+.ledger-row td code { font-size: 11px; }
+
+.inline-pre {
+  margin: 0;
+  font-size: 11px;
+  color: var(--parchment);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-width: 340px;
+}
+
+.inline-cmd {
+  display: inline-block;
+  max-width: 320px;
+  word-break: break-all;
+  color: var(--parchment);
+}
+
+.empty-state {
+  padding: 40px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  text-align: center;
+  color: var(--parchment);
+}
+
+.empty-state h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  color: var(--ivory);
+}
+
+@media (max-width: 720px) {
+  body { padding: 0 12px 32px; }
+  .verdict-band, .band-section { padding-left: 14px; padding-right: 14px; }
+  .verdict-band .band-section { margin-left: -14px; margin-right: -14px; }
+  .wordmark { font-size: 21px; }
+}
+</style></head><body><header class="masthead"><div class="masthead-top"><div class="brand"><svg class="emblem" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v29"/><path d="M12 34h16"/><path d="M15 31h10"/><circle cx="20" cy="6" r="1.5"/><path d="M7 12h26"/><path d="M20 9l-2 3h4l-2-3z"/><path d="M7 12l-4 11h8L7 12z"/><path d="M33 12l-4 11h8l-4-11z"/><path d="M3 23a4.2 3 0 0 0 8 0"/><path d="M29 23a4.2 3 0 0 0 8 0"/></svg><div class="brand-text"><h1 class="wordmark">DIAKRISIS</h1><div class="campaign-meta"><span class="meta-chip">Campaign <code>dk-e6994078746c40479afd2debde6b88c0</code></span><span class="meta-chip">Crashes <strong>4</strong></span><span class="meta-chip">Target <code>/tmp/diakrisis-demo-ncompress/bin/ncompress @@@</code></span><span class="meta-chip meta-hash">SHA-256 <code>a2494b12bae0bdbd4b6ca0ae258574d445fae6fd1e51378ed9dd3447fe81b2cf</code></span></div></div></div><div class="seal-pill seal-intact" title="Database &amp; evidence integrity status"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8l5 2v4.1c0 3.2-2.1 5.5-5 6.4-2.9-.9-5-3.2-5-6.4V3.8l5-2z"/><path d="M5.7 8.1l1.6 1.6 3.1-3.2"/></svg><span>INTACT</span></div></div><div class="scales-balance"><div class="scales-bar" role="img" aria-label="Severity distribution"><span class="bar-seg seg-high" style="width:50.00%"></span><span class="bar-seg seg-medium" style="width:0.00%"></span><span class="bar-seg seg-low" style="width:50.00%"></span></div><div class="scales-legend"><span class="legend-item"><i class="swatch seg-high"></i>High <strong>2</strong></span><span class="legend-item"><i class="swatch seg-medium"></i>Medium <strong>0</strong></span><span class="legend-item"><i class="swatch seg-low"></i>Low <strong>2</strong></span></div></div><details class="integrity-record"><summary>Integrity Ledger</summary><p class="integrity-line"><strong>Integrity:</strong> <code>ok=true sqlite=ok schema_ok=true schema_user_version=3 schema_expected_version=3 orphan_analyzer_runs=0 orphan_evidence_items=0 evidence_items_missing_run=0 evidence_items_run_crash_mismatch=0 orphan_primitive_decisions=0 primitive_citations_missing_primitive=0 primitive_citations_missing_evidence=0 primitive_citations_crash_mismatch=0 ranks_missing_crash=0 ranks_missing_primitive=0 orphan_repro_attempts=0 orphan_artifacts=0 artifacts_missing_run=0 artifacts_run_crash_mismatch=0 artifacts_missing_hash_fact=0</code></p></details></header><div class="workbench"><aside class="docket" aria-label="Crash docket"><div class="docket-controls"><label class="search-wrap" aria-label="Search exhibits"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L13.8 13.8"/></svg><input type="search" id="dk-search" placeholder="Filter crash, primitive, ID…" autocomplete="off"></label><div class="rank-filters" role="group" aria-label="Filter by rank"><button type="button" class="filter-btn is-active" data-rank-filter="all">All</button><button type="button" class="filter-btn" data-rank-filter="high">High</button><button type="button" class="filter-btn" data-rank-filter="medium">Medium</button><button type="button" class="filter-btn" data-rank-filter="low">Low</button></div></div><div class="docket-scroll"><table class="docket-table"><thead><tr><th>Rank</th><th class="num">Score</th><th>Crash</th><th>Primitive</th></tr></thead><tbody id="dk-docket-body"><tr class="docket-row is-selected" tabindex="0" data-crash-id="dk-crash-00000" data-rank="high" data-search="dk-crash-00000 01_long_path_cyclic.bin instruction_pointer_control dk-find-0000 high"><td class="rank-cell rank-high">high</td><td class="num"><code>107</code></td><td><code>dk-crash-00000</code></td><td><code class="prim-code">instruction_pointer_control</code></td></tr><tr class="docket-row" tabindex="0" data-crash-id="dk-crash-00001" data-rank="high" data-search="dk-crash-00001 02_short_path_overflow.bin instruction_pointer_control dk-find-0001 high"><td class="rank-cell rank-high">high</td><td class="num"><code>107</code></td><td><code>dk-crash-00001</code></td><td><code class="prim-code">instruction_pointer_control</code></td></tr><tr class="docket-row" tabindex="0" data-crash-id="dk-crash-00002" data-rank="low" data-search="dk-crash-00002 03_malformed_lzw_header.z low_value_crash dk-find-0002 low"><td class="rank-cell rank-low">low</td><td class="num"><code>18</code></td><td><code>dk-crash-00002</code></td><td><code class="prim-code">low_value_crash</code></td></tr><tr class="docket-row" tabindex="0" data-crash-id="dk-crash-00003" data-rank="low" data-search="dk-crash-00003 04_truncated_stream.z low_value_crash dk-find-0003 low"><td class="rank-cell rank-low">low</td><td class="num"><code>18</code></td><td><code>dk-crash-00003</code></td><td><code class="prim-code">low_value_crash</code></td></tr></tbody></table><p class="docket-empty" id="dk-docket-empty" hidden>No exhibits match the current filter.</p></div><div class="docket-footer"><span class="kbd-hint"><kbd>j</kbd>/<kbd>k</kbd> navigate</span><span class="kbd-hint"><kbd>/</kbd> search</span><button type="button" class="toggle-all-btn" id="dk-toggle-all" aria-pressed="false">Show all</button></div></aside><main class="autopsy" id="dk-autopsy"><article class="exhibit is-active" id="exhibit-dk-crash-00000" data-crash-id="dk-crash-00000"><div class="verdict-band"><div class="verdict-head"><h2 class="verdict-title">instruction_pointer_control</h2><div class="verdict-badges"><code class="finding-id">dk-find-0000</code><span class="rank-badge rank-high">high</span><span class="score-badge">107</span></div></div><p class="verdict-summary">typed instruction pointer or register evidence shows pattern-derived instruction-pointer control</p><div class="verdict-metrics"><div class="metric-block"><div class="metric-label"><span>Confidence</span><strong class="num">90%</strong></div><div class="meter"><span class="meter-fill meter-gold" style="width:90.0%"></span></div></div><div class="metric-block"><div class="metric-label"><span>Score</span><code class="num">Final 107/100 · Raw 107</code></div><div class="meter"><span class="meter-fill meter-high" style="width:100%"></span></div></div></div><div class="breakdown-grid"><div class="breakdown-row"><span class="breakdown-key">control_strength</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:100.0%"></span></div><code class="num breakdown-val">30</code></div><div class="breakdown-row"><span class="breakdown-key">exploit_complexity</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:33.3%"></span></div><code class="num breakdown-val">10</code></div><div class="breakdown-row"><span class="breakdown-key">influence_confidence</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:30.0%"></span></div><code class="num breakdown-val">9</code></div><div class="breakdown-row"><span class="breakdown-key">mitigation_burden</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:26.7%"></span></div><code class="num breakdown-val">8</code></div><div class="breakdown-row"><span class="breakdown-key">primitive_usefulness</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:83.3%"></span></div><code class="num breakdown-val">25</code></div><div class="breakdown-row"><span class="breakdown-key">reproducibility</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:50.0%"></span></div><code class="num breakdown-val">15</code></div><div class="breakdown-row"><span class="breakdown-key">stability</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:33.3%"></span></div><code class="num breakdown-val">10</code></div></div><ul class="notes-list"><li>confirm register control on the minimized input under the recorded debugger command</li><li>map controlled bytes to the crashing register before evaluating mitigations</li></ul><div class="band-section"><h3 class="band-title">Mitigation Matrix</h3><div class="mitigation-matrix"><div class="mit-cell mit-on"><span class="mit-name">NX</span><span class="mit-state">enabled</span></div><div class="mit-cell mit-off"><span class="mit-name">PIE</span><span class="mit-state">disabled</span></div><div class="mit-cell mit-off"><span class="mit-name">CANARY</span><span class="mit-state">disabled</span></div><div class="mit-cell mit-warn"><span class="mit-name">RELRO</span><span class="mit-state">partial</span></div><div class="mit-cell mit-neutral"><span class="mit-name">STRIPPED</span><span class="mit-state">no</span></div></div></div></div><div class="band-section"><div class="band-head"><h3 class="band-title">Input Byte Heatmap</h3><span class="band-meta num">Showing first 1024 of 1505 bytes</span></div><div class="chip-strip" role="group" aria-label="Controlled fields"><button type="button" class="ctrl-chip is-ip" data-cf-index="0" data-reg="return_address"><code>return_address</code><span class="chip-sep">·</span><code>0x314a62304a623949</code><span class="chip-off num">+0x41d (8B)</span></button><button type="button" class="ctrl-chip" data-cf-index="1" data-reg="rbp"><code>registers.rbp</code><span class="chip-sep">·</span><code>0x6238496237496236</code><span class="chip-off num">+0x415 (8B)</span></button></div><div class="hexdump-bar"><div class="hexdump-legend"><span class="legend-item"><i class="swatch sw-inf"></i>Influential</span><span class="legend-item"><i class="swatch sw-ctrl"></i>Controlled</span><span class="legend-item"><i class="swatch sw-ip"></i>IP / PC</span></div><code class="hexdump-status" data-role="hex-status">Hover a byte or controlled chip</code></div><div class="hexdump-host" data-role="hexdump"></div><p class="band-caption">Influential offsets: <code>0, 1, 2, 3, 4</code> (5 offsets across 256 tested bytes)</p></div><div class="band-section"><h3 class="band-title">Machine State</h3><div class="reg-grid"><div class="reg-cell" data-reg="cs"><span class="reg-name">cs</span><code class="reg-val">0x33</code></div><div class="reg-cell" data-reg="ds"><span class="reg-name">ds</span><code class="reg-val">0x0</code></div><div class="reg-cell" data-reg="eflags"><span class="reg-name">eflags</span><code class="reg-val">0x10206</code></div><div class="reg-cell" data-reg="es"><span class="reg-name">es</span><code class="reg-val">0x0</code></div><div class="reg-cell" data-reg="fs"><span class="reg-name">fs</span><code class="reg-val">0x0</code></div><div class="reg-cell" data-reg="gs"><span class="reg-name">gs</span><code class="reg-val">0x0</code></div><div class="reg-cell" data-reg="r10"><span class="reg-name">r10</span><code class="reg-val">0x0</code></div><div class="reg-cell" data-reg="r11"><span class="reg-name">r11</span><code class="reg-val">0x246</code></div><div class="reg-cell" data-reg="r12"><span class="reg-name">r12</span><code class="reg-val">0x7fffffffeb28</code></div><div class="reg-cell" data-reg="r13"><span class="reg-name">r13</span><code class="reg-val">0x2</code></div><div class="reg-cell" data-reg="r14"><span class="reg-name">r14</span><code class="reg-val">0x7ffff7ffd000</code></div><div class="reg-cell" data-reg="r15"><span class="reg-name">r15</span><code class="reg-val">0x405df0</code></div><div class="reg-cell" data-reg="r8"><span class="reg-name">r8</span><code class="reg-val">0x71</code></div><div class="reg-cell" data-reg="r9"><span class="reg-name">r9</span><code class="reg-val">0x0</code></div><div class="reg-cell" data-reg="rax"><span class="reg-name">rax</span><code class="reg-val">0x0</code></div><div class="reg-cell is-ctrl" data-reg="rbp"><span class="reg-name">rbp</span><code class="reg-val">0x6238496237496236</code></div><div class="reg-cell" data-reg="rbx"><span class="reg-name">rbx</span><code class="reg-val">0x0</code></div><div class="reg-cell" data-reg="rcx"><span class="reg-name">rcx</span><code class="reg-val">0x7ffff7e1b740</code></div><div class="reg-cell" data-reg="rdi"><span class="reg-name">rdi</span><code class="reg-val">0x7fffffffc970</code></div><div class="reg-cell" data-reg="rdx"><span class="reg-name">rdx</span><code class="reg-val">0x0</code></div><div class="reg-cell" data-reg="rip"><span class="reg-name">rip</span><code class="reg-val">0x402847</code></div><div class="reg-cell" data-reg="rsi"><span class="reg-name">rsi</span><code class="reg-val">0x7fffffffc9a0</code></div><div class="reg-cell" data-reg="rsp"><span class="reg-name">rsp</span><code class="reg-val">0x7fffffffd9a8</code></div><div class="reg-cell" data-reg="ss"><span class="reg-name">ss</span><code class="reg-val">0x2b</code></div></div><div class="sub-block"><h4 class="sub-title">Disassembly</h4><pre class="code-block">=&gt; 0x402847 &lt;comprexx+4036&gt;:	ret
+   0x402848 &lt;compress&gt;:	push   %rbp
+   0x402849 &lt;compress+1&gt;:	mov    %rsp,%rbp
+   0x40284c &lt;compress+4&gt;:	push   %r13
+   0x40284e &lt;compress+6&gt;:	push   %r12
+   0x402850 &lt;compress+8&gt;:	push   %rbx
+   0x402851 &lt;compress+9&gt;:	sub    $0x68,%rsp
+   0x402855 &lt;compress+13&gt;:	mov    %edi,-0x74(%rbp)
+   0x402858 &lt;compress+16&gt;:	mov    %esi,-0x78(%rbp)
+   0x40285b &lt;compress+19&gt;:	movl   $0x0,-0x44(%rbp)
+   0x402862 &lt;compress+26&gt;:	movq   $0x2710,-0x50(%rbp)
+   0x40286a &lt;compress+34&gt;:	movl   $0x9,-0x40(%rbp)
+   0x402871 &lt;compress+41&gt;:	mov    -0x40(%rbp),%eax
+   0x402874 &lt;compress+44&gt;:	mov    $0x1,%edx
+   0x402879 &lt;compress+49&gt;:	mov    %eax,%ecx
+   0x40287b &lt;compress+51&gt;:	shl    %cl,%rdx</pre></div><div class="sub-block"><h4 class="sub-title">Backtrace</h4><pre class="code-block">#0  0x0000000000402847 in comprexx (fileptr=0x7fffffffd9c8) at demo/targets/ncompress-4.2.4/compress42.c:1252
+#1  0x314a62304a623949 in ?? ()
+#2  0x4a62334a62324a62 in ?? ()
+#3  0x62364a62354a6234 in ?? ()
+#4  0x394a62384a62374a in ?? ()
+#5  0x4b62314b62304b62 in ?? ()
+#6  0x62344b62334b6232 in ?? ()
+#7  0x374b62364b62354b in ?? ()
+#8  0x4c62394b62384b62 in ?? ()
+#9  0x62324c62314c6230 in ?? ()
+#10 0x354c62344c62334c in ?? ()
+#11 0x4c62374c62364c62 in ?? ()
+#12 0x62304d62394c6238 in ?? ()
+#13 0x334d62324d62314d in ?? ()
+#14 0x4d62354d62344d62 in ?? ()
+#15 0x62384d62374d6236 in ?? ()
+#16 0x314e62304e62394d in ?? ()
+#17 0x4e62334e62324e62 in ?? ()
+#18 0x62364e62354e6234 in ?? ()
+#19 0x394e62384e62374e in ?? ()
+#20 0x4f62314f62304f62 in ?? ()
+#21 0x62344f62334f6232 in ?? ()
+#22 0x374f62364f62354f in ?? ()
+#23 0x5062394f62384f62 in ?? ()
+#24 0x6232506231506230 in ?? ()
+#25 0x3550623450623350 in ?? ()
+#26 0x5062375062365062 in ?? ()
+#27 0x6230516239506238 in ?? ()
+#28 0x3351623251623151 in ?? ()
+#29 0x5162355162345162 in ?? ()
+#30 0x6238516237516236 in ?? ()
+#31 0x3152623052623951 in ?? ()
+#32 0x5262335262325262 in ?? ()
+#33 0x6236526235526234 in ?? ()
+#34 0x3952623852623752 in ?? ()
+#35 0x5362315362305362 in ?? ()
+#36 0x6234536233536232 in ?? ()
+#37 0x3753623653623553 in ?? ()
+#38 0x5462395362385362 in ?? ()
+#39 0x6232546231546230 in ?? ()
+#40 0x3554623454623354 in ?? ()
+#41 0x5462375462365462 in ?? ()
+#42 0x6230556239546238 in ?? ()
+#43 0x3355623255623155 in ?? ()
+#44 0x5562355562345562 in ?? ()
+#45 0x6238556237556236 in ?? ()
+#46 0x3156623056623955 in ?? ()
+#47 0x5662335662325662 in ?? ()
+#48 0x6236566235566234 in ?? ()
+#49 0x3956623856623756 in ?? ()
+#50 0x5762315762305762 in ?? ()
+#51 0x6234576233576232 in ?? ()
+#52 0x3757623657623557 in ?? ()
+#53 0x5862395762385762 in ?? ()
+#54 0x6232586231586230 in ?? ()
+#55 0x3558623458623358 in ?? ()
+#56 0x5862375862365862 in ?? ()
+#57 0x364e610039586238 in ?? ()
+#58 0x4e61384e61374e61 in ?? ()
+#59 0x61314f61304f6139 in ?? ()
+#60 0x344f61334f61324f in ?? ()
+#61 0x4f61364f61354f61 in ?? ()
+#62 0x61394f61384f6137 in ?? ()
+#63 0x3250613150613050 in ?? ()
+#64 0x5061345061335061 in ?? ()
+#65 0x6137506136506135 in ?? ()
+#66 0x3051613950613850 in ?? ()
+#67 0x5161325161315161 in ?? ()
+#68 0x6135516134516133 in ?? ()
+#69 0x3851613751613651 in ?? ()
+#70 0x5261305261395161 in ?? ()
+#71 0x6133526132526131 in ?? ()
+#72 0x3652613552613452 in ?? ()
+#73 0x5261385261375261 in ?? ()
+#74 0x6131536130536139 in ?? ()
+#75 0x3453613353613253 in ?? ()
+#76 0x5361365361355361 in ?? ()
+#77 0x6139536138536137 in ?? ()
+#78 0x3254613154613054 in ?? ()
+#79 0x5461345461335461 in ?? ()
+#80 0x6137546136546135 in ?? ()
+#81 0x3055613954613854 in ?? ()
+#82 0x5561325561315561 in ?? ()
+#83 0x6135556134556133 in ?? ()
+#84 0x3855613755613655 in ?? ()
+#85 0x5661305661395561 in ?? ()
+#86 0x6133566132566131 in ?? ()
+#87 0x3656613556613456 in ?? ()
+#88 0x5661385661375661 in ?? ()
+#89 0x6131576130576139 in ?? ()
+#90 0x3457613357613257 in ?? ()
+#91 0x5761365761355761 in ?? ()
+#92 0x6139576138576137 in ?? ()
+#93 0x3258613158613058 in ?? ()
+#94 0x5861345861335861 in ?? ()
+#95 0x6137586136586135 in ?? ()
+#96 0x3059613958613858 in ?? ()
+#97 0x5961325961315961 in ?? ()
+#98 0x6135596134596133 in ?? ()
+#99 0x3859613759613659 in ?? ()
+#100 0x5a61305a61395961 in ?? ()
+#101 0x61335a61325a6131 in ?? ()
+#102 0x365a61355a61345a in ?? ()
+#103 0x5a61385a61375a61 in ?? ()
+#104 0x6231416230416239 in ?? ()
+#105 0x3441623341623241 in ?? ()
+#106 0x4162364162354162 in ?? ()
+#107 0x6239416238416237 in ?? ()
+#108 0x3242623142623042 in ?? ()
+#109 0x4262344262334262 in ?? ()
+#110 0x6237426236426235 in ?? ()
+#111 0x3043623942623842 in ?? ()
+#112 0x4362324362314362 in ?? ()
+#113 0x6235436234436233 in ?? ()
+#114 0x3843623743623643 in ?? ()
+#115 0x4462304462394362 in ?? ()
+#116 0x6233446232446231 in ?? ()
+#117 0x3644623544623444 in ?? ()
+#118 0x4462384462374462 in ?? ()
+#119 0x6231456230456239 in ?? ()
+#120 0x3445623345623245 in ?? ()
+#121 0x4562364562354562 in ?? ()
+#122 0x6239456238456237 in ?? ()
+#123 0x3246623146623046 in ?? ()
+#124 0x4662344662334662 in ?? ()
+#125 0x6237466236466235 in ?? ()
+#126 0x3047623946623846 in ?? ()
+#127 0x4762324762314762 in ?? ()
+#128 0x6235476234476233 in ?? ()
+#129 0x3847623747623647 in ?? ()
+#130 0x4862304862394762 in ?? ()
+#131 0x6233486232486231 in ?? ()
+#132 0x3648623548623448 in ?? ()
+#133 0x4862384862374862 in ?? ()
+#134 0x6231496230496239 in ?? ()
+#135 0x3449623349623249 in ?? ()
+#136 0x4962364962354962 in ?? ()
+#137 0x6239496238496237 in ?? ()
+#138 0x324a62314a62304a in ?? ()
+#139 0x4a62344a62334a62 in ?? ()
+#140 0x62374a62364a6235 in ?? ()
+#141 0x304b62394a62384a in ?? ()
+#142 0x4b62324b62314b62 in ?? ()
+#143 0x62354b62344b6233 in ?? ()
+#144 0x384b62374b62364b in ?? ()
+#145 0x4c62304c62394b62 in ?? ()
+#146 0x62334c62324c6231 in ?? ()
+#147 0x364c62354c62344c in ?? ()
+#148 0x4c62384c62374c62 in ?? ()
+#149 0x62314d62304d6239 in ?? ()
+#150 0x344d62334d62324d in ?? ()
+#151 0x4d62364d62354d62 in ?? ()
+#152 0x62394d62384d6237 in ?? ()
+#153 0x324e62314e62304e in ?? ()
+#154 0x4e62344e62334e62 in ?? ()
+#155 0x62374e62364e6235 in ?? ()
+#156 0x304f62394e62384e in ?? ()
+#157 0x4f62324f62314f62 in ?? ()
+#158 0x62354f62344f6233 in ?? ()
+#159 0x384f62374f62364f in ?? ()
+#160 0x5062305062394f62 in ?? ()
+#161 0x6233506232506231 in ?? ()
+#162 0x3650623550623450 in ?? ()
+#163 0x5062385062375062 in ?? ()
+#164 0x6231516230516239 in ?? ()
+#165 0x3451623351623251 in ?? ()
+#166 0x5162365162355162 in ?? ()
+#167 0x6239516238516237 in ?? ()
+#168 0x3252623152623052 in ?? ()
+#169 0x5262345262335262 in ?? ()
+#170 0x6237526236526235 in ?? ()
+#171 0x3053623952623852 in ?? ()
+#172 0x5362325362315362 in ?? ()
+#173 0x6235536234536233 in ?? ()
+#174 0x3853623753623653 in ?? ()
+#175 0x5462305462395362 in ?? ()
+#176 0x6233546232546231 in ?? ()
+#177 0x3654623554623454 in ?? ()
+#178 0x5462385462375462 in ?? ()
+#179 0x6231556230556239 in ?? ()
+#180 0x3455623355623255 in ?? ()
+#181 0x5562365562355562 in ?? ()
+#182 0x6239556238556237 in ?? ()
+#183 0x3256623156623056 in ?? ()
+#184 0x5662345662335662 in ?? ()
+#185 0x6237566236566235 in ?? ()
+#186 0x3057623956623856 in ?? ()
+#187 0x5762325762315762 in ?? ()
+#188 0x6235576234576233 in ?? ()
+#189 0x3857623757623657 in ?? ()
+#190 0x5862305862395762 in ?? ()
+#191 0x6233586232586231 in ?? ()
+#192 0x3658623558623458 in ?? ()
+#193 0x5862385862375862 in ?? ()
+#194 0x00007fffffff0039 in ?? ()
+#195 0x00007ffff7fc187d in ?? () from /lib64/ld-linux-x86-64.so.2</pre></div><details class="sub-block"><summary class="sub-title">Memory Maps</summary><pre class="code-block">0x0000000000400000 0x0000000000401000 0x1000             0x0                r--p  /tmp/diakrisis-demo-ncompress/bin/ncompress 
+0x0000000000401000 0x0000000000404000 0x3000             0x1000             r-xp  /tmp/diakrisis-demo-ncompress/bin/ncompress 
+0x0000000000404000 0x0000000000405000 0x1000             0x4000             r--p  /tmp/diakrisis-demo-ncompress/bin/ncompress 
+0x0000000000405000 0x0000000000406000 0x1000             0x4000             r--p  /tmp/diakrisis-demo-ncompress/bin/ncompress 
+0x0000000000406000 0x0000000000407000 0x1000             0x5000             rw-p  /tmp/diakrisis-demo-ncompress/bin/ncompress 
+0x0000000000407000 0x00000000004b4000 0xad000            0x0                rw-p   
+0x00000000004b4000 0x00000000004d5000 0x21000            0x0                rw-p  [heap] 
+0x00007ffff7c00000 0x00007ffff7c24000 0x24000            0x0                r--p  /usr/lib/libc.so.6 
+0x00007ffff7c24000 0x00007ffff7d9f000 0x17b000           0x24000            r-xp  /usr/lib/libc.so.6 
+0x00007ffff7d9f000 0x00007ffff7e15000 0x76000            0x19f000           r--p  /usr/lib/libc.so.6 
+0x00007ffff7e15000 0x00007ffff7e19000 0x4000             0x214000           r--p  /usr/lib/libc.so.6 
+0x00007ffff7e19000 0x00007ffff7e1b000 0x2000             0x218000           rw-p  /usr/lib/libc.so.6 
+0x00007ffff7e1b000 0x00007ffff7e23000 0x8000             0x0                rw-p   
+0x00007ffff7f83000 0x00007ffff7f88000 0x5000             0x0                rw-p   
+0x00007ffff7f88000 0x00007ffff7fb6000 0x2e000            0x0                r--p  /etc/ld.so.cache 
+0x00007ffff7fb6000 0x00007ffff7fba000 0x4000             0x0                r--p  [vvar] 
+0x00007ffff7fba000 0x00007ffff7fbc000 0x2000             0x0                r--p  [vvar_vclock] 
+0x00007ffff7fbc000 0x00007ffff7fbe000 0x2000             0x0                r-xp  [vdso] 
+0x00007ffff7fbe000 0x00007ffff7fbf000 0x1000             0x0                r--p  /usr/lib/ld-linux-x86-64.so.2 
+0x00007ffff7fbf000 0x00007ffff7fec000 0x2d000            0x1000             r-xp  /usr/lib/ld-linux-x86-64.so.2 
+0x00007ffff7fec000 0x00007ffff7ffb000 0xf000             0x2e000            r--p  /usr/lib/ld-linux-x86-64.so.2 
+0x00007ffff7ffb000 0x00007ffff7ffd000 0x2000             0x3d000            r--p  /usr/lib/ld-linux-x86-64.so.2 
+0x00007ffff7ffd000 0x00007ffff7ffe000 0x1000             0x3f000            rw-p  /usr/lib/ld-linux-x86-64.so.2 
+0x00007ffff7ffe000 0x00007ffff7fff000 0x1000             0x0                rw-p   
+0x00007ffffffde000 0x00007ffffffff000 0x21000            0x0                rw-p  [stack] </pre></details><ul class="kv-list"><li>Original filename: <code>01_long_path_cyclic.bin</code></li><li>Original input hash: <code>e6faf160928f1e49c5966a39da1e12854c78faae39137b42c875ce7f2ac666c5</code></li><li>Signal: <code>Some("SIGSEGV")</code></li><li>Fault address: <code>None</code></li><li>Bucket rationale: <code>signal SIGSEGV, fault address null, stack stack-e5f9806d frames 196 coverage coverage-e1dca5ee influence register_control:registers.rbp,return_address primitive instruction_pointer_control bucket dk-bucket-368e23c7 key signal=SIGSEGV|fault=fault_address_unobserved|stack=stack-e5f9806d|coverage=coverage-e1dca5ee|influence=register_control:registers.rbp,return_address|primitive=instruction_pointer_control</code></li><li>Debugger state: <code>gdb-register-state signal SIGSEGV, instruction_pointer 0x402847, fault_address 0x0, registers 24, frames 196, maps 25</code></li><li>Controlled fields: <code>byte influence 5 offsets across 256 tested bytes; return_address at offset 1053; registers.rbp at offset 1045</code></li><li>Mitigation profile: <code>{"nx":true,"pie":false,"canary":false,"relro":"partial","stripped":false}</code></li><li>Heap state: <code>not collected</code></li><li>Sanitizer: <code>not collected</code></li><li>Replay script: <code>artifacts/dk-crash-00000/replay.sh sha256=91690aba9459f3acd69f5eae33d981bde25c8d154b897aba3c6ed4f92d063836</code></li><li>Environment: <code>artifacts/dk-crash-00000/environment.json sha256=ddcd4a588c44961f78eb724cdbb10d82ab1fe12b905d0857e78e0bddba9df53d</code></li></ul></div><div class="band-section"><h3 class="band-title">Testimony &amp; Commands</h3><div class="cmd-stack"><div class="cmd-row"><div class="cmd-head"><span class="cmd-label">Replay command:</span><button type="button" class="copy-btn" data-copy="cd &#39;/home/xoel/Proyectos/diakrisis&#39; &amp;&amp; exec &#39;/tmp/diakrisis-demo-ncompress/bin/ncompress&#39; &#39;/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0/inputs/original/dk-crash-00000-01_long_path_cyclic.bin&#39;" aria-label="Copy Replay command"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></div><pre class="cmd-code"><code>cd '/home/xoel/Proyectos/diakrisis' &amp;&amp; exec '/tmp/diakrisis-demo-ncompress/bin/ncompress' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0/inputs/original/dk-crash-00000-01_long_path_cyclic.bin'</code></pre></div><div class="cmd-row"><div class="cmd-head"><span class="cmd-label">Debugger command:</span><button type="button" class="copy-btn" data-copy="&#39;diakrisis&#39; &#39;analyze&#39; &#39;--campaign&#39; &#39;/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0&#39; &#39;--debugger&#39; &#39;gdb&#39; &#39;--bucket&#39; &#39;dk-bucket-368e23c7&#39;" aria-label="Copy Debugger command"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></div><pre class="cmd-code"><code>'diakrisis' 'analyze' '--campaign' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0' '--debugger' 'gdb' '--bucket' 'dk-bucket-368e23c7'</code></pre></div></div><div class="sub-block"><h4 class="sub-title">Artifact Hashes</h4><ul class="artifact-list"><li><span class="art-name">gdb.txt</span><code class="art-hash">425348dc0dce869177b1ae022de7af1c66d7de197636a3a641b20fd66d5114ce</code><button type="button" class="copy-btn" data-copy="425348dc0dce869177b1ae022de7af1c66d7de197636a3a641b20fd66d5114ce" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">environment.json</span><code class="art-hash">ddcd4a588c44961f78eb724cdbb10d82ab1fe12b905d0857e78e0bddba9df53d</code><button type="button" class="copy-btn" data-copy="ddcd4a588c44961f78eb724cdbb10d82ab1fe12b905d0857e78e0bddba9df53d" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">original_input</span><code class="art-hash">e6faf160928f1e49c5966a39da1e12854c78faae39137b42c875ce7f2ac666c5</code><button type="button" class="copy-btn" data-copy="e6faf160928f1e49c5966a39da1e12854c78faae39137b42c875ce7f2ac666c5" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">replay.sh</span><code class="art-hash">91690aba9459f3acd69f5eae33d981bde25c8d154b897aba3c6ed4f92d063836</code><button type="button" class="copy-btn" data-copy="91690aba9459f3acd69f5eae33d981bde25c8d154b897aba3c6ed4f92d063836" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">repro.json</span><code class="art-hash">a6cfedd349d3601d913138fe3e2c4fb6852f0709ee33a583e766920442beb008</code><button type="button" class="copy-btn" data-copy="a6cfedd349d3601d913138fe3e2c4fb6852f0709ee33a583e766920442beb008" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stderr-0.txt</span><code class="art-hash">5b23d380385a40624993d7d332275f066f9c9b7676e58b7be7631b06e1b5a581</code><button type="button" class="copy-btn" data-copy="5b23d380385a40624993d7d332275f066f9c9b7676e58b7be7631b06e1b5a581" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stderr-1.txt</span><code class="art-hash">5b23d380385a40624993d7d332275f066f9c9b7676e58b7be7631b06e1b5a581</code><button type="button" class="copy-btn" data-copy="5b23d380385a40624993d7d332275f066f9c9b7676e58b7be7631b06e1b5a581" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stderr-2.txt</span><code class="art-hash">5b23d380385a40624993d7d332275f066f9c9b7676e58b7be7631b06e1b5a581</code><button type="button" class="copy-btn" data-copy="5b23d380385a40624993d7d332275f066f9c9b7676e58b7be7631b06e1b5a581" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stdout-0.txt</span><code class="art-hash">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code><button type="button" class="copy-btn" data-copy="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stdout-1.txt</span><code class="art-hash">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code><button type="button" class="copy-btn" data-copy="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stdout-2.txt</span><code class="art-hash">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code><button type="button" class="copy-btn" data-copy="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li></ul></div><div class="sub-block"><h4 class="sub-title">Evidence Facts</h4><ul class="evidence-list"><li><span class="health-badge health-ok">ok</span><code>dk-crash-00000-input-influence-register-control-analyze input-influence register_control confidence=0.8 invalid=false degraded=[]</code></li></ul></div></div></article><article class="exhibit" id="exhibit-dk-crash-00001" data-crash-id="dk-crash-00001"><div class="verdict-band"><div class="verdict-head"><h2 class="verdict-title">instruction_pointer_control</h2><div class="verdict-badges"><code class="finding-id">dk-find-0001</code><span class="rank-badge rank-high">high</span><span class="score-badge">107</span></div></div><p class="verdict-summary">typed instruction pointer or register evidence shows pattern-derived instruction-pointer control</p><div class="verdict-metrics"><div class="metric-block"><div class="metric-label"><span>Confidence</span><strong class="num">90%</strong></div><div class="meter"><span class="meter-fill meter-gold" style="width:90.0%"></span></div></div><div class="metric-block"><div class="metric-label"><span>Score</span><code class="num">Final 107/100 · Raw 107</code></div><div class="meter"><span class="meter-fill meter-high" style="width:100%"></span></div></div></div><div class="breakdown-grid"><div class="breakdown-row"><span class="breakdown-key">control_strength</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:100.0%"></span></div><code class="num breakdown-val">30</code></div><div class="breakdown-row"><span class="breakdown-key">exploit_complexity</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:33.3%"></span></div><code class="num breakdown-val">10</code></div><div class="breakdown-row"><span class="breakdown-key">influence_confidence</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:30.0%"></span></div><code class="num breakdown-val">9</code></div><div class="breakdown-row"><span class="breakdown-key">mitigation_burden</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:26.7%"></span></div><code class="num breakdown-val">8</code></div><div class="breakdown-row"><span class="breakdown-key">primitive_usefulness</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:83.3%"></span></div><code class="num breakdown-val">25</code></div><div class="breakdown-row"><span class="breakdown-key">reproducibility</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:50.0%"></span></div><code class="num breakdown-val">15</code></div><div class="breakdown-row"><span class="breakdown-key">stability</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:33.3%"></span></div><code class="num breakdown-val">10</code></div></div><ul class="notes-list"><li>confirm register control on the minimized input under the recorded debugger command</li><li>map controlled bytes to the crashing register before evaluating mitigations</li></ul><div class="band-section"><h3 class="band-title">Mitigation Matrix</h3><div class="mitigation-matrix"><div class="mit-cell mit-on"><span class="mit-name">NX</span><span class="mit-state">enabled</span></div><div class="mit-cell mit-off"><span class="mit-name">PIE</span><span class="mit-state">disabled</span></div><div class="mit-cell mit-off"><span class="mit-name">CANARY</span><span class="mit-state">disabled</span></div><div class="mit-cell mit-warn"><span class="mit-name">RELRO</span><span class="mit-state">partial</span></div><div class="mit-cell mit-neutral"><span class="mit-name">STRIPPED</span><span class="mit-state">no</span></div></div></div></div><div class="band-section"><div class="band-head"><h3 class="band-title">Input Byte Heatmap</h3><span class="band-meta num">Showing first 1024 of 1205 bytes</span></div><div class="chip-strip" role="group" aria-label="Controlled fields"><button type="button" class="ctrl-chip is-ip" data-cf-index="0" data-reg="return_address"><code>return_address</code><span class="chip-sep">·</span><code>0x4141414141414141</code><span class="chip-off num">+0x5 (8B)</span></button><button type="button" class="ctrl-chip" data-cf-index="1" data-reg="rbp"><code>registers.rbp</code><span class="chip-sep">·</span><code>0x4141414141414141</code><span class="chip-off num">+0x5 (8B)</span></button></div><div class="hexdump-bar"><div class="hexdump-legend"><span class="legend-item"><i class="swatch sw-inf"></i>Influential</span><span class="legend-item"><i class="swatch sw-ctrl"></i>Controlled</span><span class="legend-item"><i class="swatch sw-ip"></i>IP / PC</span></div><code class="hexdump-status" data-role="hex-status">Hover a byte or controlled chip</code></div><div class="hexdump-host" data-role="hexdump"></div><p class="band-caption">Influential offsets: <code>0, 1, 2, 3, 4</code> (5 offsets across 256 tested bytes)</p></div><div class="band-section"><h3 class="band-title">Machine State</h3><div class="reg-grid"><div class="reg-cell" data-reg="cs"><span class="reg-name">cs</span><code class="reg-val">0x33</code></div><div class="reg-cell" data-reg="ds"><span class="reg-name">ds</span><code class="reg-val">0x0</code></div><div class="reg-cell" data-reg="eflags"><span class="reg-name">eflags</span><code class="reg-val">0x10206</code></div><div class="reg-cell" data-reg="es"><span class="reg-name">es</span><code class="reg-val">0x0</code></div><div class="reg-cell" data-reg="fs"><span class="reg-name">fs</span><code class="reg-val">0x0</code></div><div class="reg-cell" data-reg="gs"><span class="reg-name">gs</span><code class="reg-val">0x0</code></div><div class="reg-cell" data-reg="r10"><span class="reg-name">r10</span><code class="reg-val">0x0</code></div><div class="reg-cell" data-reg="r11"><span class="reg-name">r11</span><code class="reg-val">0x246</code></div><div class="reg-cell" data-reg="r12"><span class="reg-name">r12</span><code class="reg-val">0x7fffffffeb18</code></div><div class="reg-cell" data-reg="r13"><span class="reg-name">r13</span><code class="reg-val">0x2</code></div><div class="reg-cell" data-reg="r14"><span class="reg-name">r14</span><code class="reg-val">0x7ffff7ffd000</code></div><div class="reg-cell" data-reg="r15"><span class="reg-name">r15</span><code class="reg-val">0x405df0</code></div><div class="reg-cell" data-reg="r8"><span class="reg-name">r8</span><code class="reg-val">0x45</code></div><div class="reg-cell" data-reg="r9"><span class="reg-name">r9</span><code class="reg-val">0x0</code></div><div class="reg-cell" data-reg="rax"><span class="reg-name">rax</span><code class="reg-val">0x0</code></div><div class="reg-cell is-ctrl" data-reg="rbp"><span class="reg-name">rbp</span><code class="reg-val">0x4141414141414141</code></div><div class="reg-cell" data-reg="rbx"><span class="reg-name">rbx</span><code class="reg-val">0x0</code></div><div class="reg-cell" data-reg="rcx"><span class="reg-name">rcx</span><code class="reg-val">0x7ffff7e1b740</code></div><div class="reg-cell" data-reg="rdi"><span class="reg-name">rdi</span><code class="reg-val">0x7fffffffc960</code></div><div class="reg-cell" data-reg="rdx"><span class="reg-name">rdx</span><code class="reg-val">0x0</code></div><div class="reg-cell" data-reg="rip"><span class="reg-name">rip</span><code class="reg-val">0x402847</code></div><div class="reg-cell" data-reg="rsi"><span class="reg-name">rsi</span><code class="reg-val">0x7fffffffc990</code></div><div class="reg-cell" data-reg="rsp"><span class="reg-name">rsp</span><code class="reg-val">0x7fffffffd998</code></div><div class="reg-cell" data-reg="ss"><span class="reg-name">ss</span><code class="reg-val">0x2b</code></div></div><div class="sub-block"><h4 class="sub-title">Disassembly</h4><pre class="code-block">=&gt; 0x402847 &lt;comprexx+4036&gt;:	ret
+   0x402848 &lt;compress&gt;:	push   %rbp
+   0x402849 &lt;compress+1&gt;:	mov    %rsp,%rbp
+   0x40284c &lt;compress+4&gt;:	push   %r13
+   0x40284e &lt;compress+6&gt;:	push   %r12
+   0x402850 &lt;compress+8&gt;:	push   %rbx
+   0x402851 &lt;compress+9&gt;:	sub    $0x68,%rsp
+   0x402855 &lt;compress+13&gt;:	mov    %edi,-0x74(%rbp)
+   0x402858 &lt;compress+16&gt;:	mov    %esi,-0x78(%rbp)
+   0x40285b &lt;compress+19&gt;:	movl   $0x0,-0x44(%rbp)
+   0x402862 &lt;compress+26&gt;:	movq   $0x2710,-0x50(%rbp)
+   0x40286a &lt;compress+34&gt;:	movl   $0x9,-0x40(%rbp)
+   0x402871 &lt;compress+41&gt;:	mov    -0x40(%rbp),%eax
+   0x402874 &lt;compress+44&gt;:	mov    $0x1,%edx
+   0x402879 &lt;compress+49&gt;:	mov    %eax,%ecx
+   0x40287b &lt;compress+51&gt;:	shl    %cl,%rdx</pre></div><div class="sub-block"><h4 class="sub-title">Backtrace</h4><pre class="code-block">#0  0x0000000000402847 in comprexx (fileptr=0x7fffffffd9b8) at demo/targets/ncompress-4.2.4/compress42.c:1252
+#1  0x4141414141414141 in ?? ()
+#2  0x4141414141414141 in ?? ()
+#3  0x4141414141414141 in ?? ()
+#4  0x4141414141414141 in ?? ()
+#5  0x4141414141414141 in ?? ()
+#6  0x4141414141414141 in ?? ()
+#7  0x4141414141414141 in ?? ()
+#8  0x4141414141414141 in ?? ()
+#9  0x4141414141414141 in ?? ()
+#10 0x4141414141414141 in ?? ()
+#11 0x4141414141414141 in ?? ()
+#12 0x4141414141414141 in ?? ()
+#13 0x4141414141414141 in ?? ()
+#14 0x4141414141414141 in ?? ()
+#15 0x4141414141414141 in ?? ()
+#16 0x4141414141414141 in ?? ()
+#17 0x4141414141414141 in ?? ()
+#18 0x4141414141414141 in ?? ()
+#19 0x4141414141414141 in ?? ()
+#20 0x4141414141414100 in ?? ()
+#21 0x4141414141414141 in ?? ()
+#22 0x4141414141414141 in ?? ()
+#23 0x4141414141414141 in ?? ()
+#24 0x4141414141414141 in ?? ()
+#25 0x4141414141414141 in ?? ()
+#26 0x4141414141414141 in ?? ()
+#27 0x4141414141414141 in ?? ()
+#28 0x4141414141414141 in ?? ()
+#29 0x4141414141414141 in ?? ()
+#30 0x4141414141414141 in ?? ()
+#31 0x4141414141414141 in ?? ()
+#32 0x4141414141414141 in ?? ()
+#33 0x4141414141414141 in ?? ()
+#34 0x4141414141414141 in ?? ()
+#35 0x4141414141414141 in ?? ()
+#36 0x4141414141414141 in ?? ()
+#37 0x4141414141414141 in ?? ()
+#38 0x4141414141414141 in ?? ()
+#39 0x4141414141414141 in ?? ()
+#40 0x4141414141414141 in ?? ()
+#41 0x4141414141414141 in ?? ()
+#42 0x4141414141414141 in ?? ()
+#43 0x4141414141414141 in ?? ()
+#44 0x4141414141414141 in ?? ()
+#45 0x4141414141414141 in ?? ()
+#46 0x4141414141414141 in ?? ()
+#47 0x4141414141414141 in ?? ()
+#48 0x4141414141414141 in ?? ()
+#49 0x4141414141414141 in ?? ()
+#50 0x4141414141414141 in ?? ()
+#51 0x4141414141414141 in ?? ()
+#52 0x4141414141414141 in ?? ()
+#53 0x4141414141414141 in ?? ()
+#54 0x4141414141414141 in ?? ()
+#55 0x4141414141414141 in ?? ()
+#56 0x4141414141414141 in ?? ()
+#57 0x4141414141414141 in ?? ()
+#58 0x4141414141414141 in ?? ()
+#59 0x4141414141414141 in ?? ()
+#60 0x4141414141414141 in ?? ()
+#61 0x4141414141414141 in ?? ()
+#62 0x4141414141414141 in ?? ()
+#63 0x4141414141414141 in ?? ()
+#64 0x4141414141414141 in ?? ()
+#65 0x4141414141414141 in ?? ()
+#66 0x4141414141414141 in ?? ()
+#67 0x4141414141414141 in ?? ()
+#68 0x4141414141414141 in ?? ()
+#69 0x4141414141414141 in ?? ()
+#70 0x4141414141414141 in ?? ()
+#71 0x4141414141414141 in ?? ()
+#72 0x4141414141414141 in ?? ()
+#73 0x4141414141414141 in ?? ()
+#74 0x4141414141414141 in ?? ()
+#75 0x4141414141414141 in ?? ()
+#76 0x4141414141414141 in ?? ()
+#77 0x4141414141414141 in ?? ()
+#78 0x4141414141414141 in ?? ()
+#79 0x4141414141414141 in ?? ()
+#80 0x4141414141414141 in ?? ()
+#81 0x4141414141414141 in ?? ()
+#82 0x4141414141414141 in ?? ()
+#83 0x4141414141414141 in ?? ()
+#84 0x4141414141414141 in ?? ()
+#85 0x4141414141414141 in ?? ()
+#86 0x4141414141414141 in ?? ()
+#87 0x4141414141414141 in ?? ()
+#88 0x4141414141414141 in ?? ()
+#89 0x4141414141414141 in ?? ()
+#90 0x4141414141414141 in ?? ()
+#91 0x4141414141414141 in ?? ()
+#92 0x4141414141414141 in ?? ()
+#93 0x4141414141414141 in ?? ()
+#94 0x4141414141414141 in ?? ()
+#95 0x4141414141414141 in ?? ()
+#96 0x4141414141414141 in ?? ()
+#97 0x4141414141414141 in ?? ()
+#98 0x4141414141414141 in ?? ()
+#99 0x4141414141414141 in ?? ()
+#100 0x4141414141414141 in ?? ()
+#101 0x4141414141414141 in ?? ()
+#102 0x4141414141414141 in ?? ()
+#103 0x4141414141414141 in ?? ()
+#104 0x4141414141414141 in ?? ()
+#105 0x4141414141414141 in ?? ()
+#106 0x4141414141414141 in ?? ()
+#107 0x4141414141414141 in ?? ()
+#108 0x4141414141414141 in ?? ()
+#109 0x4141414141414141 in ?? ()
+#110 0x4141414141414141 in ?? ()
+#111 0x4141414141414141 in ?? ()
+#112 0x4141414141414141 in ?? ()
+#113 0x4141414141414141 in ?? ()
+#114 0x4141414141414141 in ?? ()
+#115 0x4141414141414141 in ?? ()
+#116 0x4141414141414141 in ?? ()
+#117 0x4141414141414141 in ?? ()
+#118 0x4141414141414141 in ?? ()
+#119 0x4141414141414141 in ?? ()
+#120 0x4141414141414141 in ?? ()
+#121 0x4141414141414141 in ?? ()
+#122 0x4141414141414141 in ?? ()
+#123 0x4141414141414141 in ?? ()
+#124 0x4141414141414141 in ?? ()
+#125 0x4141414141414141 in ?? ()
+#126 0x4141414141414141 in ?? ()
+#127 0x4141414141414141 in ?? ()
+#128 0x4141414141414141 in ?? ()
+#129 0x4141414141414141 in ?? ()
+#130 0x4141414141414141 in ?? ()
+#131 0x4141414141414141 in ?? ()
+#132 0x4141414141414141 in ?? ()
+#133 0x4141414141414141 in ?? ()
+#134 0x4141414141414141 in ?? ()
+#135 0x4141414141414141 in ?? ()
+#136 0x4141414141414141 in ?? ()
+#137 0x4141414141414141 in ?? ()
+#138 0x4141414141414141 in ?? ()
+#139 0x4141414141414141 in ?? ()
+#140 0x4141414141414141 in ?? ()
+#141 0x4141414141414141 in ?? ()
+#142 0x4141414141414141 in ?? ()
+#143 0x4141414141414141 in ?? ()
+#144 0x4141414141414141 in ?? ()
+#145 0x4141414141414141 in ?? ()
+#146 0x4141414141414141 in ?? ()
+#147 0x4141414141414141 in ?? ()
+#148 0x4141414141414141 in ?? ()
+#149 0x4141414141414141 in ?? ()
+#150 0x4141414141414141 in ?? ()
+#151 0x4141414141414141 in ?? ()
+#152 0x4141414141414141 in ?? ()
+#153 0x4141414141414141 in ?? ()
+#154 0x4141414141414141 in ?? ()
+#155 0x4141414141414141 in ?? ()
+#156 0x0000004141414141 in ?? ()
+#157 0x00000000001c4c00 in ?? ()
+#158 0x00000000001c4c00 in ?? ()
+#159 0x0000000000007b6c in ?? ()
+#160 0x0000000000007b6c in ?? ()
+#161 0x0000000000000004 in ?? ()
+#162 0x000000046474e554 in ?? ()
+#163 0x00000000001f1028 in ?? ()
+#164 0x00000000001f1028 in ?? ()
+#165 0x00000000001f1028 in ?? ()
+#166 0x000000000002336a in ?? ()
+#167 0x000000000002336a in ?? ()
+#168 0x0000000000000008 in ?? ()
+#169 0x000000066474e551 in ?? ()
+#170 0x0000000000000000 in ?? ()</pre></div><details class="sub-block"><summary class="sub-title">Memory Maps</summary><pre class="code-block">0x0000000000400000 0x0000000000401000 0x1000             0x0                r--p  /tmp/diakrisis-demo-ncompress/bin/ncompress 
+0x0000000000401000 0x0000000000404000 0x3000             0x1000             r-xp  /tmp/diakrisis-demo-ncompress/bin/ncompress 
+0x0000000000404000 0x0000000000405000 0x1000             0x4000             r--p  /tmp/diakrisis-demo-ncompress/bin/ncompress 
+0x0000000000405000 0x0000000000406000 0x1000             0x4000             r--p  /tmp/diakrisis-demo-ncompress/bin/ncompress 
+0x0000000000406000 0x0000000000407000 0x1000             0x5000             rw-p  /tmp/diakrisis-demo-ncompress/bin/ncompress 
+0x0000000000407000 0x00000000004b4000 0xad000            0x0                rw-p   
+0x00000000004b4000 0x00000000004d5000 0x21000            0x0                rw-p  [heap] 
+0x00007ffff7c00000 0x00007ffff7c24000 0x24000            0x0                r--p  /usr/lib/libc.so.6 
+0x00007ffff7c24000 0x00007ffff7d9f000 0x17b000           0x24000            r-xp  /usr/lib/libc.so.6 
+0x00007ffff7d9f000 0x00007ffff7e15000 0x76000            0x19f000           r--p  /usr/lib/libc.so.6 
+0x00007ffff7e15000 0x00007ffff7e19000 0x4000             0x214000           r--p  /usr/lib/libc.so.6 
+0x00007ffff7e19000 0x00007ffff7e1b000 0x2000             0x218000           rw-p  /usr/lib/libc.so.6 
+0x00007ffff7e1b000 0x00007ffff7e23000 0x8000             0x0                rw-p   
+0x00007ffff7f83000 0x00007ffff7f88000 0x5000             0x0                rw-p   
+0x00007ffff7f88000 0x00007ffff7fb6000 0x2e000            0x0                r--p  /etc/ld.so.cache 
+0x00007ffff7fb6000 0x00007ffff7fba000 0x4000             0x0                r--p  [vvar] 
+0x00007ffff7fba000 0x00007ffff7fbc000 0x2000             0x0                r--p  [vvar_vclock] 
+0x00007ffff7fbc000 0x00007ffff7fbe000 0x2000             0x0                r-xp  [vdso] 
+0x00007ffff7fbe000 0x00007ffff7fbf000 0x1000             0x0                r--p  /usr/lib/ld-linux-x86-64.so.2 
+0x00007ffff7fbf000 0x00007ffff7fec000 0x2d000            0x1000             r-xp  /usr/lib/ld-linux-x86-64.so.2 
+0x00007ffff7fec000 0x00007ffff7ffb000 0xf000             0x2e000            r--p  /usr/lib/ld-linux-x86-64.so.2 
+0x00007ffff7ffb000 0x00007ffff7ffd000 0x2000             0x3d000            r--p  /usr/lib/ld-linux-x86-64.so.2 
+0x00007ffff7ffd000 0x00007ffff7ffe000 0x1000             0x3f000            rw-p  /usr/lib/ld-linux-x86-64.so.2 
+0x00007ffff7ffe000 0x00007ffff7fff000 0x1000             0x0                rw-p   
+0x00007ffffffde000 0x00007ffffffff000 0x21000            0x0                rw-p  [stack] </pre></details><ul class="kv-list"><li>Original filename: <code>02_short_path_overflow.bin</code></li><li>Original input hash: <code>06d9496ac5a52c57d6d1c8d32facc111ccb9e7e9af0e63644492313cb834c4b2</code></li><li>Signal: <code>Some("SIGSEGV")</code></li><li>Fault address: <code>None</code></li><li>Bucket rationale: <code>signal SIGSEGV, fault address null, stack stack-4416eb79 frames 171 coverage coverage-252d30ac influence register_control:registers.rbp,return_address primitive instruction_pointer_control bucket dk-bucket-8a30fa75 key signal=SIGSEGV|fault=fault_address_unobserved|stack=stack-4416eb79|coverage=coverage-252d30ac|influence=register_control:registers.rbp,return_address|primitive=instruction_pointer_control</code></li><li>Debugger state: <code>gdb-register-state signal SIGSEGV, instruction_pointer 0x402847, fault_address 0x0, registers 24, frames 171, maps 25</code></li><li>Controlled fields: <code>byte influence 5 offsets across 256 tested bytes; return_address at offset 5; registers.rbp at offset 5</code></li><li>Mitigation profile: <code>{"nx":true,"pie":false,"canary":false,"relro":"partial","stripped":false}</code></li><li>Heap state: <code>not collected</code></li><li>Sanitizer: <code>not collected</code></li><li>Replay script: <code>artifacts/dk-crash-00001/replay.sh sha256=7935f6349de1ad05dbab098fa2dfd254ebcca4e626bedb8e4342edebba73194d</code></li><li>Environment: <code>artifacts/dk-crash-00001/environment.json sha256=386910639da51ac5d99d2d820ccd5b479f18c600b300e0b37e59245e41531cee</code></li></ul></div><div class="band-section"><h3 class="band-title">Testimony &amp; Commands</h3><div class="cmd-stack"><div class="cmd-row"><div class="cmd-head"><span class="cmd-label">Replay command:</span><button type="button" class="copy-btn" data-copy="cd &#39;/home/xoel/Proyectos/diakrisis&#39; &amp;&amp; exec &#39;/tmp/diakrisis-demo-ncompress/bin/ncompress&#39; &#39;/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0/inputs/original/dk-crash-00001-02_short_path_overflow.bin&#39;" aria-label="Copy Replay command"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></div><pre class="cmd-code"><code>cd '/home/xoel/Proyectos/diakrisis' &amp;&amp; exec '/tmp/diakrisis-demo-ncompress/bin/ncompress' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0/inputs/original/dk-crash-00001-02_short_path_overflow.bin'</code></pre></div><div class="cmd-row"><div class="cmd-head"><span class="cmd-label">Debugger command:</span><button type="button" class="copy-btn" data-copy="&#39;diakrisis&#39; &#39;analyze&#39; &#39;--campaign&#39; &#39;/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0&#39; &#39;--debugger&#39; &#39;gdb&#39; &#39;--bucket&#39; &#39;dk-bucket-8a30fa75&#39;" aria-label="Copy Debugger command"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></div><pre class="cmd-code"><code>'diakrisis' 'analyze' '--campaign' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0' '--debugger' 'gdb' '--bucket' 'dk-bucket-8a30fa75'</code></pre></div></div><div class="sub-block"><h4 class="sub-title">Artifact Hashes</h4><ul class="artifact-list"><li><span class="art-name">gdb.txt</span><code class="art-hash">792f02c02446e3d159e4dec8c3bd4ff1d9d5d89d24d8e8c1a70ba559d1666b50</code><button type="button" class="copy-btn" data-copy="792f02c02446e3d159e4dec8c3bd4ff1d9d5d89d24d8e8c1a70ba559d1666b50" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">environment.json</span><code class="art-hash">386910639da51ac5d99d2d820ccd5b479f18c600b300e0b37e59245e41531cee</code><button type="button" class="copy-btn" data-copy="386910639da51ac5d99d2d820ccd5b479f18c600b300e0b37e59245e41531cee" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">original_input</span><code class="art-hash">06d9496ac5a52c57d6d1c8d32facc111ccb9e7e9af0e63644492313cb834c4b2</code><button type="button" class="copy-btn" data-copy="06d9496ac5a52c57d6d1c8d32facc111ccb9e7e9af0e63644492313cb834c4b2" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">replay.sh</span><code class="art-hash">7935f6349de1ad05dbab098fa2dfd254ebcca4e626bedb8e4342edebba73194d</code><button type="button" class="copy-btn" data-copy="7935f6349de1ad05dbab098fa2dfd254ebcca4e626bedb8e4342edebba73194d" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">repro.json</span><code class="art-hash">99be4917b73cd5b6b4b1f74022fe92f98e652e251f227d04a5ecdad4f5260246</code><button type="button" class="copy-btn" data-copy="99be4917b73cd5b6b4b1f74022fe92f98e652e251f227d04a5ecdad4f5260246" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stderr-0.txt</span><code class="art-hash">591d8dd6a050ea511217c5df1fc06d222aa68bfeaec56b12cf93e313f3c40c64</code><button type="button" class="copy-btn" data-copy="591d8dd6a050ea511217c5df1fc06d222aa68bfeaec56b12cf93e313f3c40c64" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stderr-1.txt</span><code class="art-hash">591d8dd6a050ea511217c5df1fc06d222aa68bfeaec56b12cf93e313f3c40c64</code><button type="button" class="copy-btn" data-copy="591d8dd6a050ea511217c5df1fc06d222aa68bfeaec56b12cf93e313f3c40c64" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stderr-2.txt</span><code class="art-hash">591d8dd6a050ea511217c5df1fc06d222aa68bfeaec56b12cf93e313f3c40c64</code><button type="button" class="copy-btn" data-copy="591d8dd6a050ea511217c5df1fc06d222aa68bfeaec56b12cf93e313f3c40c64" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stdout-0.txt</span><code class="art-hash">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code><button type="button" class="copy-btn" data-copy="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stdout-1.txt</span><code class="art-hash">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code><button type="button" class="copy-btn" data-copy="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stdout-2.txt</span><code class="art-hash">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code><button type="button" class="copy-btn" data-copy="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li></ul></div><div class="sub-block"><h4 class="sub-title">Evidence Facts</h4><ul class="evidence-list"><li><span class="health-badge health-ok">ok</span><code>dk-crash-00001-input-influence-register-control-analyze input-influence register_control confidence=0.8 invalid=false degraded=[]</code></li></ul></div></div></article><article class="exhibit" id="exhibit-dk-crash-00002" data-crash-id="dk-crash-00002"><div class="verdict-band"><div class="verdict-head"><h2 class="verdict-title">low_value_crash</h2><div class="verdict-badges"><code class="finding-id">dk-find-0002</code><span class="rank-badge rank-low">low</span><span class="score-badge">18</span></div></div><p class="verdict-summary">non-controlled or low-signal crash</p><div class="verdict-metrics"><div class="metric-block"><div class="metric-label"><span>Confidence</span><strong class="num">20%</strong></div><div class="meter"><span class="meter-fill meter-gold" style="width:20.0%"></span></div></div><div class="metric-block"><div class="metric-label"><span>Score</span><code class="num">Final 18/100 · Raw 18 · Cap 24</code></div><div class="meter"><span class="meter-fill meter-low" style="width:18%"></span></div></div></div><div class="breakdown-grid"><div class="breakdown-row"><span class="breakdown-key">control_strength</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:25.0%"></span></div><code class="num breakdown-val">2</code></div><div class="breakdown-row"><span class="breakdown-key">exploit_complexity</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:25.0%"></span></div><code class="num breakdown-val">2</code></div><div class="breakdown-row"><span class="breakdown-key">influence_confidence</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:25.0%"></span></div><code class="num breakdown-val">2</code></div><div class="breakdown-row"><span class="breakdown-key">mitigation_burden</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:100.0%"></span></div><code class="num breakdown-val">8</code></div><div class="breakdown-row"><span class="breakdown-key">primitive_usefulness</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:50.0%"></span></div><code class="num breakdown-val">4</code></div><div class="breakdown-row"><span class="breakdown-key">reproducibility</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:0.0%"></span></div><code class="num breakdown-val">0</code></div><div class="breakdown-row"><span class="breakdown-key">stability</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:0.0%"></span></div><code class="num breakdown-val">0</code></div></div><ul class="notes-list"><li>collect debugger and influence evidence before investing exploit-development time</li><li>treat null dereferences and abort-only failures as low priority unless new control evidence appears</li></ul><div class="band-section"><h3 class="band-title">Mitigation Matrix</h3><div class="mitigation-matrix"><div class="mit-cell mit-on"><span class="mit-name">NX</span><span class="mit-state">enabled</span></div><div class="mit-cell mit-off"><span class="mit-name">PIE</span><span class="mit-state">disabled</span></div><div class="mit-cell mit-off"><span class="mit-name">CANARY</span><span class="mit-state">disabled</span></div><div class="mit-cell mit-warn"><span class="mit-name">RELRO</span><span class="mit-state">partial</span></div><div class="mit-cell mit-neutral"><span class="mit-name">STRIPPED</span><span class="mit-state">no</span></div></div></div></div><div class="band-section"><div class="band-head"><h3 class="band-title">Input Byte Heatmap</h3><span class="band-meta num">10 bytes</span></div><div class="hexdump-bar"><div class="hexdump-legend"><span class="legend-item"><i class="swatch sw-inf"></i>Influential</span><span class="legend-item"><i class="swatch sw-ctrl"></i>Controlled</span><span class="legend-item"><i class="swatch sw-ip"></i>IP / PC</span></div><code class="hexdump-status" data-role="hex-status">Hover a byte or controlled chip</code></div><div class="hexdump-host" data-role="hexdump"></div></div><div class="band-section"><h3 class="band-title">Machine State</h3><ul class="kv-list"><li>Original filename: <code>03_malformed_lzw_header.Z</code></li><li>Original input hash: <code>d550c0cfcd89514dea2c8d64f38b46a3dc9f6ddcc25718502d290314c973f8e5</code></li><li>Signal: <code>None</code></li><li>Fault address: <code>None</code></li><li>Bucket rationale: <code>signal null, fault address null, stack stack_unobserved frames 0 coverage coverage-bec5ada6 influence no_influence_evidence primitive low_value_crash bucket dk-bucket-cb895cab key signal=signal_unobserved|fault=fault_address_unobserved|stack=stack_unobserved|coverage=coverage-bec5ada6|influence=no_influence_evidence|primitive=low_value_crash</code></li><li>Debugger state: <code>gdb-register-state signal null, instruction_pointer null, fault_address null, registers 0, frames 0, maps 0</code></li><li>Controlled fields: <code>not observed</code></li><li>Mitigation profile: <code>{"nx":true,"pie":false,"canary":false,"relro":"partial","stripped":false}</code></li><li>Heap state: <code>not collected</code></li><li>Sanitizer: <code>not collected</code></li><li>Replay script: <code>artifacts/dk-crash-00002/replay.sh sha256=48b79b441bca3ba8ded01a2e7964001ab1938a3846abd7aff2f26fead9cf7e44</code></li><li>Environment: <code>artifacts/dk-crash-00002/environment.json sha256=b475eaf96a1d3b3363220aef391b320203e36546ca37f7894a0318fd0c0db3c4</code></li></ul></div><div class="band-section"><h3 class="band-title">Testimony &amp; Commands</h3><div class="cmd-stack"><div class="cmd-row"><div class="cmd-head"><span class="cmd-label">Replay command:</span><button type="button" class="copy-btn" data-copy="cd &#39;/home/xoel/Proyectos/diakrisis&#39; &amp;&amp; exec &#39;/tmp/diakrisis-demo-ncompress/bin/ncompress&#39; &#39;/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0/inputs/original/dk-crash-00002-03_malformed_lzw_header.Z&#39;" aria-label="Copy Replay command"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></div><pre class="cmd-code"><code>cd '/home/xoel/Proyectos/diakrisis' &amp;&amp; exec '/tmp/diakrisis-demo-ncompress/bin/ncompress' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0/inputs/original/dk-crash-00002-03_malformed_lzw_header.Z'</code></pre></div><div class="cmd-row"><div class="cmd-head"><span class="cmd-label">Debugger command:</span><button type="button" class="copy-btn" data-copy="&#39;diakrisis&#39; &#39;analyze&#39; &#39;--campaign&#39; &#39;/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0&#39; &#39;--debugger&#39; &#39;gdb&#39; &#39;--bucket&#39; &#39;dk-bucket-cb895cab&#39;" aria-label="Copy Debugger command"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></div><pre class="cmd-code"><code>'diakrisis' 'analyze' '--campaign' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0' '--debugger' 'gdb' '--bucket' 'dk-bucket-cb895cab'</code></pre></div></div><div class="sub-block"><h4 class="sub-title">Artifact Hashes</h4><ul class="artifact-list"><li><span class="art-name">gdb.txt</span><code class="art-hash">122d2c75986f83dcaf69c720556b99c2f0d26d13c14e6a5c2c58b026dce66062</code><button type="button" class="copy-btn" data-copy="122d2c75986f83dcaf69c720556b99c2f0d26d13c14e6a5c2c58b026dce66062" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">environment.json</span><code class="art-hash">b475eaf96a1d3b3363220aef391b320203e36546ca37f7894a0318fd0c0db3c4</code><button type="button" class="copy-btn" data-copy="b475eaf96a1d3b3363220aef391b320203e36546ca37f7894a0318fd0c0db3c4" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">original_input</span><code class="art-hash">d550c0cfcd89514dea2c8d64f38b46a3dc9f6ddcc25718502d290314c973f8e5</code><button type="button" class="copy-btn" data-copy="d550c0cfcd89514dea2c8d64f38b46a3dc9f6ddcc25718502d290314c973f8e5" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">replay.sh</span><code class="art-hash">48b79b441bca3ba8ded01a2e7964001ab1938a3846abd7aff2f26fead9cf7e44</code><button type="button" class="copy-btn" data-copy="48b79b441bca3ba8ded01a2e7964001ab1938a3846abd7aff2f26fead9cf7e44" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">repro.json</span><code class="art-hash">4afb68ba0769a92191fad1701e755d740db77366549d43b87f9496ce1eac9fc2</code><button type="button" class="copy-btn" data-copy="4afb68ba0769a92191fad1701e755d740db77366549d43b87f9496ce1eac9fc2" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stderr-0.txt</span><code class="art-hash">9b4c2918f1abb4266c48ad03df1d7fad33ba9fe958d637d0e38f5eed394005e2</code><button type="button" class="copy-btn" data-copy="9b4c2918f1abb4266c48ad03df1d7fad33ba9fe958d637d0e38f5eed394005e2" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stderr-1.txt</span><code class="art-hash">9b4c2918f1abb4266c48ad03df1d7fad33ba9fe958d637d0e38f5eed394005e2</code><button type="button" class="copy-btn" data-copy="9b4c2918f1abb4266c48ad03df1d7fad33ba9fe958d637d0e38f5eed394005e2" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stderr-2.txt</span><code class="art-hash">9b4c2918f1abb4266c48ad03df1d7fad33ba9fe958d637d0e38f5eed394005e2</code><button type="button" class="copy-btn" data-copy="9b4c2918f1abb4266c48ad03df1d7fad33ba9fe958d637d0e38f5eed394005e2" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stdout-0.txt</span><code class="art-hash">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code><button type="button" class="copy-btn" data-copy="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stdout-1.txt</span><code class="art-hash">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code><button type="button" class="copy-btn" data-copy="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stdout-2.txt</span><code class="art-hash">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code><button type="button" class="copy-btn" data-copy="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li></ul></div><div class="sub-block"><h4 class="sub-title">Evidence Facts</h4><ul class="evidence-list"><li><span class="health-badge health-ok">ok</span><code>dk-crash-00002-artifact-hash-artifact-hash-analyze artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00002-bucket-rationale bucket bucket_rationale confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00002-elf-mitigation-profile-mitigations-analyze elf-mitigation-profile mitigations confidence=0.8 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00002-environment.json-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00002-gdb-register-state-debugger-state-analyze gdb-register-state debugger_state confidence=0.85 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00002-import-observation importer-crash-metadata crash_observation confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00002-original-input-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-degraded">degraded</span><code>dk-crash-00002-replay-coverage-hint replay-coverage-hint coverage_hint confidence=0.55 invalid=false degraded=[coverage_proxy_only]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00002-replay.sh-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00002-repro.json-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00002-stderr-0.txt-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00002-stderr-1.txt-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00002-stderr-2.txt-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00002-stdout-0.txt-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00002-stdout-1.txt-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00002-stdout-2.txt-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li></ul></div></div></article><article class="exhibit" id="exhibit-dk-crash-00003" data-crash-id="dk-crash-00003"><div class="verdict-band"><div class="verdict-head"><h2 class="verdict-title">low_value_crash</h2><div class="verdict-badges"><code class="finding-id">dk-find-0003</code><span class="rank-badge rank-low">low</span><span class="score-badge">18</span></div></div><p class="verdict-summary">non-controlled or low-signal crash</p><div class="verdict-metrics"><div class="metric-block"><div class="metric-label"><span>Confidence</span><strong class="num">20%</strong></div><div class="meter"><span class="meter-fill meter-gold" style="width:20.0%"></span></div></div><div class="metric-block"><div class="metric-label"><span>Score</span><code class="num">Final 18/100 · Raw 18 · Cap 24</code></div><div class="meter"><span class="meter-fill meter-low" style="width:18%"></span></div></div></div><div class="breakdown-grid"><div class="breakdown-row"><span class="breakdown-key">control_strength</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:25.0%"></span></div><code class="num breakdown-val">2</code></div><div class="breakdown-row"><span class="breakdown-key">exploit_complexity</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:25.0%"></span></div><code class="num breakdown-val">2</code></div><div class="breakdown-row"><span class="breakdown-key">influence_confidence</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:25.0%"></span></div><code class="num breakdown-val">2</code></div><div class="breakdown-row"><span class="breakdown-key">mitigation_burden</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:100.0%"></span></div><code class="num breakdown-val">8</code></div><div class="breakdown-row"><span class="breakdown-key">primitive_usefulness</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:50.0%"></span></div><code class="num breakdown-val">4</code></div><div class="breakdown-row"><span class="breakdown-key">reproducibility</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:0.0%"></span></div><code class="num breakdown-val">0</code></div><div class="breakdown-row"><span class="breakdown-key">stability</span><div class="meter meter-thin"><span class="meter-fill meter-gold" style="width:0.0%"></span></div><code class="num breakdown-val">0</code></div></div><ul class="notes-list"><li>collect debugger and influence evidence before investing exploit-development time</li><li>treat null dereferences and abort-only failures as low priority unless new control evidence appears</li></ul><div class="band-section"><h3 class="band-title">Mitigation Matrix</h3><div class="mitigation-matrix"><div class="mit-cell mit-on"><span class="mit-name">NX</span><span class="mit-state">enabled</span></div><div class="mit-cell mit-off"><span class="mit-name">PIE</span><span class="mit-state">disabled</span></div><div class="mit-cell mit-off"><span class="mit-name">CANARY</span><span class="mit-state">disabled</span></div><div class="mit-cell mit-warn"><span class="mit-name">RELRO</span><span class="mit-state">partial</span></div><div class="mit-cell mit-neutral"><span class="mit-name">STRIPPED</span><span class="mit-state">no</span></div></div></div></div><div class="band-section"><div class="band-head"><h3 class="band-title">Input Byte Heatmap</h3><span class="band-meta num">3 bytes</span></div><div class="hexdump-bar"><div class="hexdump-legend"><span class="legend-item"><i class="swatch sw-inf"></i>Influential</span><span class="legend-item"><i class="swatch sw-ctrl"></i>Controlled</span><span class="legend-item"><i class="swatch sw-ip"></i>IP / PC</span></div><code class="hexdump-status" data-role="hex-status">Hover a byte or controlled chip</code></div><div class="hexdump-host" data-role="hexdump"></div></div><div class="band-section"><h3 class="band-title">Machine State</h3><ul class="kv-list"><li>Original filename: <code>04_truncated_stream.Z</code></li><li>Original input hash: <code>1c2923be34666420a7aa9dda07de12ba381438ebeac229eea38e626cede574af</code></li><li>Signal: <code>None</code></li><li>Fault address: <code>None</code></li><li>Bucket rationale: <code>signal null, fault address null, stack stack_unobserved frames 0 coverage coverage-88cf612d influence no_influence_evidence primitive low_value_crash bucket dk-bucket-6bee7de6 key signal=signal_unobserved|fault=fault_address_unobserved|stack=stack_unobserved|coverage=coverage-88cf612d|influence=no_influence_evidence|primitive=low_value_crash</code></li><li>Debugger state: <code>gdb-register-state signal null, instruction_pointer null, fault_address null, registers 0, frames 0, maps 0</code></li><li>Controlled fields: <code>not observed</code></li><li>Mitigation profile: <code>{"nx":true,"pie":false,"canary":false,"relro":"partial","stripped":false}</code></li><li>Heap state: <code>not collected</code></li><li>Sanitizer: <code>not collected</code></li><li>Replay script: <code>artifacts/dk-crash-00003/replay.sh sha256=16604b7540dd7e1ded38592652242ac2a60063d9ab2c723dc918d77e2f6d784e</code></li><li>Environment: <code>artifacts/dk-crash-00003/environment.json sha256=6fe40113457715f9d20cf87f72c7c4f15a9ce1482478d30ea94c63de82145108</code></li></ul></div><div class="band-section"><h3 class="band-title">Testimony &amp; Commands</h3><div class="cmd-stack"><div class="cmd-row"><div class="cmd-head"><span class="cmd-label">Replay command:</span><button type="button" class="copy-btn" data-copy="cd &#39;/home/xoel/Proyectos/diakrisis&#39; &amp;&amp; exec &#39;/tmp/diakrisis-demo-ncompress/bin/ncompress&#39; &#39;/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0/inputs/original/dk-crash-00003-04_truncated_stream.Z&#39;" aria-label="Copy Replay command"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></div><pre class="cmd-code"><code>cd '/home/xoel/Proyectos/diakrisis' &amp;&amp; exec '/tmp/diakrisis-demo-ncompress/bin/ncompress' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0/inputs/original/dk-crash-00003-04_truncated_stream.Z'</code></pre></div><div class="cmd-row"><div class="cmd-head"><span class="cmd-label">Debugger command:</span><button type="button" class="copy-btn" data-copy="&#39;diakrisis&#39; &#39;analyze&#39; &#39;--campaign&#39; &#39;/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0&#39; &#39;--debugger&#39; &#39;gdb&#39; &#39;--bucket&#39; &#39;dk-bucket-6bee7de6&#39;" aria-label="Copy Debugger command"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></div><pre class="cmd-code"><code>'diakrisis' 'analyze' '--campaign' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0' '--debugger' 'gdb' '--bucket' 'dk-bucket-6bee7de6'</code></pre></div></div><div class="sub-block"><h4 class="sub-title">Artifact Hashes</h4><ul class="artifact-list"><li><span class="art-name">gdb.txt</span><code class="art-hash">e2bde20a3092b839669bce1968293a17280b5cad17bcc3c60a39e0cff6ea8891</code><button type="button" class="copy-btn" data-copy="e2bde20a3092b839669bce1968293a17280b5cad17bcc3c60a39e0cff6ea8891" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">environment.json</span><code class="art-hash">6fe40113457715f9d20cf87f72c7c4f15a9ce1482478d30ea94c63de82145108</code><button type="button" class="copy-btn" data-copy="6fe40113457715f9d20cf87f72c7c4f15a9ce1482478d30ea94c63de82145108" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">original_input</span><code class="art-hash">1c2923be34666420a7aa9dda07de12ba381438ebeac229eea38e626cede574af</code><button type="button" class="copy-btn" data-copy="1c2923be34666420a7aa9dda07de12ba381438ebeac229eea38e626cede574af" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">replay.sh</span><code class="art-hash">16604b7540dd7e1ded38592652242ac2a60063d9ab2c723dc918d77e2f6d784e</code><button type="button" class="copy-btn" data-copy="16604b7540dd7e1ded38592652242ac2a60063d9ab2c723dc918d77e2f6d784e" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">repro.json</span><code class="art-hash">cd3f616225501fb94a725a99d07d10b9aa158ef58c599c16ada43527caf181ef</code><button type="button" class="copy-btn" data-copy="cd3f616225501fb94a725a99d07d10b9aa158ef58c599c16ada43527caf181ef" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stderr-0.txt</span><code class="art-hash">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code><button type="button" class="copy-btn" data-copy="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stderr-1.txt</span><code class="art-hash">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code><button type="button" class="copy-btn" data-copy="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stderr-2.txt</span><code class="art-hash">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code><button type="button" class="copy-btn" data-copy="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stdout-0.txt</span><code class="art-hash">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code><button type="button" class="copy-btn" data-copy="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stdout-1.txt</span><code class="art-hash">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code><button type="button" class="copy-btn" data-copy="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li><li><span class="art-name">stdout-2.txt</span><code class="art-hash">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code><button type="button" class="copy-btn" data-copy="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" aria-label="Copy hash"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5"/></svg><span>Copy</span></button></li></ul></div><div class="sub-block"><h4 class="sub-title">Evidence Facts</h4><ul class="evidence-list"><li><span class="health-badge health-ok">ok</span><code>dk-crash-00003-artifact-hash-artifact-hash-analyze artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00003-bucket-rationale bucket bucket_rationale confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00003-elf-mitigation-profile-mitigations-analyze elf-mitigation-profile mitigations confidence=0.8 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00003-environment.json-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00003-gdb-register-state-debugger-state-analyze gdb-register-state debugger_state confidence=0.85 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00003-import-observation importer-crash-metadata crash_observation confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00003-original-input-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-degraded">degraded</span><code>dk-crash-00003-replay-coverage-hint replay-coverage-hint coverage_hint confidence=0.55 invalid=false degraded=[coverage_proxy_only]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00003-replay.sh-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00003-repro.json-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00003-stderr-0.txt-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00003-stderr-1.txt-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00003-stderr-2.txt-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00003-stdout-0.txt-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00003-stdout-1.txt-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li><li><span class="health-badge health-ok">ok</span><code>dk-crash-00003-stdout-2.txt-artifact artifact-hash artifact_hash confidence=1 invalid=false degraded=[]</code></li></ul></div></div></article></main></div><section><h2>Findings</h2><div class="table-scroll"><table class="ledger-table"><thead><tr><th>ID</th><th>Rank</th><th>Crash</th><th>Primitive</th><th>Summary</th><th>Operator Notes</th></tr></thead><tbody><tr class="ledger-row" data-select-crash="dk-crash-00000"><td><code>dk-find-0000</code></td><td class="rank-high">high</td><td><code>dk-crash-00000</code></td><td><code>instruction_pointer_control</code></td><td>typed instruction pointer or register evidence shows pattern-derived instruction-pointer control</td><td>confirm register control on the minimized input under the recorded debugger command; map controlled bytes to the crashing register before evaluating mitigations</td></tr><tr class="ledger-row" data-select-crash="dk-crash-00001"><td><code>dk-find-0001</code></td><td class="rank-high">high</td><td><code>dk-crash-00001</code></td><td><code>instruction_pointer_control</code></td><td>typed instruction pointer or register evidence shows pattern-derived instruction-pointer control</td><td>confirm register control on the minimized input under the recorded debugger command; map controlled bytes to the crashing register before evaluating mitigations</td></tr><tr class="ledger-row" data-select-crash="dk-crash-00002"><td><code>dk-find-0002</code></td><td class="rank-low">low</td><td><code>dk-crash-00002</code></td><td><code>low_value_crash</code></td><td>non-controlled or low-signal crash</td><td>collect debugger and influence evidence before investing exploit-development time; treat null dereferences and abort-only failures as low priority unless new control evidence appears</td></tr><tr class="ledger-row" data-select-crash="dk-crash-00003"><td><code>dk-find-0003</code></td><td class="rank-low">low</td><td><code>dk-crash-00003</code></td><td><code>low_value_crash</code></td><td>non-controlled or low-signal crash</td><td>collect debugger and influence evidence before investing exploit-development time; treat null dereferences and abort-only failures as low priority unless new control evidence appears</td></tr></tbody></table></div></section><section><h2>Ranking</h2><div class="table-scroll"><table class="ledger-table"><thead><tr><th>Rank</th><th class="num">Score</th><th>Crash</th><th>Primitive</th><th>Score Breakdown</th><th>Replay</th></tr></thead><tbody><tr class="ledger-row" data-select-crash="dk-crash-00000"><td class="rank-high">high</td><td class="num"><code>107 raw 107</code></td><td><code>dk-crash-00000</code></td><td><code>instruction_pointer_control</code></td><td><pre class="inline-pre">{"control_strength":30,"exploit_complexity":10,"influence_confidence":9,"mitigation_burden":8,"primitive_usefulness":25,"reproducibility":15,"stability":10}</pre></td><td><code class="inline-cmd">cd '/home/xoel/Proyectos/diakrisis' &amp;&amp; exec '/tmp/diakrisis-demo-ncompress/bin/ncompress' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0/inputs/original/dk-crash-00000-01_long_path_cyclic.bin'</code></td></tr><tr class="ledger-row" data-select-crash="dk-crash-00001"><td class="rank-high">high</td><td class="num"><code>107 raw 107</code></td><td><code>dk-crash-00001</code></td><td><code>instruction_pointer_control</code></td><td><pre class="inline-pre">{"control_strength":30,"exploit_complexity":10,"influence_confidence":9,"mitigation_burden":8,"primitive_usefulness":25,"reproducibility":15,"stability":10}</pre></td><td><code class="inline-cmd">cd '/home/xoel/Proyectos/diakrisis' &amp;&amp; exec '/tmp/diakrisis-demo-ncompress/bin/ncompress' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0/inputs/original/dk-crash-00001-02_short_path_overflow.bin'</code></td></tr><tr class="ledger-row" data-select-crash="dk-crash-00002"><td class="rank-low">low</td><td class="num"><code>18 raw 18 cap 24 cap_reasons [non_reproducible,non_crash_nonzero_exit]</code></td><td><code>dk-crash-00002</code></td><td><code>low_value_crash</code></td><td><pre class="inline-pre">{"control_strength":2,"exploit_complexity":2,"influence_confidence":2,"mitigation_burden":8,"primitive_usefulness":4,"reproducibility":0,"stability":0}</pre></td><td><code class="inline-cmd">cd '/home/xoel/Proyectos/diakrisis' &amp;&amp; exec '/tmp/diakrisis-demo-ncompress/bin/ncompress' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0/inputs/original/dk-crash-00002-03_malformed_lzw_header.Z'</code></td></tr><tr class="ledger-row" data-select-crash="dk-crash-00003"><td class="rank-low">low</td><td class="num"><code>18 raw 18 cap 24 cap_reasons [non_reproducible,non_crash_nonzero_exit]</code></td><td><code>dk-crash-00003</code></td><td><code>low_value_crash</code></td><td><pre class="inline-pre">{"control_strength":2,"exploit_complexity":2,"influence_confidence":2,"mitigation_burden":8,"primitive_usefulness":4,"reproducibility":0,"stability":0}</pre></td><td><code class="inline-cmd">cd '/home/xoel/Proyectos/diakrisis' &amp;&amp; exec '/tmp/diakrisis-demo-ncompress/bin/ncompress' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0/inputs/original/dk-crash-00003-04_truncated_stream.Z'</code></td></tr></tbody></table></div></section><script type="application/json" id="dk-data">{"campaign_id":"dk-e6994078746c40479afd2debde6b88c0","target_invocation":"/tmp/diakrisis-demo-ncompress/bin/ncompress @@@","target_sha256":"a2494b12bae0bdbd4b6ca0ae258574d445fae6fd1e51378ed9dd3447fe81b2cf","integrity_ok":true,"counts":{"high":2,"medium":0,"low":2,"unranked":0},"exhibits":[{"crash_id":"dk-crash-00000","finding_id":"dk-find-0000","rank":"high","ranked":true,"score":107,"raw_score":107,"score_cap":null,"cap_reasons":[],"primitive":"instruction_pointer_control","confidence":0.9,"summary":"typed instruction pointer or register evidence shows pattern-derived instruction-pointer control","operator_notes":["confirm register control on the minimized input under the recorded debugger command","map controlled bytes to the crashing register before evaluating mitigations"],"original_name":"01_long_path_cyclic.bin","replay_command":"cd '/home/xoel/Proyectos/diakrisis' && exec '/tmp/diakrisis-demo-ncompress/bin/ncompress' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0/inputs/original/dk-crash-00000-01_long_path_cyclic.bin'","debugger_command":"'diakrisis' 'analyze' '--campaign' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0' '--debugger' 'gdb' '--bucket' 'dk-bucket-368e23c7'","input_bytes_hex":"504154483a614130614131614132614133614134614135614136614137614138614139614230614231614232614233614234614235614236614237614238614239614330614331614332614333614334614335614336614337614338614339614430614431614432614433614434614435614436614437614438614439614530614531614532614533614534614535614536614537614538614539614630614631614632614633614634614635614636614637614638614639614730614731614732614733614734614735614736614737614738614739614830614831614832614833614834614835614836614837614838614839614930614931614932614933614934614935614936614937614938614939614a30614a31614a32614a33614a34614a35614a36614a37614a38614a39614b30614b31614b32614b33614b34614b35614b36614b37614b38614b39614c30614c31614c32614c33614c34614c35614c36614c37614c38614c39614d30614d31614d32614d33614d34614d35614d36614d37614d38614d39614e30614e31614e32614e33614e34614e35614e36614e37614e38614e39614f30614f31614f32614f33614f34614f35614f36614f37614f38614f39615030615031615032615033615034615035615036615037615038615039615130615131615132615133615134615135615136615137615138615139615230615231615232615233615234615235615236615237615238615239615330615331615332615333615334615335615336615337615338615339615430615431615432615433615434615435615436615437615438615439615530615531615532615533615534615535615536615537615538615539615630615631615632615633615634615635615636615637615638615639615730615731615732615733615734615735615736615737615738615739615830615831615832615833615834615835615836615837615838615839615930615931615932615933615934615935615936615937615938615939615a30615a31615a32615a33615a34615a35615a36615a37615a38615a396241306241316241326241336241346241356241366241376241386241396242306242316242326242336242346242356242366242376242386242396243306243316243326243336243346243356243366243376243386243396244306244316244326244336244346244356244366244376244386244396245306245316245326245336245346245356245366245376245386245396246306246316246326246336246346246356246366246376246386246396247306247316247326247336247346247356247366247376247386247396248306248316248326248336248346248356248366248376248386248","input_total_size":1505,"input_truncated":true,"tested_bytes":256,"tested_byte_limit":256,"influential_offsets":[0,1,2,3,4],"controlled_fields":[{"field":"return_address","short_name":"return_address","value":"0x314a62304a623949","offset":1053,"width":8,"is_ip":true},{"field":"registers.rbp","short_name":"rbp","value":"0x6238496237496236","offset":1045,"width":8,"is_ip":false}],"registers":{"cs":"0x33","ds":"0x0","eflags":"0x10206","es":"0x0","fs":"0x0","gs":"0x0","r10":"0x0","r11":"0x246","r12":"0x7fffffffeb28","r13":"0x2","r14":"0x7ffff7ffd000","r15":"0x405df0","r8":"0x71","r9":"0x0","rax":"0x0","rbp":"0x6238496237496236","rbx":"0x0","rcx":"0x7ffff7e1b740","rdi":"0x7fffffffc970","rdx":"0x0","rip":"0x402847","rsi":"0x7fffffffc9a0","rsp":"0x7fffffffd9a8","ss":"0x2b"},"instruction_pointer":"0x402847","fault_address":"0x0","signal":"SIGSEGV"},{"crash_id":"dk-crash-00001","finding_id":"dk-find-0001","rank":"high","ranked":true,"score":107,"raw_score":107,"score_cap":null,"cap_reasons":[],"primitive":"instruction_pointer_control","confidence":0.9,"summary":"typed instruction pointer or register evidence shows pattern-derived instruction-pointer control","operator_notes":["confirm register control on the minimized input under the recorded debugger command","map controlled bytes to the crashing register before evaluating mitigations"],"original_name":"02_short_path_overflow.bin","replay_command":"cd '/home/xoel/Proyectos/diakrisis' && exec '/tmp/diakrisis-demo-ncompress/bin/ncompress' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0/inputs/original/dk-crash-00001-02_short_path_overflow.bin'","debugger_command":"'diakrisis' 'analyze' '--campaign' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0' '--debugger' 'gdb' '--bucket' 'dk-bucket-8a30fa75'","input_bytes_hex":"504154483a4141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141","input_total_size":1205,"input_truncated":true,"tested_bytes":256,"tested_byte_limit":256,"influential_offsets":[0,1,2,3,4],"controlled_fields":[{"field":"return_address","short_name":"return_address","value":"0x4141414141414141","offset":5,"width":8,"is_ip":true},{"field":"registers.rbp","short_name":"rbp","value":"0x4141414141414141","offset":5,"width":8,"is_ip":false}],"registers":{"cs":"0x33","ds":"0x0","eflags":"0x10206","es":"0x0","fs":"0x0","gs":"0x0","r10":"0x0","r11":"0x246","r12":"0x7fffffffeb18","r13":"0x2","r14":"0x7ffff7ffd000","r15":"0x405df0","r8":"0x45","r9":"0x0","rax":"0x0","rbp":"0x4141414141414141","rbx":"0x0","rcx":"0x7ffff7e1b740","rdi":"0x7fffffffc960","rdx":"0x0","rip":"0x402847","rsi":"0x7fffffffc990","rsp":"0x7fffffffd998","ss":"0x2b"},"instruction_pointer":"0x402847","fault_address":"0x0","signal":"SIGSEGV"},{"crash_id":"dk-crash-00002","finding_id":"dk-find-0002","rank":"low","ranked":true,"score":18,"raw_score":18,"score_cap":24,"cap_reasons":["non_reproducible","non_crash_nonzero_exit"],"primitive":"low_value_crash","confidence":0.2,"summary":"non-controlled or low-signal crash","operator_notes":["collect debugger and influence evidence before investing exploit-development time","treat null dereferences and abort-only failures as low priority unless new control evidence appears"],"original_name":"03_malformed_lzw_header.Z","replay_command":"cd '/home/xoel/Proyectos/diakrisis' && exec '/tmp/diakrisis-demo-ncompress/bin/ncompress' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0/inputs/original/dk-crash-00002-03_malformed_lzw_header.Z'","debugger_command":"'diakrisis' 'analyze' '--campaign' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0' '--debugger' 'gdb' '--bucket' 'dk-bucket-cb895cab'","input_bytes_hex":"1f9d9000ffffff800102","input_total_size":10,"input_truncated":false,"tested_bytes":null,"tested_byte_limit":null,"influential_offsets":[],"controlled_fields":[],"registers":{},"instruction_pointer":null,"fault_address":null,"signal":null},{"crash_id":"dk-crash-00003","finding_id":"dk-find-0003","rank":"low","ranked":true,"score":18,"raw_score":18,"score_cap":24,"cap_reasons":["non_reproducible","non_crash_nonzero_exit"],"primitive":"low_value_crash","confidence":0.2,"summary":"non-controlled or low-signal crash","operator_notes":["collect debugger and influence evidence before investing exploit-development time","treat null dereferences and abort-only failures as low priority unless new control evidence appears"],"original_name":"04_truncated_stream.Z","replay_command":"cd '/home/xoel/Proyectos/diakrisis' && exec '/tmp/diakrisis-demo-ncompress/bin/ncompress' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0/inputs/original/dk-crash-00003-04_truncated_stream.Z'","debugger_command":"'diakrisis' 'analyze' '--campaign' '/tmp/diakrisis-demo-ncompress/dk-e6994078746c40479afd2debde6b88c0' '--debugger' 'gdb' '--bucket' 'dk-bucket-6bee7de6'","input_bytes_hex":"1f9d10","input_total_size":3,"input_truncated":false,"tested_bytes":null,"tested_byte_limit":null,"influential_offsets":[],"controlled_fields":[],"registers":{},"instruction_pointer":null,"fault_address":null,"signal":null}]}</script><script>
+(() => {
+  'use strict';
+  const dataEl = document.getElementById('dk-data');
+  if (!dataEl) return;
+  const data = JSON.parse(dataEl.textContent || '{}');
+  const exhibitsById = new Map();
+  for (const ex of data.exhibits || []) {
+    exhibitsById.set(ex.crash_id, ex);
+  }
+
+  document.body.classList.add('js-ready');
+
+  const docketRows = Array.from(document.querySelectorAll('#dk-docket-body .docket-row'));
+  const exhibitEls = Array.from(document.querySelectorAll('#dk-autopsy .exhibit'));
+  const emptyEl = document.getElementById('dk-docket-empty');
+  const searchInput = document.getElementById('dk-search');
+  const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  const toggleAllBtn = document.getElementById('dk-toggle-all');
+
+  let activeRank = 'all';
+  let activeCrashId = docketRows[0] ? docketRows[0].dataset.crashId : null;
+  const renderedHex = new Set();
+
+  function parseHex(hexStr) {
+    const out = new Uint8Array(Math.floor(hexStr.length / 2));
+    for (let i = 0; i < out.length; i++) {
+      out[i] = parseInt(hexStr.slice(i * 2, i * 2 + 2), 16);
+    }
+    return out;
+  }
+
+  function hexByte(v) { return v.toString(16).padStart(2, '0'); }
+  function hexOff(v) { return v.toString(16).padStart(6, '0'); }
+
+  function ensureHexdump(article) {
+    const crashId = article.dataset.crashId;
+    if (!crashId || renderedHex.has(crashId)) return;
+    const host = article.querySelector('[data-role="hexdump"]');
+    const status = article.querySelector('[data-role="hex-status"]');
+    const ex = exhibitsById.get(crashId);
+    if (!host || !ex || !ex.input_bytes_hex) return;
+    renderedHex.add(crashId);
+
+    const bytes = parseHex(ex.input_bytes_hex);
+    const infSet = new Set(ex.influential_offsets || []);
+    const ctrlByOffset = new Map();
+    for (let i = 0; i < (ex.controlled_fields || []).length; i++) {
+      const cf = ex.controlled_fields[i];
+      const start = Number(cf.offset);
+      const width = Number(cf.width) || 8;
+      for (let off = start; off < start + width && off < bytes.length; off++) {
+        if (!ctrlByOffset.has(off)) ctrlByOffset.set(off, []);
+        ctrlByOffset.get(off).push(i);
+      }
+    }
+
+    const byteNodes = new Array(bytes.length);
+    const asciiNodes = new Array(bytes.length);
+    const frag = document.createDocumentFragment();
+
+    for (let base = 0; base < bytes.length; base += 16) {
+      const row = document.createElement('div');
+      row.className = 'hex-row';
+
+      const offEl = document.createElement('span');
+      offEl.className = 'hex-off';
+      offEl.textContent = hexOff(base);
+      row.appendChild(offEl);
+
+      const bytesEl = document.createElement('span');
+      bytesEl.className = 'hex-bytes';
+      const asciiEl = document.createElement('span');
+      asciiEl.className = 'hex-ascii';
+
+      for (let col = 0; col < 16; col++) {
+        const off = base + col;
+        if (off >= bytes.length) {
+          const padB = document.createElement('span');
+          padB.className = col === 7 ? 'hb gap' : 'hb';
+          padB.textContent = '  ';
+          bytesEl.appendChild(padB);
+          continue;
+        }
+        const b = bytes[off];
+        const isInf = infSet.has(off);
+        const ctrls = ctrlByOffset.get(off) || [];
+        const isCtrl = ctrls.length > 0;
+        const isIp = ctrls.some(i => ex.controlled_fields[i].is_ip);
+
+        let cls = '';
+        if (isInf && isCtrl) cls = ' b-both';
+        else if (isIp) cls = ' b-ctrl-ip';
+        else if (isCtrl) cls = ' b-ctrl';
+        else if (isInf) cls = ' b-inf';
+
+        const hb = document.createElement('span');
+        hb.className = (col === 7 ? 'hb gap' : 'hb') + cls;
+        hb.textContent = hexByte(b);
+        hb.dataset.off = String(off);
+
+        const ha = document.createElement('span');
+        ha.className = 'ha' + cls;
+        ha.textContent = (b >= 32 && b <= 126) ? String.fromCharCode(b) : '.';
+        ha.dataset.off = String(off);
+
+        byteNodes[off] = hb;
+        asciiNodes[off] = ha;
+        bytesEl.appendChild(hb);
+        asciiEl.appendChild(ha);
+      }
+
+      row.appendChild(bytesEl);
+      const spacer = document.createElement('span');
+      row.appendChild(spacer);
+      row.appendChild(asciiEl);
+      frag.appendChild(row);
+    }
+
+    host.appendChild(frag);
+
+    let pinnedChipIdx = null;
+    const chips = Array.from(article.querySelectorAll('.ctrl-chip'));
+    const regCells = Array.from(article.querySelectorAll('.reg-cell'));
+
+    function clearHighlight() {
+      for (const el of host.querySelectorAll('.is-hl')) el.classList.remove('is-hl');
+      for (const el of regCells) el.classList.remove('is-hl');
+    }
+
+    function highlightChip(idx) {
+      clearHighlight();
+      if (idx == null) {
+        if (status) status.textContent = 'Hover a byte or controlled chip';
+        return;
+      }
+      const cf = ex.controlled_fields[idx];
+      if (!cf) return;
+      const start = Number(cf.offset);
+      const end = Math.min(bytes.length, start + (Number(cf.width) || 8));
+      for (let off = start; off < end; off++) {
+        if (byteNodes[off]) byteNodes[off].classList.add('is-hl');
+        if (asciiNodes[off]) asciiNodes[off].classList.add('is-hl');
+      }
+      const regName = (cf.short_name || '').toLowerCase();
+      for (const rc of regCells) {
+        if (rc.dataset.reg === regName || (cf.is_ip && ['rip', 'eip', 'pc'].includes(rc.dataset.reg))) {
+          rc.classList.add('is-hl');
+        }
+      }
+      if (status) {
+        const rangeLabel = end > start
+          ? `0x${hexOff(start)}..0x${hexOff(end - 1)}`
+          : `0x${hexOff(start)} (past preview)`;
+        status.textContent = `${cf.field} = ${cf.value} · ${rangeLabel}`;
+      }
+    }
+
+    chips.forEach((chip, idx) => {
+      chip.addEventListener('mouseenter', () => {
+        if (pinnedChipIdx === null) highlightChip(idx);
+      });
+      chip.addEventListener('focus', () => {
+        if (pinnedChipIdx === null) highlightChip(idx);
+      });
+      chip.addEventListener('mouseleave', () => {
+        if (pinnedChipIdx === null) highlightChip(null);
+      });
+      chip.addEventListener('blur', () => {
+        if (pinnedChipIdx === null) highlightChip(null);
+      });
+      chip.addEventListener('click', () => {
+        if (pinnedChipIdx === idx) {
+          pinnedChipIdx = null;
+          chip.classList.remove('is-active');
+          highlightChip(null);
+        } else {
+          chips.forEach(c => c.classList.remove('is-active'));
+          pinnedChipIdx = idx;
+          chip.classList.add('is-active');
+          highlightChip(idx);
+          const target = byteNodes[Number(ex.controlled_fields[idx].offset)];
+          if (target) target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+      });
+    });
+
+    function onByteHover(ev) {
+      const target = ev.target;
+      if (!target || !target.dataset || target.dataset.off === undefined) return;
+      const off = Number(target.dataset.off);
+      const b = bytes[off];
+      const ch = (b >= 32 && b <= 126) ? `'${String.fromCharCode(b)}'` : '.';
+      const parts = [`Offset 0x${hexOff(off)} (${off})`, `0x${hexByte(b)} ${ch}`];
+      const ctrls = ctrlByOffset.get(off) || [];
+      if (ctrls.length > 0) {
+        parts.push('Controlled: ' + ctrls.map(i => ex.controlled_fields[i].field).join(', '));
+      }
+      if (infSet.has(off)) parts.push('Influential');
+      if (status) status.textContent = parts.join(' · ');
+      if (pinnedChipIdx === null) {
+        clearHighlight();
+        if (byteNodes[off]) byteNodes[off].classList.add('is-hl');
+        if (asciiNodes[off]) asciiNodes[off].classList.add('is-hl');
+      }
+    }
+
+    host.addEventListener('mouseover', onByteHover);
+    host.addEventListener('mouseleave', () => {
+      if (pinnedChipIdx === null) {
+        clearHighlight();
+        if (status) status.textContent = 'Hover a byte or controlled chip';
+      }
+    });
+  }
+
+  function selectExhibit(crashId, scrollDocket) {
+    activeCrashId = crashId;
+    for (const row of docketRows) {
+      const isMatch = row.dataset.crashId === crashId;
+      row.classList.toggle('is-selected', isMatch);
+      if (isMatch && scrollDocket) row.scrollIntoView({ block: 'nearest' });
+    }
+    for (const article of exhibitEls) {
+      const isMatch = article.dataset.crashId === crashId;
+      article.classList.toggle('is-active', isMatch);
+      if (isMatch) ensureHexdump(article);
+    }
+  }
+
+  function applyFilters() {
+    const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    let visibleCount = 0;
+    let firstVisibleId = null;
+    let activeStillVisible = false;
+    for (const row of docketRows) {
+      const rankOk = activeRank === 'all' || row.dataset.rank === activeRank;
+      const textOk = !query || (row.dataset.search || '').includes(query);
+      const show = rankOk && textOk;
+      row.hidden = !show;
+      if (show) {
+        visibleCount++;
+        if (!firstVisibleId) firstVisibleId = row.dataset.crashId;
+        if (row.dataset.crashId === activeCrashId) activeStillVisible = true;
+      }
+    }
+    if (emptyEl) emptyEl.hidden = visibleCount > 0;
+    if (!activeStillVisible && firstVisibleId) {
+      selectExhibit(firstVisibleId, false);
+    }
+  }
+
+  for (const row of docketRows) {
+    row.addEventListener('click', () => selectExhibit(row.dataset.crashId, false));
+    row.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        selectExhibit(row.dataset.crashId, false);
+      }
+    });
+  }
+
+  for (const row of document.querySelectorAll('[data-select-crash]')) {
+    row.addEventListener('click', () => {
+      const id = row.dataset.selectCrash;
+      selectExhibit(id, true);
+      const autopsy = document.getElementById('dk-autopsy');
+      if (autopsy) autopsy.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  for (const btn of filterBtns) {
+    btn.addEventListener('click', () => {
+      activeRank = btn.dataset.rankFilter || 'all';
+      filterBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+      applyFilters();
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilters);
+    searchInput.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') {
+        searchInput.value = '';
+        applyFilters();
+        searchInput.blur();
+      }
+    });
+  }
+
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener('click', () => {
+      const next = !document.body.classList.contains('show-all');
+      document.body.classList.toggle('show-all', next);
+      toggleAllBtn.setAttribute('aria-pressed', String(next));
+      toggleAllBtn.textContent = next ? 'Active only' : 'Show all';
+      if (next) exhibitEls.forEach(ensureHexdump);
+    });
+  }
+
+  document.addEventListener('keydown', (ev) => {
+    const tag = (ev.target && ev.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || ev.ctrlKey || ev.metaKey || ev.altKey) {
+      return;
+    }
+    if (ev.key === '/') {
+      if (searchInput) {
+        ev.preventDefault();
+        searchInput.focus();
+      }
+      return;
+    }
+    if (ev.key === 'j' || ev.key === 'k') {
+      const visible = docketRows.filter(r => !r.hidden);
+      if (visible.length === 0) return;
+      ev.preventDefault();
+      const idx = visible.findIndex(r => r.dataset.crashId === activeCrashId);
+      const nextIdx = ev.key === 'j'
+        ? Math.min(visible.length - 1, idx + 1)
+        : Math.max(0, idx - 1);
+      selectExhibit(visible[nextIdx].dataset.crashId, true);
+    }
+  });
+
+  // One-click Copy buttons
+  for (const btn of document.querySelectorAll('.copy-btn')) {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy || '';
+      const label = btn.querySelector('span');
+      const prev = label ? label.textContent : 'Copy';
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          throw new Error('Clipboard API unavailable');
+        }
+        await navigator.clipboard.writeText(text);
+        btn.classList.remove('is-failed');
+        btn.classList.add('is-copied');
+        if (label) label.textContent = 'Copied';
+      } catch (_err) {
+        btn.classList.remove('is-copied');
+        btn.classList.add('is-failed');
+        if (label) label.textContent = 'Failed';
+      }
+      setTimeout(() => {
+        btn.classList.remove('is-copied', 'is-failed');
+        if (label) label.textContent = prev;
+      }, 1500);
+    });
+  }
+
+  if (activeCrashId) selectExhibit(activeCrashId, false);
+})();
+</script></body></html>
