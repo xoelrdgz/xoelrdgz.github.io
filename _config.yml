@@ -13,10 +13,10 @@ highlighter: rouge
 
 collections:
   writeups:
-    output: true
+    output: false
     permalink: /writeups/:path/
   projects:
-    output: true
+    output: false
     permalink: /projects/:path/
 
 exclude:
@@ -34,6 +34,23 @@ exclude:
   - scripts/
   - PRODUCT.md
   - DESIGN.md
+  - projects/
+  - writeups/
+  - assets/cap/
+  - assets/diakrisis/
+  - assets/logradar/
+  - assets/meowstro/
+  - assets/og/
+  - assets/pulsecure/
+  - assets/spain/
+  - sitemap.xml
+  - sw.js
+  - manifest.json
+  - guides-redirect.html
+  - legacy-cap-writeup-redirect.html
+  - legacy-doubleflow-writeup-redirect.html
+  - legacy-renengine-writeup-redirect.html
+  - legacy-spain-writeup-redirect.html
 
 sass:
   style: compressed
