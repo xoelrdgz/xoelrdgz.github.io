@@ -1,7 +1,7 @@
 ---
 layout: project
 title: "Diakrisis"
-description: "Local-first Rust crash triage workbench with GDB/LLDB/rr/QEMU analysis, SQLite evidence integrity, a Ratatui + Tachyonfx Tribunal TUI, and interactive HTML forensic dossiers."
+description: "Local-first Rust crash triage workbench with GDB/LLDB/rr/QEMU analysis, SQLite evidence integrity, Ratatui TUI, and HTML forensic dossiers."
 excerpt: "A Rust crash triage workbench that turns raw fuzzing crashes into reproducible SQLite evidence, conservative primitive rulings, an interactive Ratatui TUI, and zero-dependency HTML forensic dossiers."
 technologies: "Rust, SQLite, GDB, LLDB, rr, QEMU, Ratatui, Tachyonfx, Goblin (ELF), Clap"
 status: "Completed"

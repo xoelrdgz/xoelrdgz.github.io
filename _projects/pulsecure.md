@@ -1,7 +1,7 @@
 ---
 layout: project
 title: "Pulsecure"
-description: "Zero-trust dual-container ECG arrhythmia classifier running blind TFHE-rs FHE inference over encrypted MIT-BIH heartbeats with 13.1× custom engine optimization and bit-exact parity."
+description: "Zero-trust dual-container ECG classifier running blind TFHE-rs FHE inference over encrypted MIT-BIH heartbeats (13.1× speedup, bit-exact parity)."
 excerpt: "A zero-trust medical AI system demonstrating mutual distrust with TFHE-rs: the hospital never exposes plaintext ECGs, the cloud never ships proprietary weights, and a custom base-4 shortint engine runs a 20→12→5 ReLU MLP blindly in ~7 s with max Δ = 0."
 technologies: "Rust, Axum, TFHE-rs, React, TypeScript, PyTorch, Docker, SQLite, Argon2id, AES-256-GCM, Ed25519"
 status: "Completed"
