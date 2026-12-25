@@ -12,21 +12,25 @@ published: false
 ---
 
 
-Open Source Intelligence (OSINT) refers to the collection and analysis of information from publicly available sources. In security assessments and penetration testing, OSINT is typically the first phase of reconnaissance, providing valuable insights about a target without direct interaction.
+The term OSINT (Open Source Intelligence) describes the act of gathering and analyzing information from sources that are publicly accessible. Within the context of security assessments and penetration tests, OSINT usually represents the first step in gathering information about a target.
 
-This guide covers essential OSINT techniques and tools for gathering information ethically and legally.
+In this guide I'll be covering some of the most useful and commonly used OSINT techniques and tools, to help you gather information in an ethical and (where necessary) legal manner.
 
 ## Legal and Ethical Considerations
 
-Before conducting any OSINT research:
+Before you start any OSINT (Open Source Intelligence) research, there are some points to consider:
 
-- Ensure you have proper authorization if targeting an organization
-- Respect privacy laws and terms of service
-- Document your findings and methodology
-- Never access systems or data without permission
-- Be aware of jurisdiction-specific regulations
+1. If you are looking at an organization, you should make sure you're allowed to.
 
-OSINT should only gather publicly available information. Crossing into unauthorized access is illegal.
+2. Respect laws and privacy, and terms of service.
+
+3. Record what you find, and how you found it.
+
+4. Never access systems or data that are not open to you.
+
+5. Be aware of regulations in your jurisdiction.
+
+OSINT should only gather publicly available information. Anything else is illegal.
 
 ## Domain and DNS Intelligence
 
@@ -127,12 +131,15 @@ site:example.com filetype:env
 
 ### Other Search Engines
 
-Different search engines index different content:
+Each search engine's index contains some content that the others do not:
 
-- Bing: Sometimes indexes content Google misses
-- DuckDuckGo: Uses Bing's index with different ranking
-- Yandex: Better coverage of Russian and Eastern European sites
-- Baidu: Chinese content
+Bing - may have some stuff that Google doesn't
+
+DuckDuckGo - uses Bing, but ranks it differently
+
+Yandex - has better coverage of Russian/Eastern European sites
+
+Baidu - has Chinese content
 
 ## Email Intelligence
 
@@ -172,18 +179,23 @@ X-Originating-IP: [10.0.0.5]
 
 ### LinkedIn
 
-Valuable for:
+Useful for finding:
 
-- Employee names and roles
-- Technology stack (from job postings)
-- Organizational structure
-- Company size and growth
+The names and positions of employees.
 
-Search techniques:
+The technologies used (from job descriptions).
 
-- Current employees at company
-- Past employees who might share information
-- Job postings revealing technologies used
+The structure of the company.
+
+How big the company is and whether it's growing.
+
+Ways to search:
+
+Current employees of the company.
+
+Former employees who might have information.
+
+Job descriptions that indicate what technologies they use.
 
 ### GitHub and Code Repositories
 
@@ -198,12 +210,15 @@ Developers often accidentally expose sensitive information:
 # - Employee usernames
 ```
 
-Things to look for in repositories:
+What should you be looking for in a repository?
 
-- Commit history (deleted secrets may still exist)
-- Issues and pull requests
-- Contributor information
-- README files with internal details
+Commit history - perhaps a previous commit included something that should have been deleted
+
+Issues and pull requests
+
+Contributor information
+
+README files that may contain internal details
 
 ### Document Metadata
 
@@ -287,12 +302,12 @@ whatweb example.com
 
 ### Web Archives
 
-The Wayback Machine preserves historical snapshots:
+The Wayback Machine can be used to:
 
-- View old versions of websites
-- Find removed content
-- Track changes over time
-- Discover old endpoints
+- Look at what websites used to look like
+- Find things that were deleted from websites
+- See how things have changed
+- Discover old URLs (endpoints)
 
 ```bash
 # Get archived URLs
@@ -376,13 +391,17 @@ Organize findings by category:
 
 ## Operational Security
 
-When conducting OSINT:
+When doing OSINT:
 
-- Use VPN or Tor for anonymity when appropriate
-- Create separate research accounts
-- Clear browser data and cookies
-- Be aware of logging and tracking
-- Don't interact directly with target systems
+Use a VPN or Tor if you want to remain anonymous.
+
+Set up some accounts for your research.
+
+Clear your browser history and cookies.
+
+Be mindful that you are being logged and tracked.
+
+Avoid direct interaction with the target's system.
 
 ## Practical Workflow
 
@@ -400,24 +419,24 @@ A typical OSINT workflow:
 
 ## Limitations
 
-OSINT has limitations:
+OSINT is not without its drawbacks:
 
-- Information may be outdated
-- Not all data is accurate
-- Privacy protections hide information
-- Requires interpretation and analysis
-- Cannot replace active reconnaissance
+Some of the data is outdated. Not all of it is reliable. Some is simply not there because it's protected for privacy reasons. You'll have to interpret and analyze the data. And OSINT, of course, cannot replace going out and doing reconnaissance actively.
 
 ## Conclusion
 
-OSINT is a critical first step in security assessments. By gathering publicly available information, you can understand a target's attack surface without triggering any alerts.
+The first step in many security assessments is to perform OSINT (Open Source Intelligence) on your target. This allows you to learn about the target's attack surface without setting off any alarms.
 
-Key principles:
+Some OSINT best practices include:
 
-1. Stay within legal boundaries
-2. Document everything
-3. Verify findings from multiple sources
-4. Organize data systematically
-5. Protect your own operational security
+1. Don't do anything illegal.
 
-The more thorough your OSINT phase, the more effective your subsequent testing will be. Practice these techniques regularly to develop intuition for where valuable information hides.
+2. Keep good notes.
+
+3. Cross-check your findings with other sources.
+
+4. Organize your data.
+
+5. Be sure to protect your own OSINT activities.
+
+The better job you do with OSINT, the easier the rest of your security assessment will be. If you practice OSINT regularly, you'll also develop an intuition for where useful information tends to be.

@@ -13,28 +13,29 @@ published: false
 ---
 
 
-Nmap (Network Mapper) is a powerful open-source tool for network discovery and security auditing. This comprehensive guide will take you from a complete beginner to an advanced user capable of performing sophisticated network reconnaissance and enumeration.
+Nmap (Network Mapper) is an open source tool that is commonly used for network discovery and security auditing. The following tutorial will get you from knowing nothing about Nmap, to being able to perform some advanced network reconnaissance and enumeration.
 
-First of all, it is always mandatory to operate within legal and ethical boundaries when using Nmap or any other network scanning tool.
+As always when using Nmap (or other network scanning tools), you must ensure you are operating in a legal and ethical fashion.
 
 ## Introduction
 
-Nmap is an essential tool for network administrators, security professionals, and penetration testers. It allows users to:
+Nmap is widely used by network administrators, security experts and penetration testers. With Nmap you can:
 
-- Discover hosts on a network
-- Identify open ports and services
-- Determine service versions and operating systems
-- Bypass firewalls and intrusion detection systems
-- Automate network scanning tasks
+Find hosts on your network
+Determine which ports are open on hosts
+Discover what services are running on those ports
+Guess the versions of those services and even the operating system of the host
+In some cases, circumvent firewalls and intrusion detection systems
+Automate the above tasks
 
-Key features of Nmap include:
+Among the capabilities of Nmap are:
 
-- Host discovery
-- Port scanning
-- Service and version detection
-- Operating system detection
-- Scriptable interaction with target services
-- Firewall/IDS evasion techniques
+Finding hosts on your network
+Scanning ports on a host
+Identifying what services and versions of services are available on the ports
+Guessing the operating system of a host
+Using scripts to interact with services on the target host
+Evading firewalls and intrusion detection systems
 
 ## Installation
 
@@ -90,12 +91,15 @@ nmap 10.129.2.0/24 -sn -oG - |
   ForEach-Object { ($_ -split '\s+')[1] }
 ```
 
-This command:
+The above command does the following:
 
-- Scans the 10.129.2.0/24 network range
-- Uses `-sn` to disable port scanning (only performs host discovery)
-- Outputs in grepable format (`-oG -`) for easy parsing
-- Prints only IPs of live hosts
+1. Nmap will scan the 10.129.2.0/24 network.
+
+2. The `-sn` option is used so nmap does not do a port scan, but rather a host discovery.
+
+3. The `-oG -` option will output in a grepable format and send it to stdout.
+
+4. Only the IPs of hosts that are online will be printed.
 
 ### Scanning from a List of Hosts
 
@@ -155,14 +159,19 @@ After identifying live hosts, the next step is to determine which ports are open
 
 ### Understanding Port States
 
-Nmap categorizes ports into six states:
+Nmap defines the following six port states:
 
-- **open**: Service is actively accepting connections
-- **closed**: Port is accessible but no service is listening
-- **filtered**: Nmap cannot determine state (firewall blocking)
-- **unfiltered**: Port is accessible but state is undetermined
-- **open|filtered**: Port is either open or filtered
-- **closed|filtered**: Port is either closed or filtered
+1. open - The service is active and accepting connections.
+
+2. closed - The port is reachable, but there is no service listening.
+
+3. filtered - Nmap cannot determine the state of the port, such as when it is blocked by a firewall.
+
+4. unfiltered - The port is reachable, but Nmap cannot determine the state.
+
+5. open|filtered - The port could be open or filtered.
+
+6. closed|filtered - The port could be closed or filtered
 
 ### Basic Port Scanning
 
@@ -359,17 +368,21 @@ Modern networks often employ firewalls and intrusion detection/prevention system
 
 ### Understanding Firewalls
 
-Firewalls may:
+A firewall might:
 
-- Drop packets (no response)
-- Reject packets (ICMP error)
+drop a packet (no reply), or
 
-Common ICMP error codes:
+reject a packet (with some ICMP error).
 
-- Net Unreachable
-- Host Unreachable
-- Port Unreachable
-- Proto Unreachable
+Some examples of possible ICMP errors are:
+
+Net Unreachable
+
+Host Unreachable
+
+Port Unreachable
+
+Proto Unreachable
 
 ### ACK Scanning
 
@@ -426,16 +439,20 @@ When using Nmap, consider these important factors:
 
 ## Conclusion
 
-Nmap is an incredibly versatile tool that forms the foundation of network reconnaissance. From basic host discovery to advanced firewall evasion techniques, mastering Nmap requires understanding both its technical capabilities and the network environments in which it operates.
+Nmap is, of course, the first tool you'll want to master for network reconnaissance. It can do as little as finding hosts on a network, and as much as bypassing firewalls. Learning how to use it for different situations and on different networks is key to becoming an Nmap expert.
 
-Key takeaways:
+Some tips:
 
-1. Start with host discovery before port scanning
-2. Save all scan results for documentation and comparison
-3. Use appropriate scan types for your privilege level and network position
-4. Leverage NSE scripts for enhanced service enumeration
-5. Optimize performance based on network conditions
-6. Apply evasion techniques when encountering defensive systems
-7. Always operate within legal and ethical boundaries
+1. You can't scan ports until you know who the hosts on your network are.
 
-With practice and understanding of these concepts, you'll be able to effectively enumerate networks and identify potential security weaknesses while minimizing impact on target systems.
+2. You should save all the scans you do. Not only can you refer back to them later, but you can compare the results from different times to see if something has changed.
+
+3. There are many different types of scans you can perform. Which you should do depends on what level of access you have and where you're running the scan from.
+
+4. One of the more advanced Nmap features is the NSE scripts that allow you to gather more information about services you discover.
+
+5. Nmap will work differently depending on your network, and there are ways you can optimize Nmap's performance.
+
+6. Some networks will attempt to stop you from scanning, and you can learn ways to evade them.
+
+7. Don't forget, you must be authorized to scan whatever network you're dealing with.

@@ -12,9 +12,11 @@ published: false
 ---
 
 
-Git is far more powerful than most developers realize. While most users know the basics of commit, push, and pull, mastering Git's advanced features can significantly improve your workflow and help you recover from complex situations.
+Git has many more capabilities than most of us are even aware of. We know about committing, pushing and pulling, but with some tricks up our sleeves, we can become much better Git users.
 
-This guide covers advanced Git techniques that will help you work more efficiently, maintain cleaner histories, and collaborate more effectively with teams.
+The following tricks will help you work more effectively with Git, keep your commit history nice and clean, and deal gracefully with some of the more complex situations that come up.
+
+This article includes many of the tricks I've picked up through years of using Git.
 
 ## Interactive Staging
 
@@ -428,14 +430,16 @@ git commit
 
 ## Conclusion
 
-Mastering these advanced Git techniques will make you more efficient and confident when working with version control. Practice these commands in a test repository before using them on important projects.
+Once you've learned these more sophisticated Git commands, you'll find yourself being much more productive with Git. And also more assured of what you're doing. You should, of course, experiment with these commands in some throwaway repository before applying them to something important.
 
-Key takeaways:
+1. Interactive rebase - keeping history pristine
 
-1. Interactive rebase keeps history clean
-2. Bisect automates bug hunting
-3. Reflog is your safety net
-4. Hooks automate quality checks
-5. Aliases save time
+2. Bisect - finding bugs
 
-The more comfortable you become with these tools, the more naturally they'll integrate into your daily workflow.
+3. Reflog - when you've made a mess
+
+4. Hooks - ensuring quality
+
+5. Aliases - saving typing
+
+The better you know these commands, the more they'll fade into the background of your everyday use.

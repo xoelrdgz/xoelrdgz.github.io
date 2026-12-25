@@ -11,15 +11,15 @@ published: false
 ---
 
 
-Computer networking is the foundation of modern computing. Understanding how data travels across networks is essential for anyone working in software development, system administration, or cybersecurity.
+Networking forms the basis for most things that computers do today. If you write software, or administer computers, or keep them secure, then you'll be interested in knowing how networks work.
 
-This guide covers the fundamental concepts of networking, focusing on the theoretical foundations that underpin all network communication.
+This article discusses the basic theory of networking.
 
 ## Network Models
 
 ### The OSI Model
 
-The Open Systems Interconnection (OSI) model is a conceptual framework that standardizes network communication into seven layers. Each layer has specific responsibilities and communicates with the layers directly above and below it.
+The OSI model, or Open Systems Interconnection model, describes how different layers of communication work together to enable data to be sent across networks. There are seven layers in the model, and each layer is responsible for a specific function when communicating with the layers above and below.
 
 | Layer | Name | Function | Examples |
 |-------|------|----------|----------|
@@ -35,15 +35,19 @@ Data flows down through the layers when sending (encapsulation) and up through t
 
 ### Encapsulation
 
-As data moves down the OSI layers, each layer adds its own header (and sometimes trailer) information:
+As data goes down through the layers of the OSI model, each layer adds (and sometimes removes) its own header (and/or trailer) information:
 
-1. Application data is created
-2. Transport layer adds TCP/UDP header (segment)
-3. Network layer adds IP header (packet)
-4. Data Link layer adds MAC header and trailer (frame)
-5. Physical layer converts to bits for transmission
+1. The data is created at the Application layer.
 
-The reverse process occurs at the receiving end.
+2. The Transport layer adds its TCP/UDP header (or a segment, depending on what you're calling it).
+
+3. The Network layer adds the IP header (and now it's called a packet).
+
+4. The Data Link layer adds its MAC header and trailer (now called a frame).
+
+5. The bits that represent the frame are passed to the Physical layer for transmission.
+
+At the receiving end, the process is reversed.
 
 ### The TCP/IP Model
 
@@ -138,19 +142,14 @@ Classless Inter-Domain Routing (CIDR) notation expresses the subnet mask as a pr
 
 ### Calculating Subnets
 
-To subnet a network:
+The process of subnetting a network is as follows:
 
-1. Determine how many subnets or hosts you need
-2. Calculate the required bits to borrow from the host portion
-3. Calculate the new subnet mask
-4. Determine the network addresses for each subnet
+1. Work out how many subnets (or hosts) you require.
+2. Work out how many bits you need to borrow from the host field to get that number of subnets (or hosts).
+3. Work out the new subnet mask.
+4. Work out the new network addresses for the subnets.
 
-Example: Divide 192.168.1.0/24 into 4 subnets
-
-- Need 2 bits for 4 subnets (2^2 = 4)
-- New mask: /26 (255.255.255.192)
-- Subnets: 192.168.1.0/26, 192.168.1.64/26, 192.168.1.128/26, 192.168.1.192/26
-- Each subnet has 62 usable hosts
+For example, if you were given 192.168.1.0/24 and asked to divide it up into 4 subnets you'd first work out you need 2 bits to get 4 subnets (because 2^2 = 4). You'd then work out your new mask is /26 (255.255.255.192), and the new subnets would be 192.168.1.0/26, 192.168.1.64/26, 192.168.1.128/26 and 192.168.1.192/26. Each of those subnets could have 62 hosts.
 
 ### Network and Broadcast Addresses
 
@@ -197,17 +196,9 @@ TCP Header Fields:
 
 ### UDP (User Datagram Protocol)
 
-UDP provides fast, connectionless, unreliable communication.
+UDP offers a quick way of communicating over a network, without the overhead of making a connection and without guaranteeing that the communication goes through. And of course, there's no guarantee on the order of communication either. But the lack of overhead makes UDP a good choice for some real-time applications.
 
-Characteristics:
-
-- No connection establishment
-- No guaranteed delivery
-- No ordering guarantees
-- Lower overhead than TCP
-- Suitable for real-time applications
-
-UDP Header Fields:
+Some UDP header fields are:
 
 | Field | Size | Purpose |
 |-------|------|---------|
@@ -272,31 +263,25 @@ Process:
 
 ### Routing Concepts
 
-Routers forward packets between networks using routing tables.
+Routers pass packets between different networks by referring to a routing table.
 
-A routing table entry contains:
+Each routing table entry has the following information:
 
-- Destination network
-- Subnet mask
-- Next hop (gateway)
-- Interface
-- Metric (cost)
+Destination network
+
+Subnet mask
+
+Next hop (i.e. gateway)
+
+Interface
+
+Metric (cost)
 
 ### Static vs Dynamic Routing
 
-Static routing:
+Static Routing - Routes are manually entered. They are simple and do not change, unless you change them. Static routing is useful for small networks.
 
-- Manually configured routes
-- Simple, predictable
-- Does not adapt to network changes
-- Suitable for small networks
-
-Dynamic routing:
-
-- Routes learned automatically
-- Adapts to topology changes
-- Requires routing protocols
-- More complex, more overhead
+Dynamic Routing - The router learns routes. When the topology of the network changes, the routes change too. To support dynamic routing, routing protocols are needed. It's more complex and takes more resources than static routing.
 
 ### Routing Protocols
 
@@ -314,7 +299,7 @@ Exterior Gateway Protocols (between ASes):
 
 ### Default Gateway
 
-The default gateway is the router that handles traffic destined for networks not in the local routing table. When a host doesn't have a specific route, it forwards packets to the default gateway.
+The default gateway refers to that router through which the host sends packets that it doesn't know how to route to any other network (not included in the routing table). If there is no specific route, the host will send the packet to the default gateway.
 
 ## DNS (Domain Name System)
 
@@ -345,13 +330,19 @@ DNS translates human-readable domain names to IP addresses.
 
 ### DNS Resolution Process
 
-1. Client queries local resolver
-2. Resolver checks cache
-3. If not cached, queries root server
-4. Root refers to TLD server
-5. TLD refers to authoritative server
-6. Authoritative returns answer
-7. Response cached at each level
+1. The client asks its local resolver.
+
+2. The resolver checks if it already has the answer.
+
+3. If not, the resolver asks a root server.
+
+4. The root server tells it to ask a TLD server.
+
+5. The TLD server tells it to ask an authoritative server.
+
+6. The authoritative server provides the answer.
+
+7. The answer is saved (cached) at each of these steps.
 
 ## NAT (Network Address Translation)
 
@@ -359,19 +350,19 @@ NAT allows multiple devices to share a single public IP address.
 
 ### Types of NAT
 
-Static NAT: One-to-one mapping between private and public addresses.
+Static NAT - Each private address is mapped to a unique public address.
 
-Dynamic NAT: Pool of public addresses shared among internal hosts.
+Dynamic NAT - A group of public addresses is used to provide an address to each internal host as needed.
 
-PAT (Port Address Translation): Single public IP with different ports for each internal host. Also called NAT overload.
+PAT (Port Address Translation) - A single public address is shared among all internal hosts, with the ports of the public address used to differentiate them. Also known as NAT overload.
 
 ### How PAT Works
 
-1. Internal host initiates connection
-2. Router replaces source IP with public IP
-3. Router assigns unique source port
-4. Router maintains translation table
-5. Return traffic is translated back
+1. The internal host starts the connection.
+2. The router changes the source IP address to its public IP.
+3. The router also changes the source port to something unique.
+4. The router keeps a table to translate these changes.
+5. Traffic coming back is translated back through this table.
 
 ## DHCP (Dynamic Host Configuration Protocol)
 
@@ -417,14 +408,9 @@ Switches learn MAC addresses and forward frames intelligently:
 
 ### VLANs (Virtual LANs)
 
-VLANs logically segment a physical network:
+VLANs allow you to logically divide up a physical network. Among other advantages, this means you can have separate broadcast domains and improve security, and control traffic better. VLANs are only used on managed switches.
 
-- Separate broadcast domains
-- Improved security
-- Better traffic management
-- Configured on managed switches
-
-Trunk ports carry traffic for multiple VLANs using 802.1Q tagging.
+A trunk port carries traffic for more than one VLAN. The 802.1Q standard is used to tag the packets.
 
 ## IPv6
 
@@ -456,23 +442,20 @@ Shortened:
 
 ### Key Differences from IPv4
 
-- Larger address space (2^128 addresses)
-- Simplified header
-- No broadcast (uses multicast)
-- Built-in IPsec support
-- Stateless autoconfiguration (SLAAC)
-- No NAT required (in theory)
+IPv6 has a larger address space (2^128 addresses instead of IPv4's 2^32). The header of an IPv6 packet is simpler than that of IPv4. IPv6 doesn't use broadcast addresses, only multicast addresses. IPv6 includes IPsec support. IPv6 can do stateless autoconfiguration (SLAAC). IPv6 does not (in theory) need NAT.
 
 ## Conclusion
 
-Understanding these networking fundamentals provides the foundation for working with any networked system. The concepts of layered models, addressing, routing, and protocols apply regardless of the specific technologies in use.
+Knowing these basics of networking will get you a long way in any networked environment. The basic ideas about layers of the model, IP addresses and subnets, TCP vs UDP, routing packets between networks, and so forth, apply to whatever actual technologies you are dealing with.
 
-Key takeaways:
+Some things to learn about are:
 
-1. The OSI and TCP/IP models provide frameworks for understanding network communication
-2. IP addressing and subnetting determine network organization
-3. TCP and UDP serve different use cases based on reliability requirements
-4. Routing moves packets between networks
-5. Supporting protocols like DNS, DHCP, and ARP make networking practical
+1. The OSI and TCP/IP models (for example) describe the layers that make up networking.
 
-These fundamentals remain constant even as specific technologies evolve.
+2. IP addresses and the idea of subnets.
+
+3. The difference between TCP and UDP (TCP being reliable, UDP not).
+
+4. How networks are connected together via routing of packets.
+
+5. Many other supporting protocols such as DNS, DHCP, ARP, etc.

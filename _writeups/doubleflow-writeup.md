@@ -8,7 +8,7 @@ topics:
   - Linux
 difficulty: advanced
 featured: true
-homepage_rank: 2
+homepage_rank: 3
 last_updated: 2026-01-01
 ---
 
@@ -25,12 +25,19 @@ DoubleFlow is a hard-difficulty Linux machine from [Dockerlabs](https://dockerla
 
 ### Skills Required
 
-- Network enumeration and service discovery
-- Binary exploitation (x86-64 buffer overflow)
-- Return-Oriented Programming (ROP)
-- ret2win and ret2libc techniques
-- Hash identification and cracking
-- SUID binary exploitation
+The topics covered are:
+
+Network enumeration and finding services
+
+Exploiting x86-64 binaries (buffer overflows)
+
+Return Oriented Programming
+
+Exploiting with ret2win/ret2libc
+
+Recognizing and cracking hash types
+
+Exploiting SUID binaries
 
 ### Attack Path Overview
 
@@ -138,11 +145,11 @@ Sending a long input causes a segmentation fault, indicating a classic buffer ov
 
 ### Understanding Buffer Overflow
 
-Before diving into exploitation, let's understand what a buffer overflow is and why it's dangerous.
+Before we look at how to exploit a buffer overflow, let's first try to understand what one actually is, and why they're so dangerous.
 
-A **buffer overflow** occurs when a program writes more data to a buffer than it can hold. In C programs, buffers are typically arrays allocated on the stack. When the program doesn't validate input length, an attacker can write beyond the buffer's boundaries, overwriting adjacent memory.
+A buffer overflow is simply when more data is written to a buffer than it can take. Since buffers in C programs are usually declared as arrays on the stack, if we can write past the end of our buffer, we'll start writing over other data in memory.
 
-The stack grows downward in memory, and each function call creates a **stack frame** containing:
+As the stack grows downwards in memory, each time we call a function a new **stack frame** is created, which includes:
 
 ```text
 +------------------+  Higher addresses
@@ -156,7 +163,7 @@ The stack grows downward in memory, and each function call creates a **stack fra
 +------------------+  Lower addresses
 ```
 
-By overflowing the buffer, we can overwrite the **return address**. When the function ends, instead of returning to the legitimate caller, execution jumps to whatever address we placed there.
+If we can overflow the buffer enough to overwrite the **return address**, then we can cause the function, when it ends, to jump to whatever address we put there, rather than back to the legitimate caller.
 
 ### Binary Analysis
 
@@ -181,13 +188,11 @@ Stripped:   No
 | **PIE** | Disabled | Fixed memory addresses at 0x400000, no need to leak addresses |
 | **Stripped** | No | Debug symbols available, easier to analyze |
 
-Let's understand each protection in detail:
+Stack canary - this is a value that's randomly generated and placed in the stack between some local variables and the return address. If an overflow happens and the canary is changed, then the program will detect that it has been attacked and won't return. If there's no canary (as here), we can modify the return address.
 
-**Stack Canary:** A random value placed between local variables and the return address. If an overflow occurs, the canary gets overwritten, and the program detects the attack before returning. Without a canary (as in this case), we can freely overwrite the return address.
+NX (No-Execute) - this means that the stack cannot be executed from. In older exploits, people would often inject code (called shellcode) onto the stack and then jump to it, but with NX that's no longer possible, so we have to use Return-Oriented Programming (ROP) instead.
 
-**NX (No-Execute):** Marks the stack as non-executable. In older exploits, attackers would inject shellcode onto the stack and jump to it. With NX enabled, attempting to execute code on the stack causes a segmentation fault. This forces us to use **Return-Oriented Programming (ROP)** instead.
-
-**PIE (Position Independent Executable):** When enabled, the binary is loaded at a random address each time it runs. Without PIE, addresses are fixed, making exploitation significantly easier since we can hardcode addresses in our exploit.
+PIE (Position Independent Executable) - when this is enabled then the address that the binary is loaded into memory at will be random. Without PIE, it will be the same each time, and that makes exploitation a lot easier as you can hardcode addresses of functions in your exploit.
 
 > **Key insight:** NX is enabled, which means we cannot inject and execute shellcode on the stack. However, since PIE is disabled and there's no stack canary, we can use Return-Oriented Programming (ROP) techniques.
 
@@ -202,7 +207,7 @@ pwndbg> disass testing_function
    0x00000000004013f5 <+553>: call   0x401080 <read@plt>
 ```
 
-The vulnerability is clear: the buffer is 0x130 (304) bytes, but `read()` accepts up to 0x400 (1024) bytes. This is a classic stack-based buffer overflow.
+It's obvious what the problem is now. The buffer is only 0x130 (304) bytes long, but we're calling `read()` with a maximum of 0x400 (1024) bytes. This is a classic case of a stack-based buffer overflow.
 
 ### Finding the Offset
 
@@ -256,13 +261,13 @@ strings app1 | grep "P1"
 P1 --> 02e5e6ea15b5d3088af6edf49269a7221eb88dc32747420dc2e482110f649deb
 ```
 
-This is a **ret2win** scenario. The binary contains a "win" function that we're not supposed to reach through normal execution. By exploiting the buffer overflow, we can redirect execution to this function to leak the hash.
+This is a case of **ret2win**. There's a "win" function in the binary we're not supposed to reach by executing the program normally. However, using the buffer overflow, we can point execution to this "win" function and thus leak the hash.
 
 ### Introduction to Return-Oriented Programming (ROP)
 
-Since NX prevents us from executing injected code, we use **Return-Oriented Programming**. Instead of injecting new code, we chain together small snippets of existing code called **gadgets**.
+As NX makes it hard for us to execute our injected code, we can instead make use of Return-Oriented Programming. Rather than inject new code, we can string together existing bits of code, known as **gadgets**.
 
-A gadget is a sequence of instructions ending with `ret`. The `ret` instruction pops the next address from the stack and jumps to it. By carefully crafting our payload, we can execute a chain of gadgets:
+Each gadget is merely a sequence of instructions which ends with `ret`. The `ret` instruction itself will pop the next address from the stack and jump there. With a cleverly crafted payload, we can therefore execute a chain of gadgets.
 
 ```text
 +------------------+
@@ -314,20 +319,16 @@ P1 --> 02e5e6ea15b5d3088af6edf49269a7221eb88dc32747420dc2e482110f649deb
 
 ### Cracking the P1 Hash
 
-The hash appears to be SHA256 based on its characteristics:
+Given the number of characters (64) and the lack of any special prefixes (such as `$6$` for SHA512crypt), this is very likely a SHA256 hash.
 
-- Exactly 64 hexadecimal characters (256 bits)
-- No special prefixes (like `$6$` for SHA512crypt)
-- Appears to be a raw hash without salt
+One way to determine what type of hash it is, is by how many characters it is in hexadecimal:
 
-**Hash identification tip:** The length and format of a hash often reveals its type:
+32 = MD5
+40 = SHA1
+64 = SHA256
+128 = SHA512
 
-- 32 hex chars = MD5
-- 40 hex chars = SHA1
-- 64 hex chars = SHA256
-- 128 hex chars = SHA512
-
-We use hashcat with mode 1400 (SHA256):
+In this case, we can use hashcat with mode 1400 (SHA256).
 
 ```terminal
 echo "02e5e6ea15b5d3088af6edf49269a7221eb88dc32747420dc2e482110f649deb" > hash.txt
@@ -421,7 +422,7 @@ Dump of assembler code for function asmf:
    0x000000000040116d <+7>: ret
 ```
 
-This function is actually a crafted ROP gadget: `pop rdi; pop rbp; ret`. This allows us to control the RDI register, which is used to pass the first argument to functions in x86-64.
+This is really just a ROP gadget that has been made to look like a function: `pop rdi; pop rbp; ret`. It's useful because it gives us a way to set the RDI register - and since RDI is used to pass the first argument to functions in x86-64, this can be helpful.
 
 ### Determining the Offset
 
@@ -451,14 +452,14 @@ ASLR is disabled in the Docker container, meaning libc addresses will be consist
 
 ### Understanding ret2libc
 
-Since `app3` doesn't have a convenient "win" function like `app1` did, and `system()` isn't in its PLT, we need to call `system()` directly from libc. This technique is called **ret2libc**.
+As `app3` lacks a helpful "win" function as does `app1`, and because it doesn't have `system()` in its PLT, we can only call `system()` directly from libc. This is known as a **ret2libc** attack.
 
-The goal is to execute `system("/bin/sh")`. In x86-64, the first function argument is passed via the **RDI register**. Our ROP chain needs to:
+To call `system("/bin/sh")` on x86-64, the first function argument goes into the **RDI register**. Thus our ROP chain must:
 
 1. Load the address of `"/bin/sh"` into RDI
 2. Call `system()`
 
-The `asmf` function conveniently provides a `pop rdi` gadget, allowing us to control RDI.
+Fortunately, there's an `asmf` function that includes a `pop rdi` gadget we can use to set RDI.
 
 ### Gathering libc Information
 
@@ -548,6 +549,8 @@ This machine demonstrated a comprehensive attack chain involving multiple buffer
 
 ### Alternative Approaches
 
-- Use **one_gadget** to find execve gadgets in libc, avoiding the need for `pop rdi`
-- Perform a libc leak via `puts@plt` to make the exploit work with ASLR enabled
-- Analyze the mystery service binary on port 39817 for additional vulnerabilities
+Instead of using `pop rdi` to call `execve` in libc, we can use the **one_gadget** tool to search for such gadgets.
+
+To make this exploit work when ASLR is enabled, we need to perform some sort of libc leak (for example, using `puts@plt`).
+
+The binary for the mystery service on port 39817 may also have other vulnerabilities.

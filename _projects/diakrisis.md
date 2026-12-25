@@ -19,9 +19,9 @@ date: 2026-12-24
 
 ## Overview
 
-**Diakrisis** (*διάκρισις* — discernment, adjudication, separating signal from noise) is a local-first crash triage workbench written in Rust for authorized binary analysis. It takes raw crash corpora from AFL++, libFuzzer, honggfuzz, sanitizer logs, or core files and turns them into reproducible campaign evidence, conservative primitive classifications, heuristic triage rankings, an interactive terminal workbench, and self-contained HTML forensic dossiers.
+**Diakrisis** (Greek for "discernment" and "adjudication", or more precisely, "separating signal from noise") is a crash triage workbench written in Rust for doing authorized binary analysis. It accepts as input crash corpora from AFL++, libFuzzer, honggfuzz, sanitizer logs and core files, and from them generates reproducible campaign evidence, conservative primitive classifications, heuristic triage rankings, an interactive terminal workbench, and self-contained HTML forensic dossiers.
 
-It is strictly an analysis workbench: it does not generate exploits, payloads, shellcode, ROP chains, or perform live network actions. Every ruling cites exact validated analyzer evidence in SQLite so an operator can audit *why* a crash ranked high or low in seconds.
+This is not a workbench for generating exploits, payloads, shellcode, or ROP chains, or for doing live network actions. Rather, it is strictly for analysis, and every ruling it makes can be checked against exact validated analyzer evidence in SQLite so an operator can audit why a crash ranked high or low in seconds.
 
 <p><a href="/assets/diakrisis/demo-ncompress.html" class="button-secondary" target="_blank" rel="noopener noreferrer">Open interactive HTML Forensic Dossier →</a></p>
 
@@ -29,25 +29,31 @@ It is strictly an analysis workbench: it does not generate exploits, payloads, s
 
 ## What It Does
 
-- **Multi-backend native analysis:** Drives GDB, LLDB, `rr` (record/replay), QEMU user-mode, ELF core dumps, AddressSanitizer/allocator logs, and static ELF mitigation inspection (`NX`, `PIE`, `Canary`, `RELRO`, symbols via `goblin`).
-- **Differential byte-influence & register control:** Probes input byte mutations against crash signatures and maps controlled registers—including x86_64 non-canonical `ret` return addresses at `[rsp]`—back to exact input byte offsets.
-- **Offset-preserving minimization:** Shrinks crashing inputs while preserving crash signatures and protected primitive-signal byte offsets.
-- **Evidence-backed rulings:** Separates raw validated analyzer facts from primitive decisions (`InstructionPointerControl`, `UseAfterFreeCandidate`, `ControlledOobWriteCandidate`, `OobReadOrLeakCandidate`, etc.) with exact evidence citations and score caps for degraded, sanitizer-only, or non-reproducible findings.
-- **Tribunal TUI (`diakrisis tui`):** Keyboard-driven `ratatui` + `tachyonfx` terminal workbench with a Signal-vs-Noise scales bar, filterable docket, 4-tab exhibit autopsy (`Verdict`, `Hexdump Heatmap`, `Machine`, `Testimony`), and one-key HTML dossier export.
-- **Self-contained HTML Forensic Dossier (`--format html`):** Single offline HTML file with zero external CDNs, interactive byte-influence hexdump linked to controlled registers, ELF mitigation matrix, disassembly/backtrace viewer, and copyable replay/GDB commands.
+- **Multi-backend support** - Diakrisis can natively analyze with GDB, LLDB, the `rr` record/replay tool, QEMU user-mode, ELF core dumps, AddressSanitizer/allocator logs, and perform static inspection of mitigations (`NX`, `PIE`, `Canary`, `RELRO`, symbols via `goblin`) on ELF binaries.
+
+- **Differential byte-influence probing** - For a given input, Diakrisis probes byte-level mutations against crash signatures and maps controlled register values (e.g., x86_64 non-canonical `ret` return addresses from `[rsp]`) back to exact input byte offsets.
+
+- **Input minimization** - Crashing inputs can then be shrunk as small as possible without losing the crash signature or protected primitive-signal byte offsets.
+
+- **Evidence-backed rulings** - Diakrisis separates raw validated analyzer facts from primitive decisions (`InstructionPointerControl`, `UseAfterFreeCandidate`, `ControlledOobWriteCandidate`, `OobReadOrLeakCandidate`, etc.). It also caps scores when the evidence cannot be fully trusted (e.g., degraded or sanitizer-only runs, or non-reproducible crashes).
+
+- **TUI Tribunal** - The `diakrisis tui` command uses `ratatui` and `tachyonfx` for an interactive terminal workbench. Along with its 4-tab exhibit autopsy (`Verdict`, `Hexdump Heatmap`, `Machine`, `Testimony`), it includes a "Signal-vs-Noise" scale, a filterable case docket, and one-key HTML dossier export.
+
+- **HTML Forensic Dossier** - The HTML dossier (`--format html`) includes an interactive byte-influence hexdump mapped to controlled registers, a summary of the ELF mitigation analysis, and disassemblies/backtraces.
 
 ![Diakrisis Tribunal TUI live walkthrough](/assets/diakrisis/diakrisis-tui.gif)
 
-![Diakrisis Tribunal TUI — Verdict View](/assets/diakrisis/tui-verdict.png)
+![Diakrisis Tribunal TUI - Verdict View](/assets/diakrisis/tui-verdict.png)
 
-![Diakrisis Tribunal TUI — Hexdump Byte-Influence Heatmap](/assets/diakrisis/tui-hexdump.png)
+![Diakrisis Tribunal TUI - Hexdump Byte-Influence Heatmap](/assets/diakrisis/tui-hexdump.png)
 
 ## Real Obsolete-Target Demo
 
-Instead of synthetic toy scripts, `diakrisis demo` compiles unmodified, historic obsolete open-source C targets locally and runs the full native triage pipeline end-to-end:
+Rather than using synthetic toy scripts, `diakrisis demo` takes historic, obsolete, open-source C projects from before the security era and compiles and runs them as-is, applying the full native triage pipeline.
 
-- **`vapier/ncompress v4.2.4`** (1992 Unix `compress`, Public Domain) — exercises historical `CVE-2001-1413` under GDB, capturing `RBP` and `[rsp]` return-address control mapped directly to offsets `+0x415` and `+0x41d` in the hexdump heatmap.
-- **`DaveGamble/cJSON v1.7.10`** (2019 C JSON parser, MIT) — compiled with AddressSanitizer to exercise historical `CVE-2019-11835` out-of-bounds read findings alongside non-crashing baselines.
+For example, it will compile `vapier/ncompress v4.2.4` (the 1992 Unix `compress` tool, Public Domain) and run it under GDB to find the `CVE-2001-1413` bug. This allows us to see the GDB display of the `RBP` and `[rsp]` return address, and how those map to the hexdump's heatmap at offsets `+0x415` and `+0x41d`.
+
+Another example is compiling `DaveGamble/cJSON v1.7.10` (2019 C JSON parser, MIT license) with AddressSanitizer to expose the `CVE-2019-11835` out-of-bounds read bug, as well as other bugs (which do not trigger a crash).
 
 ```bash
 cargo run -- demo --target ncompress --tui
@@ -56,9 +62,9 @@ cargo run -- demo --target cjson --tui
 
 ## Architecture & Performance
 
-Diakrisis is a single Rust binary backed by a strict SQLite campaign store (`WAL`, foreign keys, value/JSON checks, and campaign-wide integrity verification). Parallel crash workers execute reproduction and analysis concurrently while SQLite writes stay deterministic on the coordinating thread, with per-phase fingerprinting so unchanged crashes skip completed work.
+Diakrisis is implemented as a single binary for Rust, using SQLite (with a strict schema, WAL, foreign keys and so forth) to store the campaign data. Several crash workers can run in parallel, reproducing and analyzing crashes; only the coordinating thread must write to SQLite, and because the workers are run in phases, the same phase won't re-do work that was already completed.
 
-Measured on a 2,048-crash release benchmark (`tests/performance_baseline.rs`):
+On that 2,048-crash release benchmark (`tests/performance_baseline.rs`), we measure:
 
 | Stage (2,048 crashes) | Time |
 | --- | ---: |

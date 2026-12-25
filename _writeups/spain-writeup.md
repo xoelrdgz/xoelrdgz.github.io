@@ -8,11 +8,11 @@ topics:
   - Linux
 difficulty: intermediate
 featured: true
-homepage_rank: 3
+homepage_rank: 4
 last_updated: 2025-12-27
 ---
 
-Spain is a hard-difficulty Linux machine from [Dockerlabs](https://dockerlabs.es), created by darksblack. This challenge showcases a multi-stage attack path involving binary exploitation, insecure deserialization, and reverse engineering. It serves as a comprehensive test of offensive security skills.
+This is Spain, a hard difficulty Linux box from Dockerlabs (https://dockerlabs.es) made by darksblack. The way to get root involves several steps, including binary exploitation, insecure deserialization and some reverse engineering.
 
 ## Machine Summary
 
@@ -25,12 +25,19 @@ Spain is a hard-difficulty Linux machine from [Dockerlabs](https://dockerlabs.es
 
 ### Skills Required
 
-- Network enumeration and service discovery
-- Binary exploitation (stack-based buffer overflow)
-- Shellcode development and encoding
-- Python pickle deserialization attacks
-- GTFOBins privilege escalation techniques
-- Basic reverse engineering and strings analysis
+The course will cover:
+
+1. Enumeration of networks and discovery of services.
+
+2. Exploitation of binaries via stack-based buffer overflow.
+
+3. Creation and encoding of shellcode.
+
+4. Python pickle deserialization based attacks.
+
+5. Privilege escalation using GTFOBins techniques.
+
+6. Basic reverse engineering and extraction of strings from programs.
 
 ### Attack Path Overview
 
@@ -181,13 +188,11 @@ file bitlock
 bitlock: ELF 32-bit LSB executable, Intel i386, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.2, BuildID[sha1]=5b79b3eebf4e41a836c862279f4a5bc868c61ce7, for GNU/Linux 3.2.0, not stripped
 ```
 
-**Key observations:**
+**Interesting things about the binary:**
 
-- **32-bit i386 architecture** - Important for exploit development
-- **Dynamically linked** - Uses shared libraries
-- **Not stripped** - Debug symbols available (easier to analyze)
+It's an ELF binary for the 32-bit i386 architecture, which is useful for exploiting it. It's dynamically linked so it uses shared libraries and it's not stripped, so we can see debug symbols to help analyzing it.
 
-Running the binary reveals it's the service listening on port 9000:
+If we just run the binary we can see that it's the service that listens on port 9000:
 
 ```terminal
 chmod +x bitlock
@@ -272,7 +277,7 @@ Let's break down each protection and what it means for our exploit:
 
 #### Finding the Offset
 
-To control program execution, we need to know exactly how many bytes to send before we overwrite the EIP register (the instruction pointer). We use a cyclic pattern, which is a unique sequence where any 4-byte substring appears only once:
+To take control of program execution, we must determine how many bytes we need to send before we overwrite EIP (the instruction pointer). We do this with a cyclic pattern. A cyclic pattern is a particular kind of string with the property that any 4-byte substring of it appears only once.
 
 ```terminal
 pwndbg> cyclic 200
@@ -319,9 +324,9 @@ Finding cyclic pattern of 4 bytes: b'aaga' (hex: 0x61616761)
 Found at offset 22
 ```
 
-**Offset confirmed: 22 bytes.** After sending 22 bytes of padding, the next 4 bytes will overwrite EIP.
+**Offset is 22 bytes.** So by sending 22 A's and then 4 B's we'll be overwriting EIP.
 
-Let's verify by sending 22 A's followed by 4 B's:
+Let's see what happens when we do that:
 
 ```terminal
 python3 -c "print('A'*22 + 'BBBB')" | nc 127.0.0.1 9000
@@ -373,22 +378,25 @@ Dump of assembler code for function hald:
 End of assembler dump.
 ```
 
-**The vulnerability:** The function uses `strcpy()` at address `0x08049284`. This function copies data into a buffer at `ebp-0x12` (18 bytes) without any length validation. When we send more than 18 bytes:
+**The problem** is that there's a call to `strcpy()` at `0x08049284`, which copies some data into the buffer at `ebp-0x12` (18 bytes). Since there's no length checking, if we pass more than 18 bytes of data to this function, we'll overwrite:
 
-- First 18 bytes fill the buffer
-- Next 4 bytes overwrite saved EBX register
-- Next 4 bytes overwrite saved EBP
-- Next 4 bytes overwrite the return address (EIP)
+First 18 bytes - the buffer
 
-This confirms our offset: 18 + 4 = 22 bytes before EIP.
+Then 4 bytes - saved EBX register
+
+Then 4 bytes - saved EBP
+
+Then 4 bytes - return address (EIP)
+
+So the offset to EIP is 22 (18+4) bytes.
 
 #### Finding a JMP ESP Gadget
 
-Since NX is disabled (stack is executable), we can inject shellcode directly. The classic technique is:
+With NX (no execute) off, it is possible to inject the shellcode directly. The usual way of doing this is:
 
-1. Overwrite EIP with the address of a `jmp esp` instruction
-2. Place shellcode immediately after, which ESP will point to
-3. When `ret` executes, it jumps to our gadget, which jumps to our shellcode
+1. Overwrite the EIP so that it points to some `jmp esp` instruction in memory
+2. Then right after that `jmp esp` instruction, we can put our shellcode. Since that is where ESP points, we'll end up there after the `jmp`
+3. The `ret` instruction will jump to the `jmp esp` gadget, and then to our shellcode.
 
 ```terminal
 pwndbg> ropper -- --search "jmp esp"
@@ -577,7 +585,7 @@ if __name__ == "__main__":
         print("La serialización está deshabilitada. El programa no se ejecutará.")
 ```
 
-**Key vulnerability:** The script uses `pickle.load()` to deserialize data from `/opt/data.pk1`. Python's pickle module is inherently dangerous because it can execute arbitrary code during deserialization.
+**The main problem** is that the script uses pickle to load data from `/opt/data.pk1`. And since it's Python's pickle module, we're talking about the possibility of arbitrary code execution upon deserialization.
 
 > **Why pickle is dangerous:** When unpickling, Python calls the `__reduce__()` method of objects, which can return a callable and its arguments. A malicious pickle file can specify `os.system` as the callable with a shell command as the argument.
 
@@ -822,5 +830,5 @@ This machine demonstrated a comprehensive attack chain involving multiple exploi
 
 ### Alternative Approaches
 
-- Use **Ghidra** to properly reverse engineer `OlympusValidator` and recover the admin serial key
-- The second obfuscated string `ZMFD-1PQQ-0PLO-3SHG-876A` may unlock additional functionality in `Olympus`
+- Reverse engineering with **Ghidra** should allow you to properly recover the admin serial key used by `OlympusValidator`
+- Perhaps the second obfuscated string (`ZMFD-1PQQ-0PLO-3SHG-876A`) is used to unlock something extra in `Olympus`

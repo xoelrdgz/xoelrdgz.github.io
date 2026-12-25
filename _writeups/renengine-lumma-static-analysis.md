@@ -8,13 +8,17 @@ topics:
   - Reverse Engineering
 difficulty: advanced
 featured: true
-homepage_rank: 1
+homepage_rank: 2
 last_updated: 2026-04-10
 ---
 
-This report documents the complete static analysis of a sophisticated multi-stage malware sample distributed through fake download links on a popular video game emulation website. The malware masquerades as a legitimate Ren'Py visual novel game and employs a **six-stage kill chain** involving anti-sandbox detection, XOR-encrypted payloads, Living-off-the-Land binaries (LOLBins), triple-encoded Python scripts, and in-memory shellcode execution via the Windows Fibers API. The entire attack chain was fully deobfuscated through static analysis alone, revealing the dropper source code, extraction methodology, encryption keys, and the final shellcode loader - without executing a single malware component.
+A full static analysis of a rather advanced multistage malware (which uses six different stages to do its job) has been done, and I'm writing this report to share the results. The malware was sent to users via fake download links on some video game emulator download website, and it pretends to be a legitimate Ren'Py based visual novel game.
 
-Correlation with public threat intelligence confirmed this sample belongs to the **RenEngine campaign** distributing **Lumma Stealer** (LummaC2) via **HijackLoader**, as documented by Kaspersky, Offseq, and the CISA/FBI joint advisory AA25-141B. The SHA256 hash of `Setup.exe` is indexed in multiple sandbox platforms (ANY.RUN, FileScan.io) with confirmed detections.
+It's quite an elaborate kill chain for malware. The first thing it does is try to detect if it's being sandboxed. Then it decodes some data (using XOR) and extracts some more files (using some LOLBins - Living-off-the-Land binaries - that come with Windows). It then decodes three times some Python scripts, which in turn extract some more data. Finally, there is some shellcode that's loaded into memory and executed using the Windows Fibers API.
+
+All of this, from the initial dropper to the final shellcode loader, could be deobfuscated and analyzed with no need to actually run the malware.
+
+Upon checking against public data, this appears to be part of a larger RenEngine campaign to distribute the Lumma Stealer (a.k.a. LummaC2) malware using the HijackLoader as described in some reports by Kaspersky, Offseq, and the CISA/FBI joint advisory AA25-141B. The SHA256 of the `Setup.exe` file can be found on some sandbox websites (e.g. ANY.RUN, FileScan.io) and indeed is marked as malicious.
 
 ---
 
@@ -73,12 +77,15 @@ The `.rsrc` section exhibits high entropy (7.72), containing a compressed PNG ic
 
 ### Constraints
 
-All analysis was performed on a **non-virtualized Linux host**, meaning no Windows-specific dynamic analysis could be performed. The following restrictions were strictly observed:
+The analysis described here was performed on a **non-virtualized Linux host**, so no dynamic analysis on Windows could be done. There was a strict no-execute rule:
 
-- **No execution** of any PE binary, Python script, or shellcode
-- **No wine** or Windows compatibility layer
-- **Read-only operations**: `file`, `strings`, `xxd`, `sha256sum`, Python3 for parsing binary structures
-- All deobfuscation was done through static byte manipulation
+- No running of PE binaries, Python scripts, shellcode, etc.
+
+- No wine
+
+- All analysis was read-only: using commands like `file`, `strings`, `xxd`, `sha256sum`, etc., as well as Python3 scripts to parse binary structures.
+
+- Deobfuscation was done by modifying the bytes of a file, rather than executing the file.
 
 ### Tools Used
 
@@ -101,7 +108,9 @@ The analysis followed a **depth-first deobfuscation** strategy: starting from th
 
 ### Overview
 
-`Setup.exe` is a **legitimate Ren'Py game launcher** compiled with MinGW-w64. Ren'Py is an open-source visual novel engine widely used for indie games. The launcher's only purpose is to bootstrap the embedded Python 3.9 runtime and execute `Setup.py`, which in turn loads the Ren'Py engine.
+This `Setup.exe` is a **bona fide launcher for a Ren'Py game**, made with MinGW-w64. Ren'Py is an open source visual novel engine used by many indie developers.
+
+The only thing that launcher does is to start the embedded Python 3.9 runtime and call `Setup.py`, which in turn starts the Ren'Py engine.
 
 ### Directory Structure
 
@@ -135,11 +144,23 @@ analisis/
 
 ### Key Observations
 
-- `Setup.py` and the Ren'Py engine code are **unmodified** legitimate copies from the official Ren'Py distribution (copyright Tom Rothamel, 2004-2025).
-- The attack leverages Ren'Py's architecture: game scripts in `data/` are automatically loaded and executed, including compiled scripts from `archive.rpa`.
-- The `data/python-packages/` directory is automatically added to `sys.path` by Ren'Py, allowing the `planner` package to be importable.
-- `steamapi.pyc` (515,775 bytes) is abnormally large compared to a typical Steam API binding (~50KB) and deliberately corrupted to prevent decompilation (`bad marshal data`). Its original source path is `/home/tom/ab/renpy-build-fix/tmp/py3/steam/steamapi.py`.
-- Non-standard packages bundled include: `pefile`, `ecdsa`, `rsa`, `requests`, `urllib3`, `certifi`, `chardet`, `idna`, `pyasn1`, `ordlookup` - a toolkit for network communication, cryptography, and PE manipulation.
+The files `setup.py` and the actual Ren'Py engine code have been taken unmodified from the official Ren'Py distribution. Copyright 2004-2025, Tom Rothamel.
+
+When you run a Ren'Py game, it will load and run the scripts in `data/`, including any scripts that have been compiled into `archive.rpa`.
+
+In addition, the `data/python-packages/` directory is added to `sys.path`, allowing the `planner` package to be imported.
+
+`steamapi.pyc` (515,775 bytes) is unusually large for a Steam API binding (~50KB). It is also corrupted so that it cannot be decompiled (error message: "bad marshal data"). It appears that this file originated as `/home/tom/ab/renpy-build-fix/tmp/py3/steam/steamapi.py`.
+
+Other than `planner`, other packages included in the attack are:
+
+`pefile` – a toolkit for looking at and modifying PE files
+
+`ecdsa`, `rsa` – packages for doing cryptography
+
+`requests`, `urllib3`, `certifi`, `chardet`, `idna`, `pyasn1` – packages that facilitate communication over the network
+
+`ordlookup` – an assortment of other useful functions
 
 ---
 
@@ -153,11 +174,9 @@ The game archive `archive.rpa` uses Ren'Py's RPA-3.0 format:
 Header: RPA-3.0 0000000000022d28 deadbeef
 ```
 
-- **Index offset**: `0x22d28` (142,632 bytes)
-- **XOR key**: `0xdeadbeef` (standard RPA key)
-- **Index format**: zlib-compressed Python pickle
+The index is located at an offset of `0x22d28` (142,632 bytes). It is XOR-encrypted using the key `0xdeadbeef` (a standard RPA key). The index itself is a zlib-compressed Python pickle.
 
-The index was decompressed and parsed (without executing pickle, by extracting the offset/length pairs directly), revealing four files:
+When decompressed and parsed (without actually running the pickle code, but just extracting the offset/length pairs), there are four files:
 
 | File | Offset | Size |
 |---|---|---|
@@ -311,11 +330,11 @@ The `planner/` package implements a comprehensive sandbox/VM detection system. I
 
 #### Filesystem Checks (`file_system.py`)
 
-- **Registry keys**: 10 VirtualBox/VMware-specific keys under `HKLM`
-- **VM-specific files**: 27 driver/DLL paths (VBox*.sys, vm*.sys, etc.)
-- **VM processes**: 12 known process names (vboxservice.exe, vmtoolsd.exe, qemu-ga.exe, etc.)
-- **Sandbox users**: `wdagutilityaccount`, `vagrant`, `sandbox`
-- **User profile age**: Checks account creation date for freshly-created analysis VMs
+- There are 10 VirtualBox/VMware related keys in the registry under `HKLM`.
+- 27 driver/DLL files (VBox*.sys, vm*.sys, etc.) are associated with a VM.
+- 12 known VM processes (vboxservice.exe, vmtoolsd.exe, qemu-ga.exe, etc.) would be running.
+- The sandbox user accounts are `wdagutilityaccount`, `vagrant` and `sandbox`.
+- To check if the analysis VM is newly created, we can check the age of the user profile.
 
 #### Scoring Algorithm
 
@@ -338,7 +357,7 @@ The final score is converted to a percentage: `is_sandboxed()` returns `>= 0.5` 
 
 ### Current Sample Configuration
 
-In this sample, the `.key` file has `flags = 0x01` (bit 0 set), which means the sandbox check is **bypassed entirely**. The dropper calls `is_sandboxed()` only when `sandbox == False`. This suggests the attacker prioritized broad infection over stealth against researchers.
+In this particular case, the .key file has `flags = 0x01` (bit 0 set), so the sandbox check is simply skipped. The dropper will call `is_sandboxed()` only if `sandbox == False`. So it seems that the attacker was more interested in infecting as many hosts as possible, rather than hiding from the researchers.
 
 ---
 
@@ -370,7 +389,7 @@ Hex dump:
 
 ### Parsing Insight
 
-An initial analysis error read the XOR key as `TqDLmrBbmywc` (12 chars) because the field lengths are packed tightly with no delimiters. Re-parsing using the actual `_read_key()` logic from `script.rpyc` revealed the correct key is `TqDLmrBbmyw` (11 chars) and the executable is `crepectl.exe` (12 chars, with the 'c' belonging to the exec name, not the key). This was verified by successful ZIP extraction with the corrected key.
+My first mistake while analyzing this was to assume the XOR key was `TqDLmrBbmywc`, as it's the 12-character string from the field (since the fields are packed back-to-back with no delimiters). But once I re-parsed the key using the real `_read_key()` logic from `script.rpyc`, I found the correct key is actually `TqDLmrBbmyw` (11 chars), and the executable is `crepectl.exe` (12 chars, with the 'c' being part of the executable name, not the key). I was able to extract the ZIP with the correct key.
 
 ---
 
@@ -423,9 +442,9 @@ Timestamp: 2026-02-03 15:56:52 UTC
 SHA256:    8f5dcca6baf511ac49393dff90b4bb666274a7640ef3c79cb28aaeb81b7f4e52
 ```
 
-This is the **official `pythonw.exe` from CPython 3.14**, built on Microsoft's Azure DevOps CI (`D:\a\1\b\...` is the standard Azure Pipelines working directory) and signed with a Microsoft Authenticode certificate (verified by `python.cat`). The attacker merely renamed it to `crepectl.exe` - a classic **Living off the Land Binary (LOLBin)** technique.
+This is just the official `pythonw.exe` from CPython 3.14, built on Microsoft Azure DevOps CI (the `D:\a\1\b\...` is the usual working directory for Azure Pipelines), and signed by a Microsoft Authenticode certificate (`python.cat` verified). The only difference is that the attacker renamed it to `crepectl.exe`, a typical example of a **Living off the Land Binary (LOLBin)**.
 
-The `python314._pth` file configures the search path:
+The file `python314._pth` is what sets the search path for the interpreter.
 
 ```
 python314.zip
@@ -531,10 +550,13 @@ run()
 
 ### Technical Notes
 
-- **Fiber-based execution**: The use of `CreateFiber`/`SwitchToFiber` instead of `CreateThread` or `CreateRemoteThread` is a known EDR evasion technique. Fibers are user-mode scheduled execution contexts that don't trigger kernel-level thread creation callbacks monitored by most endpoint protection.
-- **RWX memory**: `VirtualAlloc` with `PAGE_EXECUTE_READWRITE` (0x40) allocates memory that is both writable and executable, a common shellcode injection pattern.
-- **CPU count check**: `os.cpu_count() < 2` aborts execution on single-core machines, which are common in automated sandbox environments.
-- **Timing delay**: The 5-second `sleep()` can bypass sandbox time acceleration and ensures the process is established before shellcode execution.
+- One method to evade EDR is using `CreateFiber`/`SwitchToFiber` rather than `CreateThread` or `CreateRemoteThread`. Fibers are user-mode scheduled execution contexts and won't trigger the kernel-level thread creation callbacks that most endpoint protection looks for.
+
+- The `VirtualAlloc` call to allocate `PAGE_EXECUTE_READWRITE` (0x40) memory is a common way to allocate RWX memory for shellcode.
+
+- `os.cpu_count() < 2` will abort on single core machines, which are common in automated sandbox environments.
+
+- The 5 second `sleep()` is likely to avoid sandbox time acceleration and to allow the process to be established before the shellcode is executed.
 
 ---
 
@@ -577,14 +599,14 @@ The decoder uses `LEA ESP,[ESP-0x4]; MOV [ESP],reg` instead of `PUSH reg` - like
 
 ### Assessment
 
-The 193KB payload size, x86 architecture, NOP sled, and XOR self-decrypting stub are highly consistent with:
+Given the 193KB payload size, x86 architecture, NOP sled, and XOR self-decrypting stub, this is very likely to be:
 
-- **Cobalt Strike** beacon (staged or stageless)
-- **Havoc** C2 implant
-- **Sliver** shellcode implant
-- **Mythic** framework agents
+- A **Cobalt Strike** beacon (staged or not)
+- The **Havoc** C2 implant
+- The **Sliver** shellcode implant
+- An agent from the **Mythic** framework
 
-The self-decrypting nature prevents static extraction of the final payload (C2 addresses, configuration, etc.) without emulation.
+Since it's self-decrypting, you won't be able to extract the final payload (C2 addresses, configuration, etc.) without running it through an emulator.
 
 ---
 
@@ -659,7 +681,7 @@ The self-decrypting nature prevents static extraction of the final payload (C2 a
 
 ### LummaC2 Known C2 Domains (CISA/FBI AA25-141B)
 
-The following 115 domains were published as LummaC2 IOCs by the FBI and CISA (November 2023 – May 2025). While historical, they serve as reference indicators for network log correlation:
+The list of 115 domains listed as LummaC2 IOCs by the FBI and CISA (from November 2023 through May 2025) is provided below. These are no longer active as at the time of publication they were already historical, but can be used as a basis for correlating logs on your networks.
 
 <details>
 <summary>Click to expand full domain list (115 domains)</summary>
@@ -817,12 +839,15 @@ The following 115 domains were published as LummaC2 IOCs by the FBI and CISA (No
 
 ### Attack Sophistication Assessment
 
-This malware demonstrates a **high level of sophistication** across multiple dimensions:
+This is quite an **advanced** piece of malware, and advanced in multiple ways:
 
-- **Social engineering**: The use of a complete Ren'Py game as a distribution vehicle, combined with delivery through a trusted emulation website, creates a lure that some sleepy users would not question.
-- **Defense evasion**: The attack chain avoids writing executable code to disk (fileless execution via memory-only shellcode), uses Microsoft-signed binaries for execution, and employs fiber-based execution to evade EDR thread-monitoring heuristics.
-- **Operational security**: The attacker uses multiple layers of encryption and encoding, randomized variable names, and corrupted marshaled bytecode to hinder analysis.
-- **Modularity**: The `.key` file-based configuration system suggests this is a **builder/framework** where the attacker can swap payloads, keys, and executables without modifying the dropper code.
+1. **Social Engineering**: Using a full Ren'Py game as a delivery method, and then delivering it from a trusted emulation website, would be appealing enough to some sleepy person not to think twice about it.
+
+2. **Defense Evasion**: By not writing any executable to disk (fileless, using only memory shellcode), using Microsoft-signed binaries to execute, and utilizing fiber-based execution rather than threads (to evade EDR heuristics based on monitoring threads), this malware avoids many detection methods.
+
+3. **Operational Security**: Through various encryptions and encodings, along with randomized variable names and even some corrupted marshaled bytecode, this malware makes itself difficult to analyze.
+
+4. **Modularity**: The use of a `.key` file to specify configuration details makes me think this malware is more of a **builder/framework** that the attacker can swap out payloads, keys and even executables for without needing to change the dropper itself.
 
 ### Confirmed Malware Family
 
@@ -851,28 +876,25 @@ Multiple emulation attempts were performed to decrypt the self-modifying shellco
 
 ### Completeness of Analysis
 
-The analysis achieved **full deobfuscation** of the attack chain from initial lure to shellcode loader - 6 out of 7 stages were fully decoded. The final shellcode payload stage (stage 7) was characterized structurally (decoder stub disassembly, size metrics, architecture identification) but not decrypted, as the XOR self-decrypting stub resists emulation without a full Windows environment simulation.
+We were able to **fully deobfuscate** the entire attack chain from the initial lure to the shellcode loader - 6 of the 7 stages were fully decoded. The last stage (the actual shellcode) could not be decrypted (it's XOR self-decrypting), but we were able to characterize it (disassemble the decoder stub, etc.) and know that it's a certain size and meant for a certain architecture.
 
-The analytical gap was compensated by **threat intelligence correlation**, which confirmed the malware family (LummaC2), active campaign (RenEngine), and provided 115 known C2 domains from the CISA/FBI advisory.
+In the absence of the decoded stage 7 shellcode, we can still fill in the blanks with **threat intelligence** - we know this family (LummaC2), this active campaign (RenEngine) and even, thanks to the CISA/FBI advisory, that there are 115 known C2 domains.
 
 ---
 
 ## Future Work
 
-1. **Shellcode decryption** - Emulate with `speakeasy` on Python 3.9-3.11, or `scdbg` on a Windows VM, to fully decrypt the 194KB payload and extract:
-   - Exact C2 domains/IPs for this specific sample
-   - Implant configuration (sleep/jitter, user-agent, C2 protocol)
-   - Cobalt Strike watermark or Lumma build ID
+1. The easiest way to decrypt the 194KB of shellcode is to use `speakeasy` in Python 3.9-3.11, or `scdbg` on Windows VM, to emulate the decryption. Among other things, this would give you:
+   - The exact domains/IPs this sample connects to (C2)
+   - Details of how the implant operates (e.g. sleep/jitter, user-agent, etc) and protocol to use to connect to C2
+   - A Cobalt Strike watermark or a Lumma build ID
 
-2. **Dynamic analysis** - Execute in ANY.RUN or Cape Sandbox to:
-   - Capture actual C2 traffic (POST requests, JSON commands)
-   - Identify data exfiltration targets
-   - Observe runtime persistence mechanisms
+2. To actually see what the sample does (as opposed to what it says it'll do), you can run it in any number of sandbox environments, e.g. ANY.RUN or Cape Sandbox. Among other things, you can then capture the actual C2 traffic (e.g. the POST requests, JSON commands, etc), see what it's looking to steal, and how it's trying to remain persistent.
 
-3. **steamapi.pyc reverse engineering** - Decompile with Python 3.9 + `decompyle3` to reveal potential additional stealer logic.
+3. Decompile `steamapi.pyc` (using Python 3.9 and `decompyle3`) and see if there's anything else it does to steal data.
 
-4. **YARA rule development** - Detection signatures based on:
-   - XOR key `TqDLmrBbmyw` in `.key` file format
-   - `qcbgcbyi` function name in ASAR files
-   - Fiber-based shellcode loader pattern
-   - NOP sled + XOR decoder stub byte signature
+4. You can also write YARA rules to detect this malware using, for example:
+   - The XOR key `TqDLmrBbmyw` stored in a `.key` file
+   - The presence of a function named `qcbgcbyi` in ASAR files
+   - The use of a Fiber-based approach to loading shellcode
+   - The byte signature of the NOP sled + XOR decoder stub

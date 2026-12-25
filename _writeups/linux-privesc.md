@@ -12,7 +12,7 @@ last_updated: 2025-12-07
 published: false
 ---
 
-Privilege escalation is a critical phase in penetration testing where an attacker attempts to gain higher-level permissions than initially obtained. This guide covers advanced techniques for escalating privileges on Linux systems.
+Privilege escalation is the part of a penetration test where the hacker tries to get access to higher privileges than what he initially had. Here I will cover some of the more advanced methods for privilege escalation on Linux machines.
 
 > **Warning**: These techniques should only be used in authorized penetration testing engagements or CTF challenges. Unauthorized access to computer systems is illegal.
 
