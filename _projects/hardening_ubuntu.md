@@ -5,8 +5,6 @@ description: "Automated CIS Benchmark hardening with 30+ controls, Lynis auditin
 excerpt: "A practical Ubuntu 24.04 hardening project with Bash scripts, an idempotent Ansible role, Lynis reporting, audit tooling, and nftables configuration."
 technologies: "Bash, Ansible, Lynis, auditd, AppArmor, AIDE, nftables, Fail2Ban, PAM"
 status: "Completed"
-featured: true
-homepage_rank: 4
 tags: 
   - Security
   - Defensive

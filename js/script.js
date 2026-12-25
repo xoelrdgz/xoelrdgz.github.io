@@ -88,22 +88,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ----------------------------
-    // Reveal on scroll (staggered)
-    // ----------------------------
-    const revealEls = document.querySelectorAll('.reveal');
-    if (revealEls.length && 'IntersectionObserver' in window) {
-        const obs = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    obs.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
-        revealEls.forEach((el) => obs.observe(el));
-    }
-
-    // ----------------------------
     // Active section indicator
     // ----------------------------
     const sections = document.querySelectorAll('.home-section[id]');

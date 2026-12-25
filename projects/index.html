@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Projects
-description: "Software and security projects across backend development, Linux, cryptography, and defensive engineering."
+description: "Projects across systems software, security tooling, cryptography, and applied ML."
 ---
 
 {% assign all_tags = "" | split: "" %}
@@ -16,9 +16,9 @@ description: "Software and security projects across backend development, Linux, 
 {% assign sorted_projects = site.projects | sort: "date" | reverse %}
 
 <section class="listing-hero">
-    <h1>Software and security projects.</h1>
+    <h1>Systems, security, and software.</h1>
     <p class="listing-intro">
-        A selected body of work across backend development, Linux and cybersecurity.
+        A selected body of work across systems software, security tooling, and applied ML.
     </p>
 </section>
 
@@ -39,7 +39,7 @@ description: "Software and security projects across backend development, Linux, 
   {% assign tag_counts = tag_counts | push: count %}
 {% endfor %}
 
-{% assign primary_tags = "Security,Rust,Go,Defensive" | split: "," %}
+{% assign primary_tags = "Security,Rust,Go,Machine Learning" | split: "," %}
 
 <div class="tag-filters" role="group" aria-label="Filter projects by tag">
     <button class="tag-filter active" data-tag="all" type="button">All</button>
@@ -47,7 +47,7 @@ description: "Software and security projects across backend development, Linux, 
     {% assign tag_norm = tag | downcase | replace: ' ', '-' %}
     {% assign is_primary = false %}
     {% for pt in primary_tags %}
-      {% assign pt_norm = pt | downcase %}
+      {% assign pt_norm = pt | downcase | replace: ' ', '-' %}
       {% if tag_norm == pt_norm %}{% assign is_primary = true %}{% endif %}
     {% endfor %}
     {% if is_primary %}
@@ -60,7 +60,7 @@ description: "Software and security projects across backend development, Linux, 
     {% assign tag_norm = tag | downcase | replace: ' ', '-' %}
     {% assign is_primary = false %}
     {% for pt in primary_tags %}
-      {% assign pt_norm = pt | downcase %}
+      {% assign pt_norm = pt | downcase | replace: ' ', '-' %}
       {% if tag_norm == pt_norm %}{% assign is_primary = true %}{% endif %}
     {% endfor %}
     {% unless is_primary %}
@@ -91,7 +91,7 @@ description: "Software and security projects across backend development, Linux, 
             </div>
             <div class="listing-card-main">
                 <div>
-                    <h2><span style="view-transition-name: vt-{{ project.slug }}">{{ project.title }}</span></h2>
+                    <h2>{{ project.title }}</h2>
                     <p class="listing-tech">{{ project.technologies }}</p>
                 </div>
                 <p class="listing-excerpt">{{ project.description | default: project.excerpt }}</p>

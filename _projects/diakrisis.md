@@ -23,7 +23,7 @@ date: 2026-12-24
 
 It is strictly an analysis workbench: it does not generate exploits, payloads, shellcode, ROP chains, or perform live network actions. Every ruling cites exact validated analyzer evidence in SQLite so an operator can audit *why* a crash ranked high or low in seconds.
 
-**[Explore the live interactive HTML Forensic Dossier (real `ncompress 4.2.4` campaign) →](/assets/diakrisis/demo-ncompress.html)**
+<p><a href="/assets/diakrisis/demo-ncompress.html" class="button-secondary" target="_blank" rel="noopener noreferrer">Open interactive HTML Forensic Dossier →</a></p>
 
 ![Diakrisis Interactive HTML Forensic Dossier on ncompress 4.2.4](/assets/diakrisis/dossier-ncompress.png)
 

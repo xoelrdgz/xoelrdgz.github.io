@@ -5,7 +5,7 @@ excerpt: "A Go-based HTTP access-log threat detector with an interactive TUI, JS
 technologies: "Go, Bubble Tea, Prometheus, Docker, Cobra, Viper"
 status: "Completed"
 featured: true
-homepage_rank: 3
+homepage_rank: 4
 tags: 
   - Security
   - Go

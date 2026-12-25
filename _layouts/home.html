@@ -7,9 +7,9 @@ layout: default
 
 <section class="home-hero">
     <div class="home-hero-main">
-        <h1 class="display reveal">Xoel Rodríguez</h1>
-        <p class="hero-subtitle reveal">Computer engineering student specializing in <em>offensive</em> and <em>defensive</em> security.</p>
-        <div class="hero-actions reveal">
+        <h1 class="display">Xoel Rodríguez</h1>
+        <p class="hero-subtitle">Computer engineering student working across <em>systems</em>, <em>security</em>, and <em>applied ML</em>.</p>
+        <div class="hero-actions">
             <a href="#contact" class="button-primary">Contact me</a>
             <a href="{{ '/projects/' | relative_url }}" class="button-secondary">Review projects</a>
         </div>
@@ -17,20 +17,20 @@ layout: default
 </section>
 
 <section id="selected-work" class="home-section home-section-lead">
-    <div class="section-header reveal">
+    <div class="section-header">
         <h2 class="section-title">Selected Projects</h2>
         <a href="{{ '/projects/' | relative_url }}" class="section-link">Projects {% include icon.html name="arrow-right" %}</a>
     </div>
 
-    <ul class="work-list stagger-container">
+    <ul class="work-list">
         {% for project in homepage_projects %}
-        <li class="work-item reveal">
+        <li class="work-item">
             <a href="{{ project.url | relative_url }}" class="work-item-link">
                 <div class="work-item-top">
-                    <span class="work-item-title" style="view-transition-name: vt-{{ project.slug }}">{{ project.title }}</span>
-                    <span class="work-item-meta">{{ project.technologies | truncatewords: 4 }}</span>
+                    <span class="work-item-title">{{ project.title }}</span>
+                    <span class="work-item-meta">{% assign tech_list = project.technologies | split: "," %}{% for tech in tech_list limit: 3 %}{{ tech | strip }}{% unless forloop.last %} · {% endunless %}{% endfor %}</span>
                 </div>
-                <span class="work-item-desc"><span>{{ project.description | default: project.excerpt | strip_html | truncatewords: 20 }}</span></span>
+                <span class="work-item-desc">{{ project.description | default: project.excerpt | strip_html | truncatewords: 20 }}</span>
             </a>
         </li>
         {% endfor %}
@@ -38,20 +38,20 @@ layout: default
 </section>
 
 <section class="home-section">
-    <div class="section-header reveal">
+    <div class="section-header">
         <h2 class="section-title">Selected Writeups</h2>
         <a href="{{ '/writeups/' | relative_url }}" class="section-link">Writeups {% include icon.html name="arrow-right" %}</a>
     </div>
 
-    <ul class="work-list stagger-container">
+    <ul class="work-list">
         {% for writeup in homepage_writeups %}
-        <li class="work-item reveal">
+        <li class="work-item">
             <a href="{{ writeup.url | relative_url }}" class="work-item-link">
                 <div class="work-item-top">
-                    <span class="work-item-title" style="view-transition-name: vt-{{ writeup.slug }}">{{ writeup.title }}</span>
-                    <span class="work-item-meta">{% if writeup.difficulty %}{{ writeup.difficulty }}{% endif %}</span>
+                    <span class="work-item-title">{{ writeup.title }}</span>
+                    <span class="work-item-meta">{% if writeup.difficulty %}{{ writeup.difficulty | capitalize }}{% endif %}</span>
                 </div>
-                <span class="work-item-desc"><span>{{ writeup.description | default: writeup.content | markdownify | strip_html | truncatewords: 20 }}</span></span>
+                <span class="work-item-desc">{{ writeup.description | default: writeup.content | markdownify | strip_html | truncatewords: 20 }}</span>
             </a>
         </li>
         {% endfor %}
@@ -59,11 +59,11 @@ layout: default
 </section>
 
 <section id="about" class="home-section">
-    <div class="section-header reveal">
+    <div class="section-header">
         <h2 class="section-title">About</h2>
     </div>
 
-    <div class="about-prose reveal">
+    <div class="about-prose">
         <p>
             It started with old machines at my parents' grocery distribution warehouse: an Acer laptop running
             Windows XP and a dusty desktop with Windows Server 2003. They were not powerful, but for me they were
@@ -72,20 +72,20 @@ layout: default
         </p>
         <p>
             That interest eventually evolved into a degree. Today I am studying computer engineering while building
-            projects around software and cybersecurity. I am still a student, and I do not try to hide that. What
+            projects across systems, security, and applied ML. I am still a student, and I do not try to hide that. What
             this portfolio is meant to show is how I think, how I learn, and the kind of technical work I want to
             keep growing into.
         </p>
     </div>
 
     <div class="about-details">
-        <div class="about-block reveal">
+        <div class="about-block">
             <p class="about-block-label">Education</p>
             <h3>B.S. Computer Engineering</h3>
             <p>University of Santiago de Compostela. In progress.</p>
         </div>
 
-        <div class="about-block reveal">
+        <div class="about-block">
             <p class="about-block-label">Certifications</p>
             <ul class="detail-list">
                 <li>Fortinet Certified Associate (FCA)</li>
@@ -94,24 +94,23 @@ layout: default
             </ul>
         </div>
 
-        <div class="about-block reveal">
+        <div class="about-block">
             <p class="about-block-label">Technical Focus</p>
             <ul class="detail-list">
-                <li>Go, Rust, Python, Java, SQL, Bash, C/C++</li>
-                <li>Linux, Docker, Ansible, PostgreSQL, Git</li>
-                <li>Prometheus, Grafana, Streamlit, tfhe-rs</li>
-                <li>nftables, auditd, Lynis, AIDE, Fail2Ban</li>
+                <li>Rust, C/C++, Go, Python, Java, SQL, Bash</li>
+                <li>Linux, Docker, SQLite, PostgreSQL, Git</li>
+                <li>PyTorch, tfhe-rs, GDB/LLDB, Prometheus, Grafana</li>
             </ul>
         </div>
     </div>
 </section>
 
 <section id="contact" class="home-section">
-    <div class="section-header reveal">
+    <div class="section-header">
         <h2 class="section-title">Contact</h2>
     </div>
 
-    <div class="contact-links reveal">
+    <div class="contact-links">
         <a href="mailto:{{ site.email }}" class="contact-link">
             {% include icon.html name="envelope" %}
             <span>{{ site.email }}</span>

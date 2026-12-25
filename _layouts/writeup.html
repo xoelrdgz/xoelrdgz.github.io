@@ -39,7 +39,7 @@ layout: default
     </div>
 
     <header class="page-header article-header">
-        <h1 style="view-transition-name: vt-{{ page.slug }}">{{ page.title }}</h1>
+        <h1>{{ page.title }}</h1>
         <p class="meta">
             {% if page.last_updated %}Updated {{ page.last_updated | date: "%B %d, %Y" }}<span class="meta-separator">/</span>{% endif %}
             {{ read_time }} min read
@@ -49,7 +49,7 @@ layout: default
             {% if page.difficulty %}
             <div>
                 <dt>Difficulty</dt>
-                <dd>{{ page.difficulty }}</dd>
+                <dd>{{ page.difficulty | capitalize }}</dd>
             </div>
             {% endif %}
             {% if page.last_updated %}

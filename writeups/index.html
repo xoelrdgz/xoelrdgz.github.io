@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Writeups
-description: "Security writeups and technical analysis covering CTFs, Linux, networking, malware, and reverse engineering."
+description: "Technical writeups and analysis covering reverse engineering, malware analysis, binary exploitation, and systems."
 permalink: /writeups/
 ---
 
@@ -20,9 +20,9 @@ permalink: /writeups/
 {% assign sorted_writeups = featured_writeups | concat: other_writeups %}
 
 <section class="listing-hero">
-    <h1>Security writeups and analysis.</h1>
+    <h1>Technical writeups and analysis.</h1>
     <p class="listing-intro">
-        Notes and walkthroughs focused on CTFs, reverse engineering, malware analysis and security.
+        Notes and walkthroughs covering reverse engineering, malware analysis, binary exploitation, and systems.
     </p>
 </section>
 
@@ -91,10 +91,10 @@ permalink: /writeups/
         <a href="{{ writeup.url | relative_url }}" class="listing-card-link">
             <div class="listing-card-meta">
                 {% if writeup.last_updated %}<span>{{ writeup.last_updated | date: "%B %Y" }}</span>{% endif %}
-                {% if writeup.difficulty %}<span>{{ writeup.difficulty }}</span>{% endif %}
+                {% if writeup.difficulty %}<span>{{ writeup.difficulty | capitalize }}</span>{% endif %}
             </div>
             <div class="listing-card-main">
-                <h2><span style="view-transition-name: vt-{{ writeup.slug }}">{{ writeup.title }}</span></h2>
+                <h2>{{ writeup.title }}</h2>
                 <p class="listing-excerpt">{{ writeup.description | default: writeup.excerpt | default: writeup.content | markdownify | strip_html | truncatewords: 34 }}</p>
             </div>
             <span class="listing-card-cta">Read writeup {% include icon.html name="arrow-right" %}</span>

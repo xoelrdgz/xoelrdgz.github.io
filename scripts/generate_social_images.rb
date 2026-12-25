@@ -89,21 +89,21 @@ def site_content
       title: config.fetch("title"),
       description: config.fetch("description").strip,
       kind: "PORTFOLIO",
-      metadata: "CYBERSECURITY / SYSTEMS / SOFTWARE"
+      metadata: "SYSTEMS / SECURITY / APPLIED ML"
     ),
     Content.new(
       key: "projects",
       title: projects_index.fetch("title"),
       description: projects_index.fetch("description"),
       kind: "PROJECTS",
-      metadata: "SOFTWARE / SECURITY / SYSTEMS"
+      metadata: "SYSTEMS / SECURITY / SOFTWARE"
     ),
     Content.new(
       key: "writeups",
       title: writeups_index.fetch("title"),
       description: writeups_index.fetch("description"),
       kind: "WRITEUPS",
-      metadata: "SECURITY / RESEARCH / NOTES"
+      metadata: "ANALYSIS / RESEARCH / NOTES"
     )
   ]
 
