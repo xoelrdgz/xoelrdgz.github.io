@@ -1,42 +1,14 @@
 ---
-layout: null
+layout: default
+title: "404"
 permalink: /404.html
 ---
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>WIP</title>
-  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
-    body {
-      background: #1c1a18;
-      color: #ece9e4;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      display: grid;
-      place-items: center;
-      letter-spacing: 0.22em;
-    }
-    main {
-      text-align: center;
-      padding: 2rem;
-    }
-    h1 {
-      font-size: clamp(2rem, 6vw, 3.5rem);
-      font-weight: 500;
-      color: #d4a276;
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>WIP</h1>
-  </main>
-</body>
-</html>
+
+<div class="error-page">
+    <pre class="error-ascii" aria-hidden="true">{% include ascii-art.txt %}</pre>
+    <div class="error-content">
+        <h1>404</h1>
+        <p>Page not found.</p>
+        <a href="{{ '/' | relative_url }}" class="button-secondary">Back to homepage</a>
+    </div>
+</div>
